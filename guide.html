@@ -10,6 +10,7 @@
   --ink:#121b24; --soft:#5b6a78; --rule:#dde3ea;
   --accent:#0f4c81; --accent-soft:#e7eff7;
   --warn:#845109; --warn-soft:#fbf0db;
+  --red:#d6203c;
   --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -20,34 +21,42 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 v
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:1.6rem}
 .bar i{flex:1}
 h1{font:700 clamp(1.8rem,5vw,2.5rem)/1.12 var(--display);letter-spacing:-.022em;margin:0 0 .5rem;text-wrap:balance}
-h2{font:600 1.35rem/1.25 var(--display);margin:2.6rem 0 .6rem;padding-top:.7rem;border-top:2px solid var(--ink)}
+h2{font:600 1.35rem/1.25 var(--display);margin:2.8rem 0 .4rem;padding-top:.7rem;border-top:2px solid var(--ink)}
 h3{font:600 1.05rem/1.3 var(--display);margin:1.6rem 0 .3rem}
 p{margin:.55rem 0}
 .lead{color:var(--soft);font-size:1.1rem;margin:0 0 1.6rem}
 .eyebrow{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+.part{color:var(--soft);font-size:.98rem;margin:.2rem 0 1.4rem}
 ol,ul{padding-left:1.3rem;margin:.6rem 0}
 li{margin:.45rem 0}
-.steps{counter-reset:s;list-style:none;padding:0;margin:1rem 0}
-.steps>li{counter-increment:s;position:relative;padding:0 0 0 3.1rem;margin:0 0 1.4rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.2rem 0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 0 3.1rem;margin:0 0 2rem}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;
   border-radius:50%;background:var(--accent);color:#fff;font:700 1.05rem/2.2rem var(--display);text-align:center}
+.steps>li>b:first-child{display:block;font:600 1.12rem/1.35 var(--display);margin-bottom:.25rem}
 .steps b{font-family:var(--display)}
 .path{font:500 .9em/1.6 var(--mono);background:var(--card2);border:1px solid var(--rule);
   border-radius:5px;padding:.1em .4em;overflow-wrap:break-word;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.note{border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:1rem 0}
-.warn{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:1rem 0}
+.menu{display:block;font:600 1rem/1.55 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border-radius:9px;padding:.55rem .85rem;margin:.5rem 0 .7rem;
+  overflow-wrap:break-word;letter-spacing:-.01em}
+.menu::before{content:"Menu  ";font:600 .68rem/1 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;opacity:.65;vertical-align:.15em}
+.note{border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:.9rem 0}
+.warn{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:.9rem 0}
 .note>:first-child,.warn>:first-child{margin-top:0}
 .note>:last-child,.warn>:last-child{margin-bottom:0}
 .note b:first-child,.warn b:first-child{font-family:var(--display)}
-figure{margin:1.2rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+figure{margin:1rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:.5rem .7rem;font-size:.88rem;color:var(--soft)}
-figure.small{max-width:25rem;margin-inline:auto}
-figure.side{margin:1rem 0}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;align-items:start;margin:1.2rem 0}
-.pair figure{margin:0}
-.pair>div>:first-child{margin-top:0}
+figure.small{max-width:21rem}
+figure.mid{max-width:30rem}
+.legend{list-style:none;counter-reset:l;padding:0;margin:.8rem 0}
+.legend li{counter-increment:l;position:relative;padding-left:2.3rem;margin:.45rem 0;font-size:.99rem}
+.legend li::before{content:counter(l);position:absolute;left:0;top:.1rem;width:1.65rem;height:1.65rem;border-radius:50%;
+  background:var(--red);color:#fff;font:700 .85rem/1.65rem var(--display);text-align:center}
 .tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:28rem}
 th,td{padding:.65rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
@@ -56,14 +65,6 @@ th{font:600 .76rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase
 .card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.2rem 1.3rem;margin:1.2rem 0}
 .card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--soft);font-size:.92rem}
-@media print{
-  body{background:#fff;font-size:10.5pt}
-  .wrap{max-width:none;padding:0}
-  h2{break-after:avoid}
-  figure,.card,.tw,.note,.warn,.steps>li{break-inside:avoid}
-}
-
-/* --- visionneuse : clic sur une photo pour l'agrandir --- */
 figure img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:999;display:none;background:rgba(5,9,15,.94);
   padding:calc(env(safe-area-inset-top,0px) + 3.6rem) max(12px,env(safe-area-inset-right,0px))
@@ -81,179 +82,276 @@ figure img{cursor:zoom-in}
 .lb-x:hover{background:rgba(255,255,255,.26)}
 .lb-hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:max(14px,env(safe-area-inset-left,0px));
   color:#9fb0c2;font-size:.84rem}
-@media print{figure img{cursor:auto}.lb{display:none!important}}
-.menu{display:block;font:600 1.03rem/1.55 var(--mono);color:var(--accent);
-  background:var(--accent-soft);border-radius:9px;padding:.55rem .85rem;margin:.15rem 0 .8rem;
-  overflow-wrap:break-word;letter-spacing:-.01em}
-.menu::before{content:"Menu  ";font:600 .68rem/1 var(--mono);letter-spacing:.14em;
-  text-transform:uppercase;opacity:.65;vertical-align:.15em}
+@media print{
+  body{background:#fff;font-size:10.2pt}
+  .wrap{max-width:none;padding:0}
+  h2{break-after:avoid}
+  figure,.card,.tw,.note,.warn,.steps>li{break-inside:avoid}
+  figure img{max-height:66mm;width:auto;cursor:auto}
+  .lb{display:none!important}
+}
 </style></head><body>
 <div class="wrap">
 
 <div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
 
 <p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
-<h1>L'écran d'information : installation et utilisation</h1>
-<p class="lead">Comment changer ce qui s'affiche sur l'écran, quoi faire si quelque chose ne va pas, et comment l'écran a été installé. Aucune connaissance technique n'est nécessaire pour l'usage courant.</p>
+<h1>L'écran d'information, étape par étape</h1>
+<p class="lead">De la prise de courant jusqu'à l'affichage d'une image : 21 étapes, dans l'ordre. Les étapes 1 à 12 servent à installer l'écran, les étapes 13 à 15 uniquement en cas de problème de connexion, et les étapes 16 à 21 sont celles qu'on utilise au quotidien pour changer ce qui s'affiche.</p>
 
 <div class="card">
-<h3 style="margin-top:0">En deux mots, comment ça marche</h3>
-<p>L'écran n'est relié à aucun ordinateur. Un petit boîtier posé à côté de lui va chercher tout seul, par Internet, ce qu'il doit afficher.</p>
-<p>Vous préparez les contenus sur un site web, l'<b>Espace Client</b>, depuis n'importe quel ordinateur du lycée. Le boîtier les récupère et les montre à l'écran. Vous n'avez jamais besoin de toucher à l'écran lui-même.</p>
-<figure class="small"><img src="images/branchement-boitier.jpg" alt="Le boîtier blanc et rouge posé sur le bureau sous l'écran, avec ses câbles" loading="lazy"><figcaption><b>Le boîtier</b>, posé sous l'écran. C'est lui qui va chercher les contenus. Il reste allumé en permanence.</figcaption></figure>
+<h3 style="margin-top:0">En deux mots</h3>
+<p>L'écran n'est relié à aucun ordinateur. Un petit boîtier posé à côté de lui va chercher tout seul, par Internet, ce qu'il doit afficher. On prépare les contenus sur un site web, l'<b>Espace Client</b>, depuis n'importe quel ordinateur du lycée ; le boîtier les récupère et les montre à l'écran.</p>
+<p><b>À avoir sous la main :</b></p>
+<ul>
+<li>une prise de courant libre, ou une multiprise ;</li>
+<li>le câble HDMI et le bloc d'alimentation du boîtier, fournis avec lui ;</li>
+<li>un câble réseau relié à une prise murale, <b>ou</b> le code du Wi-Fi ;</li>
+<li>la télécommande de l'écran ;</li>
+<li>un clavier et une souris USB, seulement pour les étapes 13 à 15 ;</li>
+<li>l'identifiant et le mot de passe de l'Espace Client, pour les étapes 16 à 21.</li>
+</ul>
 </div>
 
-<h2>Se connecter</h2>
-<ol class="steps">
-<li><b>Ouvrez votre navigateur</b> et allez sur cette adresse.<p class="menu">partenaires.media-jeunes.fr</p></li>
-<li><b>Entrez l'identifiant et le mot de passe</b> transmis par Média Jeunes à l'établissement. Ils ne figurent pas dans ce guide : demandez-les à la personne qui les détient.</li>
-<li><b>Vous arrivez sur l'Espace Client.</b> Le menu de gauche contient : Accueil, Scénarios, Messages Temporaires, Médias, Visuels, Déconnexion.</li>
-</ol>
-<div class="note"><b>La rubrique à retenir : Visuels.</b> C'est là que tout se passe pour changer ce qui s'affiche. Les autres rubriques ne vous serviront pas au quotidien.</div>
-
-<h2>Changer ce qui s'affiche</h2>
-<p>Les contenus sont rangés en <b>boucles</b>. Une boucle est une suite d'images qui défilent les unes après les autres. La boucle nommée <span class="path">BoucleDefaut</span> est celle que l'écran diffuse quand rien d'autre n'est prévu.</p>
+<h2>Partie 1 — Brancher</h2>
+<p class="part">Étapes 1 à 4.</p>
 
 <ol class="steps">
-<li><b>Ouvrez la rubrique Visuels</b> dans le menu de gauche.<p class="menu">Espace Client ▸ Visuels</p></li>
-<li><b>Choisissez la boucle.</b> Pour un contenu courant, prenez <span class="path">BoucleDefaut</span> : c'est celle que l'écran diffuse en permanence. Pour un contenu limité à une période précise, cliquez sur <span class="path">Ajouter une boucle</span> : elle prendra le relais aux dates que vous choisirez, puis l'écran reviendra seul à la boucle par défaut.</li>
-<li><b>Cliquez sur <span class="path">Ajouter un média</span></b> et choisissez votre fichier sur l'ordinateur.</li>
-<li><b>Réglez la durée</b> d'affichage, en secondes, dans la colonne de droite. Quinze secondes est une bonne base.</li>
-<li><b>Programmez les dates</b> dans la partie <span class="path">Programmer</span> : une date de début, une date de fin. Juste en dessous, cochez les jours de la semaine concernés.</li>
-<li><b>Cliquez sur <span class="path">Enregistrer</span></b>, en haut à droite. C'est l'étape qu'on oublie le plus souvent.</li>
+
+<li><b>Alimenter l'écran</b>
+<p>Il faut d'abord une prise de courant près de l'écran. Ici, une multiprise posée sous l'écran reçoit le câble d'alimentation de l'écran ; le boîtier viendra se brancher sur la même multiprise à l'étape suivante. Une fois branché, on allume l'écran avec la télécommande.</p>
+<figure class="mid"><img src="images/g-prise.jpg" alt="Multiprise blanche posée sur le bureau sous l'écran, avec le câble d'alimentation de l'écran branché dessus et la télécommande à côté" loading="lazy"><figcaption>La multiprise sous l'écran : le câble noir qui remonte vers la droite est celui de l'écran. La télécommande est à gauche.</figcaption></figure>
+</li>
+
+<li><b>Brancher l'alimentation du boîtier</b>
+<p>Le boîtier a son propre bloc d'alimentation, un petit bloc noir avec un câble USB-C. On le branche sur la multiprise, puis on branche le câble sur le boîtier. Le boîtier démarre tout seul dès qu'il est alimenté : il n'a pas de bouton marche / arrêt.</p>
+<figure class="mid"><img src="images/g-alim-boitier.jpg" alt="Le bloc d'alimentation noir du boîtier, son câble enroulé, et le boîtier Média Jeunes blanc et rouge tenu à la main, câbles branchés" loading="lazy"><figcaption>Le bloc d'alimentation et le boîtier Média Jeunes, câbles branchés.</figcaption></figure>
+</li>
+
+<li><b>Relier le boîtier à l'écran avec le câble HDMI</b>
+<p>Le câble HDMI part du boîtier et se branche derrière l'écran, sur la prise <b>HDMI&nbsp;1</b>. C'est ce câble qui transporte l'image : c'est le boîtier qui fabrique ce qu'on voit, pas l'écran.</p>
+<figure class="mid"><img src="images/a-hdmi.jpg" alt="Les prises à l'arrière de l'écran, avec le câble HDMI branché" loading="lazy"><figcaption><b>1</b> — les prises HDMI ; le câble est branché sur HDMI&nbsp;1. <b>2</b> — les prises USB de l'écran, qui ne servent pas ici : le clavier et la souris se branchent sur le boîtier.</figcaption></figure>
+<div class="warn"><b>À ne pas faire.</b> Ne jamais débrancher le câble HDMI quand tout fonctionne. Si on le retire, l'écran perd l'image et affiche « Aucun signal ». Il faut alors le rebrancher et rallumer l'écran.</div>
+</li>
+
+<li><b>Relier le boîtier à Internet : au câble ou en Wi-Fi</b>
+<p>Le boîtier a besoin d'Internet pour aller chercher les contenus. Deux possibilités, au choix :</p>
+<ul>
+<li><b>par câble</b> — on branche un câble réseau entre une prise murale et la prise RJ45 du boîtier. C'est la solution retenue au lycée, parce qu'elle est plus stable ;</li>
+<li><b>en Wi-Fi</b> — on renseigne le code du réseau sans fil, à condition que le Wi-Fi soit accessible à cet endroit.</li>
+</ul>
+<figure class="mid"><img src="images/g-rj45.jpg" alt="Le câble réseau gris devant la prise RJ45 du boîtier Média Jeunes" loading="lazy"><figcaption>Le câble réseau se branche sur la prise carrée, à gauche des prises USB. L'étiquette collée sur le dessus porte le nom du boîtier et ses adresses MAC.</figcaption></figure>
+<div class="note"><b>Important au lycée.</b> Le réseau de l'établissement n'accepte que les appareils déclarés. L'adresse MAC écrite sur l'étiquette du boîtier doit avoir été autorisée par le service réseau, sinon la prise murale ne donnera pas Internet, même avec un câble correctement branché.</div>
+</li>
+
 </ol>
 
-<figure><img src="images/espace-client-visuels.jpg" alt="Page Visuels de l'Espace Client, avec la liste des boucles à gauche, le média et sa durée à droite, et la programmation des dates en dessous" loading="lazy"><figcaption>La page <b>Visuels</b> : les boucles à gauche, le contenu et sa durée à droite, les dates en dessous.</figcaption></figure>
+<h2>Partie 2 — Configurer l'écran</h2>
+<p class="part">Étapes 5 à 12. À la première mise sous tension, l'écran déroule un assistant : on suit ses pages dans l'ordre, puis on règle quatre points dans ses menus.</p>
 
-<div class="note"><b>Combien de temps avant que ça change ?</b> Le boîtier vérifie régulièrement s'il y a du nouveau. Comptez quelques minutes avant de voir le changement sur l'écran. Inutile de recharger la page ou de toucher à l'écran.</div>
+<ol class="steps" style="counter-reset:s 4">
 
-<h2>Quels fichiers sont acceptés</h2>
-<div class="tw"><table>
+<li><b>Choisir la langue et l'emplacement</b>
+<p>C'est la première page de l'assistant. On règle <b>Langue</b> sur Français, <b>Région</b> sur Europe, <b>Pays / Région</b> sur France et <b>Ville</b> sur Paris, puis on valide par <b>Suivant</b>.</p>
+<figure><img src="images/gs-langue.jpg" alt="Écran LG, page « Langue et paramètres d'emplacement » réglée sur Français, Europe, France, Paris" loading="lazy"><figcaption>Page 01 de l'assistant : langue et emplacement.</figcaption></figure>
+</li>
+
+<li><b>Refuser de connecter l'écran au réseau</b>
+<p>L'assistant propose ensuite de connecter l'écran lui-même à Internet. On répond <b>non</b> : c'est le boîtier qui est connecté, pas l'écran. Quand la fenêtre « Si vous vous connectez au réseau, vous pouvez utiliser plus de fonctions. Continuer ? » apparaît, on choisit <b>Annuler</b>, puis <b>Suivant</b>.</p>
+<figure><img src="images/gs-reseau.jpg" alt="Écran LG, page « Paramètres réseau » avec la fenêtre proposant de se connecter au réseau" loading="lazy"><figcaption>Page 02 : on ne connecte pas l'écran au réseau du lycée.</figcaption></figure>
+<div class="note"><b>Pourquoi.</b> Connecter l'écran n'apporterait rien — il ne fait qu'afficher ce que le boîtier lui envoie — et cela ajouterait un appareil de plus à déclarer sur le réseau de l'établissement.</div>
+</li>
+
+<li><b>Choisir « Démarrage Rapide »</b>
+<p>La page « Prêt à être utilisé » propose quatre modes. On prend le premier, <b>Démarrage Rapide / Configuration normale</b>, puis <b>Suivant</b>. Les autres — clonage par USB, paramètres d'entreprise — ne servent pas ici.</p>
+<figure><img src="images/gs-pret.jpg" alt="Écran LG, page « Prêt à être utilisé », première ligne Démarrage Rapide / Configuration normale sélectionnée" loading="lazy"><figcaption>Page 05 : on sélectionne la première ligne.</figcaption></figure>
+</li>
+
+<li><b>Régler l'heure et la date à la main</b>
+<p>Sur la page suivante, on ouvre <b>Heure et date</b>. Comme l'écran n'est pas connecté à Internet, il ne peut pas se mettre à l'heure tout seul : on met <b>Définir automatiquement</b> sur <b>Désactivé</b>, on saisit l'heure, les minutes, le mois, le jour et l'année, puis on valide par <b>Enregistrer</b>.</p>
+<figure><img src="images/gs-heure.jpg" alt="Écran LG, fenêtre Heure Et Date, Définir automatiquement sur Désactivé" loading="lazy"><figcaption>« Définir automatiquement » sur Désactivé, puis l'heure et la date saisies à la main.</figcaption></figure>
+<div class="warn"><b>Ne pas sauter cette étape.</b> C'est cette horloge qui commande l'allumage et l'extinction programmés de l'étape 11. Si l'heure est fausse, l'écran s'allumera au mauvais moment.</div>
+</li>
+
+<li><b>Couper le son</b>
+<p>L'écran est installé dans un lieu de passage : il doit rester muet. On va dans le menu Son et on met la sortie audio sur <b>Désactivé</b>.</p>
+<p class="menu">Paramètres ▸ Son ▸ Sortie audio ▸ Désactivé</p>
+<figure><img src="images/gs-son.jpg" alt="Écran LG, menu SON, ligne Sortie audio avec Désactivé coché" loading="lazy"><figcaption>Sortie audio sur Désactivé. À droite, la page du boîtier affiche encore « Aucun accès à Internet » : le réseau n'était pas encore réglé à ce moment-là.</figcaption></figure>
+</li>
+
+<li><b>Activer la commutation source</b>
+<p>Pour que l'écran retrouve l'image tout seul après une coupure de courant, on active la <b>Commutation Source</b> et on laisse la priorité d'entrée sur <b>HDMI&nbsp;1 → HDMI&nbsp;2 → HDMI&nbsp;3</b>. Sans ce réglage, il faudrait rechoisir la source à la main, à la télécommande, après chaque coupure.</p>
+<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
+<figure><img src="images/gs-source.jpg" alt="Écran LG, menu Commutation Source réglé sur Activé, priorité HDMI 1 puis HDMI 2 puis HDMI 3" loading="lazy"><figcaption>Commutation Source activée, HDMI&nbsp;1 en premier dans la priorité d'entrée.</figcaption></figure>
+</li>
+
+<li><b>Empêcher l'écran de s'éteindre tout seul</b>
+<p>Par défaut, l'écran s'éteint au bout de quatre heures s'il ne reçoit aucun ordre de la télécommande. Comme personne ne touche jamais à la télécommande, il s'éteindrait tous les jours en milieu de matinée. On désactive donc <b>Arrêt pour absence de réception infrarouge</b>.</p>
+<p class="menu">Général ▸ Marche ▸ Arrêt pour absence de réception infrarouge</p>
+<figure><img src="images/e3c-veille.jpg" alt="Écran LG, menu MARCHE, ligne Arrêt pour absence de réception infrarouge" loading="lazy"><figcaption>Dans le menu Marche, c'est la deuxième ligne qu'il faut désactiver.</figcaption></figure>
+</li>
+
+<li><b>Programmer l'allumage et l'extinction</b>
+<p>On ouvre le programmateur. Au départ, rien n'est réglé : « Aucune heure d'allumage n'a été programmée ». On clique sur <b>Ajouter</b> à gauche pour l'allumage, puis sur <b>Ajouter</b> à droite pour l'extinction.</p>
+<p class="menu">Paramètres rapides ▸ Programmateur ▸ Paramétrage de l'heure active / désactivée</p>
+<figure><img src="images/gs-prog-vide.jpg" alt="Écran LG, page Paramétrage de l'heure active/désactivée, vide, avec deux boutons Ajouter" loading="lazy"><figcaption>Avant le réglage : aucune heure programmée.</figcaption></figure>
+<p>On règle <b>07:30</b> pour l'allumage et <b>18:30</b> pour l'extinction, du <b>lundi au vendredi</b>. L'écran s'allume et s'éteint alors tout seul, tous les jours d'ouverture.</p>
+<figure><img src="images/gs-prog-ok.jpg" alt="Écran LG, page Paramétrage de l'heure active/désactivée avec allumage 07:30 et arrêt 18:30 du lundi au vendredi" loading="lazy"><figcaption>Après le réglage : allumage 07:30, arrêt 18:30, du lundi au vendredi.</figcaption></figure>
+</li>
+
+<li><b>Vérifier que la page Média Jeunes s'affiche</b>
+<p>À ce stade, l'écran doit montrer les contenus du boîtier en plein écran, sans bordure ni menu. Si c'est le cas, l'installation est terminée et on peut passer directement à la partie 4. Si l'écran affiche « Aucun accès à Internet », il faut faire les étapes 13 à 15.</p>
+<div class="note"><b>Si l'image est trop zoomée ou déformée</b> et que « Format de l'image » apparaît grisé dans les menus, c'est que le mode <b>Mur vidéo</b> est actif. Il faut le désactiver : <span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span>.</div>
+</li>
+
+</ol>
+
+<h2>Partie 3 — Si le boîtier n'a pas Internet</h2>
+<p class="part">Étapes 13 à 15. À faire seulement si l'écran affiche « Aucun accès à Internet » ou reste bloqué sur une page d'erreur.</p>
+
+<ol class="steps" style="counter-reset:s 12">
+
+<li><b>Vérifier d'abord le câble et la prise murale</b>
+<p>C'est la cause la plus fréquente, et la plus simple à corriger. Dans l'ordre :</p>
+<ul>
+<li>vérifier que le câble réseau est bien enfoncé des deux côtés — on doit entendre un petit clic ;</li>
+<li>essayer un autre câble réseau ;</li>
+<li>essayer une autre prise murale : dans une salle, toutes les prises ne sont pas forcément actives.</li>
+</ul>
+<p>C'est exactement ce qui s'est passé lors de l'installation : en changeant de câble et en le rebranchant sur une autre prise murale, le boîtier a retrouvé Internet. Aucun réglage n'avait besoin d'être modifié.</p>
+<figure><img src="images/a-internet.jpg" alt="Écran affichant le message « Aucun accès à Internet » avec le code ERR_INTERNET_DISCONNECTED" loading="lazy"><figcaption>Le message à reconnaître : « Aucun accès à Internet », code <span class="path">ERR_INTERNET_DISCONNECTED</span>.</figcaption></figure>
+</li>
+
+<li><b>Brancher un clavier et une souris sur le boîtier</b>
+<p>Si le câble n'est pas en cause, il faut entrer dans le boîtier. Le boîtier n'a ni clavier ni souris : on en branche un sur <b>le boîtier</b>, pas sur l'écran, puis on appuie sur la touche <b>F9</b> pour sortir du plein écran et faire apparaître le bureau.</p>
+<figure class="mid"><img src="images/a-menu.jpg" alt="Le bureau du boîtier affiché à l'écran, avec le menu Applications en haut à gauche" loading="lazy"><figcaption>Après F9, le bureau du boîtier apparaît, avec le menu Applications en haut à gauche.</figcaption></figure>
+</li>
+
+<li><b>Mettre une adresse IP fixe</b>
+<p>Si le réseau du lycée n'attribue pas d'adresse automatiquement, il faut en saisir une à la main. La notice de Média Jeunes donne la marche à suivre, reproduite ci-dessous.</p>
+<p class="menu">Applications ▸ Paramètres ▸ Configuration réseau avancée</p>
+<p>Ensuite : sélectionner <b>Wired connection 1</b>, cliquer sur la <b>roue crantée</b>, ouvrir l'onglet <b>Paramètres IPv4</b>, mettre <b>Méthode</b> sur <b>Manuel</b>, cliquer sur <b>Ajouter</b>, saisir l'adresse, le masque de réseau et la passerelle, et au besoin les serveurs DNS. Enfin <b>Enregistrer</b>, puis redémarrer le boîtier en le débranchant et en le rebranchant.</p>
+<figure><img src="images/guide-ip-fixe.jpg" alt="Page de la notice Média Jeunes : Config IP fixe, avec les captures du menu Applications, des connexions réseau et des paramètres IPv4" loading="lazy"><figcaption>La page « Config IP fixe » de la notice Média Jeunes. Cliquer dessus pour l'agrandir.</figcaption></figure>
+<div class="warn"><b>Ne pas improviser les adresses.</b> L'adresse IP, le masque et la passerelle doivent être donnés par le service informatique du lycée. Une adresse inventée empêchera le boîtier de se connecter, ou gênera un autre appareil du réseau.</div>
+</li>
+
+</ol>
+
+<h2>Partie 4 — Changer ce qui s'affiche</h2>
+<p class="part">Étapes 16 à 21. C'est la partie à utiliser au quotidien : tout se fait depuis n'importe quel ordinateur du lycée, sans toucher ni à l'écran ni au boîtier.</p>
+
+<ol class="steps" style="counter-reset:s 15">
+
+<li><b>Se connecter à l'Espace Client</b>
+<p>Dans un navigateur, on ouvre l'adresse ci-dessous, puis on saisit l'identifiant et le mot de passe.</p>
+<p class="menu">partenaires.media-jeunes.fr</p>
+<figure class="mid"><img src="images/ec-login.jpg" alt="Page de connexion Média Jeunes avec le champ Identifiant et le bouton Suivant" loading="lazy"><figcaption>La page de connexion : l'identifiant d'abord, le mot de passe ensuite.</figcaption></figure>
+<div class="note"><b>Les codes ne figurent pas dans ce guide.</b> Ils sont fournis par Média Jeunes uniquement à l'établissement, et transmis à la personne responsable de l'écran. Il faut les lui demander : ils ne doivent être ni affichés ni recopiés dans un document.</div>
+</li>
+
+<li><b>Arriver sur l'accueil</b>
+<p>Une fois connecté, on arrive sur la page d'accueil. Le menu de gauche contient tout ce dont on a besoin : <b>Accueil</b>, <b>Scénarios</b>, <b>Messages Temporaires</b>, <b>Médias</b>, <b>Visuels</b> et <b>Déconnexion</b>. Sur cette page se trouvent aussi le tutoriel vidéo, le manuel d'installation et un formulaire pour contacter Média Jeunes en cas de problème.</p>
+<figure><img src="images/ec-accueil.jpg" alt="Page d'accueil de l'Espace Client Média Jeunes, avec le menu de gauche et les liens tutoriel, manuel et contact" loading="lazy"><figcaption>L'accueil de l'Espace Client. Le nom de l'établissement est renseigné automatiquement, à droite.</figcaption></figure>
+</li>
+
+<li><b>Activer le scénario « Communication Lycée »</b>
+<p>Le scénario décide de la mise en page de l'écran. On clique sur <b>Scénarios</b> dans le menu de gauche.</p>
+<figure class="small"><img src="images/ec-nav-scen.jpg" alt="Menu de gauche de l'Espace Client, entrée Scénarios survolée" loading="lazy"><figcaption>Menu de gauche : Scénarios.</figcaption></figure>
+<p>Deux scénarios sont proposés. Il faut que <b>Communication Lycée</b> porte la mention <b>Actif</b>. S'il ne l'est pas, on clique sur le bouton <b>Activer</b> de sa ligne.</p>
+<figure><img src="images/ec-scenarios.jpg" alt="Liste des scénarios : Autoalimenté avec un bouton Activer, Communication Lycée marqué Actif" loading="lazy"><figcaption><b>1</b> — la ligne « Communication Lycée », marquée Actif. <b>2</b> — le bouton Activer, à utiliser si ce n'est pas le bon scénario qui est actif.</figcaption></figure>
+</li>
+
+<li><b>Afficher un message qui défile</b>
+<p>Pour faire passer une information en texte sur l'écran, on clique sur <b>Messages Temporaires</b> dans le menu de gauche.</p>
+<figure class="small"><img src="images/ec-nav-msg.jpg" alt="Menu de gauche de l'Espace Client, entrée Messages Temporaires survolée" loading="lazy"><figcaption>Menu de gauche : Messages Temporaires.</figcaption></figure>
+<p>On arrive sur le formulaire « Message Défilant ». Les repères rouges de la photo donnent l'ordre à suivre :</p>
+<figure><img src="images/ec-msg-prog.jpg" alt="Formulaire Message Défilant annoté de 1 à 6 : le texte, le bouton Programmer, les dates Du et Au, les jours de la semaine, les horaires et le bouton Enregistrer" loading="lazy"><figcaption>Le formulaire du message défilant, avec ses six repères.</figcaption></figure>
+<ol class="legend">
+<li><b>Le texte.</b> On écrit le message dans le grand cadre, par exemple « Calendrier PFMP 2026-2027 LPO Samuel de Champlain ».</li>
+<li><b>Programmer.</b> Ce bouton fait apparaître les réglages de dates et d'horaires.</li>
+<li><b>Du … Au …</b> Les dates de début et de fin. En dehors de cette période, le message ne s'affiche pas.</li>
+<li><b>Seulement le(s) …</b> Les jours de la semaine. Ici, lundi à vendredi cochés, samedi et dimanche décochés.</li>
+<li><b>De … À … heures.</b> La plage horaire dans la journée. Ici 07:30 à 18:30, les mêmes horaires que l'écran.</li>
+<li><b>Enregistrer.</b> Le bouton en haut à droite. Tant qu'on n'a pas cliqué dessus, rien n'est pris en compte.</li>
+</ol>
+</li>
+
+<li><b>Créer un dossier dans Médias</b>
+<p>Pour envoyer une image ou une affiche, on passe par <b>Médias</b> dans le menu de gauche.</p>
+<figure class="small"><img src="images/ec-nav-med.jpg" alt="Menu de gauche de l'Espace Client, entrée Médias survolée" loading="lazy"><figcaption>Menu de gauche : Médias.</figcaption></figure>
+<p>On clique sur <b>+ Nouveau dossier</b>, on lui donne un nom, puis on le sélectionne pour travailler dedans. Un dossier par thème — ici <b>pfmp</b> — évite de tout mélanger.</p>
+<figure class="mid"><img src="images/ec-medias.jpg" alt="Page Médias avec le bouton + Nouveau dossier et le dossier pfmp sélectionné en bleu" loading="lazy"><figcaption>Le bouton « + Nouveau dossier » et le dossier <b>pfmp</b> sélectionné.</figcaption></figure>
+</li>
+
+<li><b>Déposer le fichier</b>
+<p>Le dossier étant sélectionné, on dépose le fichier dans la zone en pointillés, à droite, ou on clique dessus pour aller le chercher sur l'ordinateur. On indique ensuite la <b>durée d'affichage en secondes</b> et, si besoin, les dates entre lesquelles le fichier doit passer, puis on enregistre.</p>
+<div class="card">
+<h3 style="margin-top:0">Ce que le logiciel accepte</h3>
+<ul>
+<li>tous les types de fichiers — images, PDF, vidéos… — <b>sauf les diaporamas</b> (PowerPoint, Impress) : il faut les exporter en PDF ou en images avant de les déposer ;</li>
+<li><b>50 Mo maximum</b> par fichier ;</li>
+<li>pour un affichage net, une image au format <b>1440 × 1020 pixels</b> remplit bien la zone de l'écran.</li>
+</ul>
+</div>
+</li>
+
+<li><b>Vérifier sur l'écran</b>
+<p>Le boîtier interroge le serveur régulièrement : le nouveau contenu apparaît au bout de quelques minutes, sans rien faire de plus. Il suffit d'aller voir l'écran.</p>
+<figure class="mid"><img src="images/test-affiche.jpg" alt="L'écran du couloir affichant le contenu publié depuis l'Espace Client" loading="lazy"><figcaption>Le contenu publié depuis l'Espace Client, visible sur l'écran.</figcaption></figure>
+<div class="note"><b>Si rien ne change.</b> Vérifier que le bon scénario est actif (étape 18), que les dates de programmation couvrent bien aujourd'hui, et que l'heure qu'il est tombe dans la plage horaire choisie.</div>
+</li>
+
+</ol>
+
+<h2>Annexe — petits problèmes courants</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>Ce que l'on voit</th><th>Ce que c'est</th><th>Ce qu'il faut faire</th></tr></thead>
 <tbody>
-<tr><th>Formats</th><td>Tous les types de fichiers, <b>sauf les diaporamas</b> (PowerPoint, Impress). Une image ou un PDF fonctionne très bien.</td></tr>
-<tr><th>Poids</th><td><b>50 Mo maximum</b> par fichier.</td></tr>
-<tr><th>Dimensions</th><td><b>1440 × 1020 pixels</b> pour occuper correctement la zone du lycée. Une image aux mauvaises proportions sera déformée ou entourée de blanc.</td></tr>
-<tr><th>Durée</th><td>Réglable pour chaque contenu, en secondes.</td></tr>
+<tr><td>L'écran est noir le matin</td><td>Horloge ou programmateur déréglés, ou coupure de courant la veille</td><td>Étape 8, puis étape 11</td></tr>
+<tr><td>« Aucun signal »</td><td>Le câble HDMI a bougé ou a été débranché</td><td>Rebrancher le câble sur HDMI 1 et rallumer l'écran (étape 3)</td></tr>
+<tr><td>« Aucun accès à Internet »</td><td>Le boîtier ne joint plus le réseau</td><td>Étapes 13 à 15</td></tr>
+<tr><td>L'image est trop zoomée et « Format de l'image » est grisé</td><td>Le mode Mur vidéo est actif</td><td><span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span></td></tr>
+<tr><td>Le contenu publié n'apparaît pas</td><td>Mauvais scénario, ou dates et horaires hors période</td><td>Étapes 18 et 19, puis vérifier les dates</td></tr>
+<tr><td>Un diaporama est refusé au dépôt</td><td>Format non accepté par le logiciel</td><td>L'exporter en PDF, puis le redéposer (étape 21)</td></tr>
+<tr><td>L'écran fait du bruit</td><td>La sortie audio a été réactivée</td><td>Étape 9</td></tr>
 </tbody>
-</table></div>
-
-<h2>Les horaires de l'écran</h2>
-<p>L'écran s'allume et s'éteint tout seul : <b>allumage à 7 h 30, extinction à 18 h 30, du lundi au vendredi</b>. Personne n'a à l'éteindre le soir, et il ne consomme ni la nuit ni le week-end.</p>
-<p>Ces horaires sont réglés dans l'écran lui-même, pas dans l'Espace Client. Pour les modifier, il faut la télécommande.</p>
-<figure class="small"><img src="images/e4-programmateur.jpg" alt="Écran de programmation : heure d'allumage 07h30 et heure d'arrêt 18h30, du lundi au vendredi" loading="lazy"><figcaption>La programmation enregistrée dans l'écran : <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.</figcaption></figure>
-
-<h2>Si quelque chose ne va pas</h2>
-<div class="tw"><table>
-<thead><tr><th>Ce que vous voyez</th><th>Ce que vous pouvez faire</th></tr></thead>
-<tbody>
-<tr><td>L'écran est noir alors que le lycée est ouvert.</td><td>Vérifiez que la multiprise est allumée, puis appuyez sur le bouton d'alimentation de la télécommande.</td></tr>
-<tr><td>L'écran affiche « Aucun signal ».</td><td>Vérifiez que le petit boîtier blanc et rouge est alimenté. Débranchez puis rebranchez son alimentation, et attendez une minute.</td></tr>
-<tr><td>Le contenu n'est plus à jour, ou l'image est figée.</td><td>Débranchez puis rebranchez l'alimentation du boîtier : il redémarre et recharge les contenus.</td></tr>
-<tr><td>Le message « Aucun accès à Internet » s'affiche.</td><td>Vérifiez que le câble réseau est bien enfoncé dans le boîtier et dans la prise murale, puis redémarrez le boîtier. Si le message revient, essayez un autre câble et une autre prise.</td></tr>
-<tr><td>L'image est zoomée ou déformée.</td><td>Ne touchez pas aux réglages : prévenez le référent. Il s'agit d'une option de l'écran appelée « Mur vidéo », qu'il faut désactiver.</td></tr>
-<tr><td>Votre contenu n'apparaît pas.</td><td>Vérifiez trois choses : avez-vous cliqué sur Enregistrer ? Les dates de diffusion couvrent-elles aujourd'hui ? Le jour de la semaine est-il coché ?</td></tr>
-</tbody>
-</table></div>
-
-<div class="pair">
-  <div>
-    <div class="warn" style="margin-top:0"><b>La règle la plus importante.</b> Ne débranchez jamais le câble HDMI pendant que le boîtier fonctionne. L'écran ne retrouve pas l'image tout seul, et il faut alors redémarrer les deux appareils dans le bon ordre.</div>
-    <p style="font-size:.95rem;color:var(--soft)">Le câble HDMI est celui qui relie le boîtier à l'écran. Si quelqu'un le débranche par mégarde, prévenez le référent plutôt que de rebrancher au hasard.</p>
-  </div>
-  <figure><img src="images/a-hdmi.jpg" alt="Le câble HDMI branché sur le côté de l'écran, repère 1" loading="lazy"><figcaption>Le câble HDMI, branché sur le côté de l'écran (repère 1).</figcaption></figure>
+</table>
 </div>
 
-<h3>À quoi ressemble le message d'erreur réseau</h3>
-<figure class="small"><img src="images/a-internet.jpg" alt="Écran affichant le message Aucun accès à Internet" loading="lazy"><figcaption>Si vous voyez cet écran, c'est que le boîtier n'atteint plus le réseau. Reportez-vous à la ligne correspondante du tableau.</figcaption></figure>
-
-<h2>Le résultat</h2>
-<figure><img src="images/test-affiche.jpg" alt="L'écran du lycée affichant un document publié depuis l'Espace Client" loading="lazy"><figcaption>Un document publié depuis l'Espace Client, affiché sur l'écran le lendemain matin.</figcaption></figure>
-
-<h2>Installation de l'écran, étape par étape</h2>
-<p>Cette partie sert si l'écran doit être réinstallé, déplacé, ou s'il a été réinitialisé par erreur. Au quotidien, vous n'en avez pas besoin : tout se passe dans l'Espace Client.</p>
-<p>Il faut la <b>télécommande de l'écran</b>, et pour la fin un <b>clavier et une souris USB</b>.</p>
-
-<h3>A · Montage et branchements</h3>
-<ol class="steps">
-<li><b>Fixer le support au mur, puis accrocher l'écran.</b> À deux obligatoirement : un écran de 55 pouces ne se porte pas seul.
-  <figure class="small"><img src="images/guide-montage.jpg" alt="Schéma de montage : fixation du support au mur et accrochage de l'écran" loading="lazy"><figcaption>Le schéma de montage fourni par Média Jeunes.</figcaption></figure></li>
-<li><b>Brancher le câble HDMI</b> : la petite prise (micro-HDMI) côté boîtier, et l'entrée <span class="path">HDMI&nbsp;1</span> côté écran.
-  <div class="warn" style="margin:.7rem 0"><b>Avant tout le reste.</b> Le câble HDMI doit être branché <i>avant</i> que le boîtier soit alimenté. Sinon le boîtier ne détecte pas l'écran et aucune image n'apparaît.</div>
-  <figure class="small"><img src="images/a-hdmi.jpg" alt="Le câble HDMI branché sur le côté de l'écran" loading="lazy"><figcaption>Le câble HDMI sur le côté de l'écran (repère 1).</figcaption></figure></li>
-<li><b>Brancher l'alimentation du boîtier</b> (câble USB-C) sur la multiprise, puis le <b>câble réseau RJ45</b> sur la prise murale. Le boîtier n'a pas de bouton : il démarre dès qu'il est alimenté.</li>
-</ol>
-
-<h3>B · Premier démarrage de l'écran</h3>
-<p>À la première mise sous tension, l'écran affiche un assistant. Tout se fait à la télécommande.</p>
-<ol class="steps" start="4">
-<li><b>Langue et emplacement</b> : français, Europe, France, Paris. Puis <span class="path">Suivant</span>.
-  <figure class="small"><img src="images/e2a-langue.jpg" alt="Écran Langue et paramètres d'emplacement" loading="lazy"><figcaption>Premier écran de l'assistant.</figcaption></figure></li>
-<li><b>Étape réseau : ne pas connecter l'écran.</b> L'assistant propose de le raccorder pour « utiliser plus de fonctions » : passer sans le faire. L'écran n'a pas besoin d'Internet, c'est le boîtier qui en a besoin.
-  <figure class="small"><img src="images/e2b-reseau.jpg" alt="Écran Paramètres réseau avec la proposition de connexion" loading="lazy"><figcaption>Cette proposition se refuse.</figcaption></figure></li>
-<li><b>Mode de configuration</b> : choisir <span class="path">Démarrage Rapide / Configuration normale</span>, la première des quatre options.
-  <figure class="small"><img src="images/e2c-pret.jpg" alt="Écran Prêt à être utilisé avec les quatre options" loading="lazy"><figcaption>La première option suffit.</figcaption></figure></li>
-<li><b>Heure et date.</b> Confirmer l'entrée <span class="path">HDMI&nbsp;1</span>, mettre <span class="path">Définir automatiquement</span> sur <span class="path">Désactivé</span>, puis saisir l'heure et la date à la main. L'écran n'étant pas connecté, il ne peut pas les récupérer seul.
-  <figure class="small"><img src="images/e2d-heure.jpg" alt="Fenêtre Heure et date avec Définir automatiquement sur Désactivé" loading="lazy"><figcaption>Sans cette saisie, l'écran reste au 1<sup>er</sup> janvier 2021.</figcaption></figure></li>
-</ol>
-
-<h3>C · Les quatre réglages indispensables</h3>
-<ol class="steps" start="8">
-<li><b>Couper le son.</b> L'écran est dans un lieu de passage.<p class="menu">Son ▸ Sortie audio ▸ Désactivé</p>
-  <figure class="small"><img src="images/e3a-son.jpg" alt="Menu Son, Sortie audio sur Désactivé" loading="lazy"><figcaption>Sortie audio désactivée.</figcaption></figure></li>
-<li><b>Activer la détection de l'entrée.</b> L'écran se place alors tout seul sur l'entrée du boîtier, même après une coupure de courant.<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
-  <figure class="small"><img src="images/e3b-source.jpg" alt="Menu Commutation Source sur Activé" loading="lazy"><figcaption>Commutation Source activée.</figcaption></figure></li>
-<li><b>Désactiver l'extinction automatique.</b> Sans cela, l'écran s'éteint seul au bout de 4 heures, faute de recevoir un ordre de la télécommande.<p class="menu">Général ▸ Marche ▸ décocher « Arrêt pour absence de réception infrarouge »</p>
-  <figure class="small"><img src="images/e3c-veille.jpg" alt="Menu Général puis Marche, avec les arrêts automatiques" loading="lazy"><figcaption>C'est la deuxième ligne qu'il faut décocher.</figcaption></figure></li>
-<li><b>Programmer l'allumage et l'extinction</b> à <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.<p class="menu">Paramètres rapides ▸ Programmateur</p>
-  <figure class="small"><img src="images/e4-programmateur.jpg" alt="Programmation 07h30 et 18h30 du lundi au vendredi" loading="lazy"><figcaption>Ce réglage remplace l'extinction automatique désactivée juste avant.</figcaption></figure></li>
-</ol>
-
-<h3>D · Le boîtier</h3>
-<ol class="steps" start="12">
-<li><b>Pour accéder au boîtier</b>, brancher un clavier et une souris USB <b>sur le boîtier</b>, pas sur l'écran. Son bureau s'affiche alors sur la télé. La touche <span class="path">F9</span> fait sortir du plein écran.
-  <figure class="small"><img src="images/a-menu.jpg" alt="Menu du bureau du boîtier affiché sur l'écran" loading="lazy"><figcaption>Le menu du boîtier, par un clic droit sur le bureau.</figcaption></figure></li>
-<li><b>Ne pas modifier la configuration réseau.</b> Le boîtier reçoit son adresse automatiquement. Une adresse fixe ne se configure que si le service informatique le demande.</li>
-</ol>
-
-<h3>E · Vérification finale</h3>
-<ol class="steps" start="14">
-<li><b>L'écran affiche la page de Média Jeunes</b> sans intervention : l'installation est terminée. Sinon, reportez-vous au tableau de dépannage plus haut.</li>
-</ol>
+<div class="card">
+<h3 style="margin-top:0">Qui contacter</h3>
+<p>Pour le logiciel, les contenus ou les identifiants : le formulaire <b>« Un problème ? Contactez-nous »</b> sur la page d'accueil de l'Espace Client (étape 17). Le nom de l'établissement y est déjà renseigné.</p>
+<p>Pour la prise réseau murale ou l'autorisation du boîtier sur le réseau : le service informatique du lycée.</p>
+</div>
 
 <footer>
-<p>Guide rédigé en décembre 2026 par Samy, stagiaire au lycée Samuel de Champlain, à la suite de l'installation de l'écran et de son boîtier. Pour toute question technique qui dépasse ce guide, contacter Média Jeunes ou le service informatique de l'établissement.</p>
+<p>Guide d'installation et d'utilisation de l'écran d'information — lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne. Rédigé en décembre 2026 à partir de l'installation réalisée sur place et de la notice Média Jeunes.</p>
+<p>Les photos s'agrandissent d'un clic.</p>
 </footer>
 
 </div>
-
 <script>
 (function(){
-  var lb=document.createElement('div'); lb.className='lb';
-  lb.innerHTML='<button class="lb-x" aria-label="Fermer">\u00d7</button>'
-    +'<span class="lb-hint">Cliquer pour zoomer \u00b7 \u00c9chap pour fermer</span>'
-    +'<img alt=""><div class="lb-cap"></div>';
+  var lb=document.createElement('div');lb.className='lb';
+  lb.innerHTML='<span class="lb-hint">Cliquer sur l\'image pour zoomer encore</span>'+
+    '<button class="lb-x" aria-label="Fermer">&times;</button><img alt=""><div class="lb-cap"></div>';
   document.body.appendChild(lb);
-  var img=lb.querySelector('img'), cap=lb.querySelector('.lb-cap');
-  function close(){lb.classList.remove('on','zoom');document.body.style.overflow='';}
-  function open(src,alt,txt){
-    img.src=src; img.alt=alt||''; cap.textContent=txt||'';
-    lb.classList.add('on'); lb.classList.remove('zoom');
-    lb.scrollTop=0; document.body.style.overflow='hidden';
-  }
+  var im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap');
   document.addEventListener('click',function(e){
     var t=e.target;
-    if(lb.contains(t)){
-      if(t===img){lb.classList.toggle('zoom');}
-      else{close();}
-      return;
+    if(t.tagName==='IMG'&&t.closest('figure')&&!t.closest('.lb')){
+      im.src=t.currentSrc||t.src;im.alt=t.alt||'';
+      var fc=t.closest('figure').querySelector('figcaption');
+      cap.innerHTML=fc?fc.innerHTML:'';cap.style.display=fc?'':'none';
+      lb.classList.remove('zoom');lb.classList.add('on');lb.scrollTop=0;return;
     }
-    if(t.tagName==='IMG'&&t.closest('figure')){
-      var f=t.closest('figure'), c=f.querySelector('figcaption');
-      open(t.currentSrc||t.src,t.alt,c?c.textContent.trim():'');
-    }
+    if(!lb.classList.contains('on'))return;
+    if(t===im){lb.classList.toggle('zoom');return;}
+    lb.classList.remove('on','zoom');
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on','zoom');});
 })();
 </script>
-
 </body></html>
