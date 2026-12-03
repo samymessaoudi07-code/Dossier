@@ -10,7 +10,7 @@
   --ink:#121b24; --soft:#5b6a78; --rule:#dde3ea;
   --accent:#0f4c81; --accent-soft:#e7eff7;
   --warn:#845109; --warn-soft:#fbf0db;
-  --red:#d6203c;
+  --red:#d6203c; --red-soft:#fdeaed;
   --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -58,6 +58,12 @@ li{margin:.3rem 0}
 .stop{font-size:.95rem;margin:.5rem 0;padding:.5rem .75rem;border-left:3px solid var(--warn);
   background:var(--warn-soft);border-radius:0 8px 8px 0;color:#5f3c08}
 .tip b,.stop b{font-family:var(--display);color:var(--ink)}
+.opt{display:inline-block;vertical-align:.14em;margin-left:.5rem;font:600 .64rem/1 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);
+  border-radius:999px;padding:.34rem .6rem}
+.skip{font-size:.95rem;margin:.5rem 0;padding:.5rem .75rem;border-left:3px solid var(--red);
+  background:var(--red-soft);border-radius:0 8px 8px 0;color:#8a1026}
+.skip b{font-family:var(--display);color:var(--red)}
 figure{margin:.8rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:.42rem .65rem;font-size:.85rem;color:var(--soft)}
@@ -252,7 +258,8 @@ figure img{cursor:zoom-in}
 <figure class="mid"><img src="images/a-menu.jpg" alt="Bureau du boîtier avec le menu Applications en haut à gauche" loading="lazy"><figcaption>Après F9 : le menu Applications, en haut à gauche.</figcaption></figure>
 </li>
 
-<li><b>Mettre une adresse IP fixe</b>
+<li><b>Mettre une adresse IP fixe <span class="opt">Pas obligatoire</span></b>
+<p class="skip"><b>À faire seulement si l'étape 14 n'a pas suffi</b>, c'est-à-dire si le réseau du lycée n'attribue pas d'adresse automatiquement. Si l'écran affiche les contenus, passer directement à la partie 5.</p>
 <p class="menu">Applications ▸ Paramètres ▸ Configuration réseau avancée</p>
 <p>Sélectionner <b>Wired connection 1</b> → roue crantée → onglet <b>Paramètres IPv4</b> → <b>Méthode : Manuel</b> → <b>Ajouter</b> → adresse, masque, passerelle → <b>Enregistrer</b>. Redémarrer le boîtier en le débranchant.</p>
 <figure><img src="images/guide-ip-fixe.jpg" alt="Page Config IP fixe de la notice Média Jeunes" loading="lazy"><figcaption>La notice Média Jeunes. Cliquer pour agrandir.</figcaption></figure>
