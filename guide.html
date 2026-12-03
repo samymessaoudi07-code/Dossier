@@ -68,8 +68,8 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:v
 <div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
 
 <p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
-<h1>L'écran d'information : mode d'emploi</h1>
-<p class="lead">Comment changer ce qui s'affiche sur l'écran, et quoi faire si quelque chose ne va pas. Aucune connaissance technique n'est nécessaire.</p>
+<h1>L'écran d'information : installation et utilisation</h1>
+<p class="lead">Comment changer ce qui s'affiche sur l'écran, quoi faire si quelque chose ne va pas, et comment l'écran a été installé. Aucune connaissance technique n'est nécessaire pour l'usage courant.</p>
 
 <div class="card">
 <h3 style="margin-top:0">En deux mots, comment ça marche</h3>
@@ -143,6 +143,57 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:v
 
 <h2>Le résultat</h2>
 <figure><img src="images/test-affiche.jpg" alt="L'écran du lycée affichant un document publié depuis l'Espace Client" loading="lazy"><figcaption>Un document publié depuis l'Espace Client, affiché sur l'écran le lendemain matin.</figcaption></figure>
+
+<h2>Installation de l'écran, étape par étape</h2>
+<p>Cette partie sert si l'écran doit être réinstallé, déplacé, ou s'il a été réinitialisé par erreur. Au quotidien, vous n'en avez pas besoin : tout se passe dans l'Espace Client.</p>
+<p>Il faut la <b>télécommande de l'écran</b>, et pour la fin un <b>clavier et une souris USB</b>.</p>
+
+<h3>A · Montage et branchements</h3>
+<ol class="steps">
+<li><b>Fixer le support au mur, puis accrocher l'écran.</b> À deux obligatoirement : un écran de 55 pouces ne se porte pas seul.
+  <figure class="small"><img src="images/guide-montage.jpg" alt="Schéma de montage : fixation du support au mur et accrochage de l'écran" loading="lazy"><figcaption>Le schéma de montage fourni par Média Jeunes.</figcaption></figure></li>
+<li><b>Brancher le câble HDMI</b> : la petite prise (micro-HDMI) côté boîtier, et l'entrée <span class="path">HDMI&nbsp;1</span> côté écran.
+  <div class="warn" style="margin:.7rem 0"><b>Avant tout le reste.</b> Le câble HDMI doit être branché <i>avant</i> que le boîtier soit alimenté. Sinon le boîtier ne détecte pas l'écran et aucune image n'apparaît.</div>
+  <figure class="small"><img src="images/a-hdmi.jpg" alt="Le câble HDMI branché sur le côté de l'écran" loading="lazy"><figcaption>Le câble HDMI sur le côté de l'écran (repère 1).</figcaption></figure></li>
+<li><b>Brancher l'alimentation du boîtier</b> (câble USB-C) sur la multiprise, puis le <b>câble réseau RJ45</b> sur la prise murale. Le boîtier n'a pas de bouton : il démarre dès qu'il est alimenté.</li>
+</ol>
+
+<h3>B · Premier démarrage de l'écran</h3>
+<p>À la première mise sous tension, l'écran affiche un assistant. Tout se fait à la télécommande.</p>
+<ol class="steps" start="4">
+<li><b>Langue et emplacement</b> : français, Europe, France, Paris. Puis <span class="path">Suivant</span>.
+  <figure class="small"><img src="images/e2a-langue.jpg" alt="Écran Langue et paramètres d'emplacement" loading="lazy"><figcaption>Premier écran de l'assistant.</figcaption></figure></li>
+<li><b>Étape réseau : ne pas connecter l'écran.</b> L'assistant propose de le raccorder pour « utiliser plus de fonctions » : passer sans le faire. L'écran n'a pas besoin d'Internet, c'est le boîtier qui en a besoin.
+  <figure class="small"><img src="images/e2b-reseau.jpg" alt="Écran Paramètres réseau avec la proposition de connexion" loading="lazy"><figcaption>Cette proposition se refuse.</figcaption></figure></li>
+<li><b>Mode de configuration</b> : choisir <span class="path">Démarrage Rapide / Configuration normale</span>, la première des quatre options.
+  <figure class="small"><img src="images/e2c-pret.jpg" alt="Écran Prêt à être utilisé avec les quatre options" loading="lazy"><figcaption>La première option suffit.</figcaption></figure></li>
+<li><b>Heure et date.</b> Confirmer l'entrée <span class="path">HDMI&nbsp;1</span>, mettre <span class="path">Définir automatiquement</span> sur <span class="path">Désactivé</span>, puis saisir l'heure et la date à la main. L'écran n'étant pas connecté, il ne peut pas les récupérer seul.
+  <figure class="small"><img src="images/e2d-heure.jpg" alt="Fenêtre Heure et date avec Définir automatiquement sur Désactivé" loading="lazy"><figcaption>Sans cette saisie, l'écran reste au 1<sup>er</sup> janvier 2021.</figcaption></figure></li>
+</ol>
+
+<h3>C · Les quatre réglages indispensables</h3>
+<ol class="steps" start="8">
+<li><b>Couper le son</b> : <span class="path">Son ▸ Sortie audio ▸ Désactivé</span>. L'écran est dans un lieu de passage.
+  <figure class="small"><img src="images/e3a-son.jpg" alt="Menu Son, Sortie audio sur Désactivé" loading="lazy"><figcaption>Sortie audio désactivée.</figcaption></figure></li>
+<li><b>Activer la détection de l'entrée</b> : <span class="path">Paramètres rapides ▸ Commutation Source ▸ Activé</span>. L'écran se place alors tout seul sur l'entrée du boîtier, même après une coupure de courant.
+  <figure class="small"><img src="images/e3b-source.jpg" alt="Menu Commutation Source sur Activé" loading="lazy"><figcaption>Commutation Source activée.</figcaption></figure></li>
+<li><b>Désactiver l'extinction automatique</b> : <span class="path">Général ▸ Marche</span>, puis décocher <span class="path">Arrêt pour absence de réception infrarouge</span>. Sans cela, l'écran s'éteint seul au bout de 4 heures, faute de recevoir un ordre de la télécommande.
+  <figure class="small"><img src="images/e3c-veille.jpg" alt="Menu Général puis Marche, avec les arrêts automatiques" loading="lazy"><figcaption>C'est la deuxième ligne qu'il faut décocher.</figcaption></figure></li>
+<li><b>Programmer l'allumage et l'extinction</b> : <span class="path">Paramètres rapides ▸ Programmateur</span>, puis <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.
+  <figure class="small"><img src="images/e4-programmateur.jpg" alt="Programmation 07h30 et 18h30 du lundi au vendredi" loading="lazy"><figcaption>Ce réglage remplace l'extinction automatique désactivée juste avant.</figcaption></figure></li>
+</ol>
+
+<h3>D · Le boîtier</h3>
+<ol class="steps" start="12">
+<li><b>Pour accéder au boîtier</b>, brancher un clavier et une souris USB <b>sur le boîtier</b>, pas sur l'écran. Son bureau s'affiche alors sur la télé. La touche <span class="path">F9</span> fait sortir du plein écran.
+  <figure class="small"><img src="images/a-menu.jpg" alt="Menu du bureau du boîtier affiché sur l'écran" loading="lazy"><figcaption>Le menu du boîtier, par un clic droit sur le bureau.</figcaption></figure></li>
+<li><b>Ne pas modifier la configuration réseau.</b> Le boîtier reçoit son adresse automatiquement. Une adresse fixe ne se configure que si le service informatique le demande.</li>
+</ol>
+
+<h3>E · Vérification finale</h3>
+<ol class="steps" start="14">
+<li><b>L'écran affiche la page de Média Jeunes</b> sans intervention : l'installation est terminée. Sinon, reportez-vous au tableau de dépannage plus haut.</li>
+</ol>
 
 <footer>
 <p>Guide rédigé en décembre 2026 par Samy, stagiaire au lycée Samuel de Champlain, à la suite de l'installation de l'écran et de son boîtier. Pour toute question technique qui dépasse ce guide, contacter Média Jeunes ou le service informatique de l'établissement.</p>
