@@ -43,6 +43,11 @@ li{margin:.45rem 0}
 figure{margin:1.2rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:.5rem .7rem;font-size:.88rem;color:var(--soft)}
+figure.small{max-width:25rem;margin-inline:auto}
+figure.side{margin:1rem 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;align-items:start;margin:1.2rem 0}
+.pair figure{margin:0}
+.pair>div>:first-child{margin-top:0}
 .tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:28rem}
 th,td{padding:.65rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
@@ -70,6 +75,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:v
 <h3 style="margin-top:0">En deux mots, comment ça marche</h3>
 <p>L'écran n'est relié à aucun ordinateur. Un petit boîtier posé à côté de lui va chercher tout seul, par Internet, ce qu'il doit afficher.</p>
 <p>Vous préparez les contenus sur un site web, l'<b>Espace Client</b>, depuis n'importe quel ordinateur du lycée. Le boîtier les récupère et les montre à l'écran. Vous n'avez jamais besoin de toucher à l'écran lui-même.</p>
+<figure class="small"><img src="images/branchement-boitier.jpg" alt="Le boîtier blanc et rouge posé sur le bureau sous l'écran, avec ses câbles" loading="lazy"><figcaption><b>Le boîtier</b>, posé sous l'écran. C'est lui qui va chercher les contenus. Il reste allumé en permanence.</figcaption></figure>
 </div>
 
 <h2>Se connecter</h2>
@@ -109,6 +115,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:v
 <h2>Les horaires de l'écran</h2>
 <p>L'écran s'allume et s'éteint tout seul : <b>allumage à 7 h 30, extinction à 18 h 30, du lundi au vendredi</b>. Personne n'a à l'éteindre le soir, et il ne consomme ni la nuit ni le week-end.</p>
 <p>Ces horaires sont réglés dans l'écran lui-même, pas dans l'Espace Client. Pour les modifier, il faut la télécommande.</p>
+<figure class="small"><img src="images/e4-programmateur.jpg" alt="Écran de programmation : heure d'allumage 07h30 et heure d'arrêt 18h30, du lundi au vendredi" loading="lazy"><figcaption>La programmation enregistrée dans l'écran : <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.</figcaption></figure>
 
 <h2>Si quelque chose ne va pas</h2>
 <div class="tw"><table>
@@ -123,7 +130,16 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:v
 </tbody>
 </table></div>
 
-<div class="warn"><b>La règle la plus importante.</b> Ne débranchez jamais le câble HDMI pendant que le boîtier fonctionne. L'écran ne retrouve pas l'image tout seul, et il faut alors redémarrer les deux appareils dans le bon ordre.</div>
+<div class="pair">
+  <div>
+    <div class="warn" style="margin-top:0"><b>La règle la plus importante.</b> Ne débranchez jamais le câble HDMI pendant que le boîtier fonctionne. L'écran ne retrouve pas l'image tout seul, et il faut alors redémarrer les deux appareils dans le bon ordre.</div>
+    <p style="font-size:.95rem;color:var(--soft)">Le câble HDMI est celui qui relie le boîtier à l'écran. Si quelqu'un le débranche par mégarde, prévenez le référent plutôt que de rebrancher au hasard.</p>
+  </div>
+  <figure><img src="images/a-hdmi.jpg" alt="Le câble HDMI branché sur le côté de l'écran, repère 1" loading="lazy"><figcaption>Le câble HDMI, branché sur le côté de l'écran (repère 1).</figcaption></figure>
+</div>
+
+<h3>À quoi ressemble le message d'erreur réseau</h3>
+<figure class="small"><img src="images/a-internet.jpg" alt="Écran affichant le message Aucun accès à Internet" loading="lazy"><figcaption>Si vous voyez cet écran, c'est que le boîtier n'atteint plus le réseau. Reportez-vous à la ligne correspondante du tableau.</figcaption></figure>
 
 <h2>Le résultat</h2>
 <figure><img src="images/test-affiche.jpg" alt="L'écran du lycée affichant un document publié depuis l'Espace Client" loading="lazy"><figcaption>Un document publié depuis l'Espace Client, affiché sur l'écran le lendemain matin.</figcaption></figure>
