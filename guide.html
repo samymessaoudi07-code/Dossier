@@ -82,6 +82,11 @@ figure img{cursor:zoom-in}
 .lb-hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:max(14px,env(safe-area-inset-left,0px));
   color:#9fb0c2;font-size:.84rem}
 @media print{figure img{cursor:auto}.lb{display:none!important}}
+.menu{display:block;font:600 1.03rem/1.55 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border-radius:9px;padding:.55rem .85rem;margin:.15rem 0 .8rem;
+  overflow-wrap:break-word;letter-spacing:-.01em}
+.menu::before{content:"Menu  ";font:600 .68rem/1 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;opacity:.65;vertical-align:.15em}
 </style></head><body>
 <div class="wrap">
 
@@ -100,7 +105,7 @@ figure img{cursor:zoom-in}
 
 <h2>Se connecter</h2>
 <ol class="steps">
-<li><b>Ouvrez votre navigateur</b> et allez sur <span class="path">partenaires.media-jeunes.fr</span></li>
+<li><b>Ouvrez votre navigateur</b> et allez sur cette adresse.<p class="menu">partenaires.media-jeunes.fr</p></li>
 <li><b>Entrez l'identifiant et le mot de passe</b> transmis par Média Jeunes à l'établissement. Ils ne figurent pas dans ce guide : demandez-les à la personne qui les détient.</li>
 <li><b>Vous arrivez sur l'Espace Client.</b> Le menu de gauche contient : Accueil, Scénarios, Messages Temporaires, Médias, Visuels, Déconnexion.</li>
 </ol>
@@ -110,7 +115,7 @@ figure img{cursor:zoom-in}
 <p>Les contenus sont rangés en <b>boucles</b>. Une boucle est une suite d'images qui défilent les unes après les autres. La boucle nommée <span class="path">BoucleDefaut</span> est celle que l'écran diffuse quand rien d'autre n'est prévu.</p>
 
 <ol class="steps">
-<li><b>Cliquez sur <span class="path">Visuels</span></b> dans le menu de gauche.</li>
+<li><b>Ouvrez la rubrique Visuels</b> dans le menu de gauche.<p class="menu">Espace Client ▸ Visuels</p></li>
 <li><b>Choisissez la boucle.</b> Pour un contenu courant, prenez <span class="path">BoucleDefaut</span> : c'est celle que l'écran diffuse en permanence. Pour un contenu limité à une période précise, cliquez sur <span class="path">Ajouter une boucle</span> : elle prendra le relais aux dates que vous choisirez, puis l'écran reviendra seul à la boucle par défaut.</li>
 <li><b>Cliquez sur <span class="path">Ajouter un média</span></b> et choisissez votre fichier sur l'ordinateur.</li>
 <li><b>Réglez la durée</b> d'affichage, en secondes, dans la colonne de droite. Quinze secondes est une bonne base.</li>
@@ -193,13 +198,13 @@ figure img{cursor:zoom-in}
 
 <h3>C · Les quatre réglages indispensables</h3>
 <ol class="steps" start="8">
-<li><b>Couper le son</b> : <span class="path">Son ▸ Sortie audio ▸ Désactivé</span>. L'écran est dans un lieu de passage.
+<li><b>Couper le son.</b> L'écran est dans un lieu de passage.<p class="menu">Son ▸ Sortie audio ▸ Désactivé</p>
   <figure class="small"><img src="images/e3a-son.jpg" alt="Menu Son, Sortie audio sur Désactivé" loading="lazy"><figcaption>Sortie audio désactivée.</figcaption></figure></li>
-<li><b>Activer la détection de l'entrée</b> : <span class="path">Paramètres rapides ▸ Commutation Source ▸ Activé</span>. L'écran se place alors tout seul sur l'entrée du boîtier, même après une coupure de courant.
+<li><b>Activer la détection de l'entrée.</b> L'écran se place alors tout seul sur l'entrée du boîtier, même après une coupure de courant.<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
   <figure class="small"><img src="images/e3b-source.jpg" alt="Menu Commutation Source sur Activé" loading="lazy"><figcaption>Commutation Source activée.</figcaption></figure></li>
-<li><b>Désactiver l'extinction automatique</b> : <span class="path">Général ▸ Marche</span>, puis décocher <span class="path">Arrêt pour absence de réception infrarouge</span>. Sans cela, l'écran s'éteint seul au bout de 4 heures, faute de recevoir un ordre de la télécommande.
+<li><b>Désactiver l'extinction automatique.</b> Sans cela, l'écran s'éteint seul au bout de 4 heures, faute de recevoir un ordre de la télécommande.<p class="menu">Général ▸ Marche ▸ décocher « Arrêt pour absence de réception infrarouge »</p>
   <figure class="small"><img src="images/e3c-veille.jpg" alt="Menu Général puis Marche, avec les arrêts automatiques" loading="lazy"><figcaption>C'est la deuxième ligne qu'il faut décocher.</figcaption></figure></li>
-<li><b>Programmer l'allumage et l'extinction</b> : <span class="path">Paramètres rapides ▸ Programmateur</span>, puis <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.
+<li><b>Programmer l'allumage et l'extinction</b> à <b>07 h 30</b> et <b>18 h 30</b>, du lundi au vendredi.<p class="menu">Paramètres rapides ▸ Programmateur</p>
   <figure class="small"><img src="images/e4-programmateur.jpg" alt="Programmation 07h30 et 18h30 du lundi au vendredi" loading="lazy"><figcaption>Ce réglage remplace l'extinction automatique désactivée juste avant.</figcaption></figure></li>
 </ol>
 

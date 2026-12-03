@@ -235,6 +235,11 @@ figure img{cursor:zoom-in}
 .lb-hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:max(14px,env(safe-area-inset-left,0px));
   color:#9fb0c2;font-size:.84rem}
 @media print{figure img{cursor:auto}.lb{display:none!important}}
+.menu{display:block;font:600 1.03rem/1.55 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border-radius:9px;padding:.55rem .85rem;margin:.15rem 0 .8rem;
+  overflow-wrap:break-word;letter-spacing:-.01em}
+.menu::before{content:"Menu  ";font:600 .68rem/1 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;opacity:.65;vertical-align:.15em}
 </style>
 
 <div class="shell">
@@ -458,7 +463,8 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 3</p>
         <h4>Brancher le boîtier à l’écran, en HDMI</h4>
-<p>J’ai relié le boîtier à l’écran avec le câble HDMI : côté boîtier une prise <b>micro-HDMI</b>, côté écran l’entrée <span class="path">HDMI&nbsp;1</span>.</p>
+<p class="menu">Boîtier ▸ prise micro-HDMI &nbsp;→&nbsp; Écran ▸ entrée HDMI 1</p>
+        <p>J’ai relié le boîtier à l’écran avec le câble HDMI : côté boîtier une prise <b>micro-HDMI</b>, côté écran l’entrée <b>HDMI 1</b>.</p>
 <p><b>Un ordre à respecter :</b> ce câble doit être branché <i>avant</i> que le boîtier démarre. Sinon le boîtier ne détecte pas l’écran, et l’image n’apparaît pas.</p>
 <ol class="marks">
           <li>Le câble HDMI, branché sur l’écran.</li>
@@ -541,7 +547,7 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 9</p>
         <h4>Couper le son</h4>
-<p><span class="path">Son ▸ Sortie audio ▸ Désactivé</span></p>
+<p class="menu">Son ▸ Sortie audio ▸ Désactivé</p>
 <p>L’écran est dans un lieu de passage, près des salles. Un son qui démarre sans prévenir gênerait les cours. J’ai coupé la sortie audio plutôt que de baisser le volume : un volume peut être remonté par erreur avec la télécommande, une sortie désactivée non.</p>
       </div>
       <div class="proof">
@@ -554,7 +560,7 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 10</p>
         <h4>Activer la commutation source</h4>
-<p><span class="path">Paramètres rapides ▸ Commutation Source ▸ Activé</span></p>
+<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
 <p>L’écran cherche alors tout seul une entrée qui reçoit une image, dans l’ordre <span class="path">HDMI 1 → HDMI 2 → HDMI 3</span>. Le boîtier étant branché sur HDMI 1, l’écran se place dessus sans que personne touche à la télécommande, y compris après une coupure de courant.</p>
       </div>
       <div class="proof">
@@ -567,7 +573,7 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 11</p>
         <h4>Désactiver l’extinction automatique</h4>
-<p><span class="path">Général ▸ Marche</span></p>
+<p class="menu">Général ▸ Marche</p>
 <p>Ce menu rassemble toutes les extinctions automatiques de l’écran. Sur la photo, le curseur est sur <span class="path">Arrêt pour absence de signal (15 min.)</span>, dont l’infobulle explique le fonctionnement. Le réglage juste en dessous, <span class="path">Arrêt pour absence de réception infrarouge</span>, est celui que le guide demande de décocher : c’est lui qui éteint l’écran au bout de 4 heures sans ordre de la télécommande.</p>
 <p>Un écran d’information n’est jamais piloté à la télécommande de la journée. Sans cette modification, il s’éteindrait tout seul chaque matin, en pleine utilisation.</p>
       </div>
@@ -582,7 +588,7 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 12</p>
         <h4>Programmer l’allumage et l’extinction</h4>
-<p><span class="path">Paramètres rapides ▸ Programmateur</span></p>
+<p class="menu">Paramètres rapides ▸ Programmateur</p>
 <p>J’ai créé deux programmations, du <b>lundi au vendredi</b> : <b>allumage à 07 h 30</b>, avant l’arrivée des élèves, et <b>extinction à 18 h 30</b>, après la fin des cours.</p>
 <div class="expl"><b>En clair.</b> Les deux derniers réglages vont ensemble. En désactivant la veille, j’ai retiré à l’écran sa façon de s’éteindre tout seul ; le programmateur lui en redonne une, mais choisie par nous, à heure fixe, au lieu de dépendre de la télécommande. L’écran ne consomme donc ni la nuit ni le week-end.</div>
       </div>
@@ -612,7 +618,8 @@ figure img{cursor:zoom-in}
       <div class="txt">
         <p class="badge">Étape 14</p>
         <h4>Vérifier la configuration réseau du boîtier</h4>
-<p>J’ai ouvert <span class="path">Paramètres ▸ Configuration réseau avancée</span> pour comparer la configuration avec la procédure du guide, puis j’ai refermé la fenêtre <b>sans rien modifier</b> : le boîtier recevait bien son adresse, il n’y avait donc rien à corriger.</p>
+<p class="menu">Paramètres ▸ Configuration réseau avancée</p>
+        <p>J’ai ouvert cette fenêtre pour comparer la configuration avec la procédure du guide, puis je l’ai refermée <b>sans rien modifier</b> : le boîtier recevait bien son adresse, il n’y avait donc rien à corriger.</p>
 <p>Le guide ne demande une adresse IP fixe que « si nécessaire ». Le boîtier affichant son contenu, l’adresse automatique suffisait.</p>
 <div class="ia"><b>Aide de l’IA</b><p>J’ai photographié la fenêtre d’adresse IP et je l’ai envoyée à Claude en lui demandant quelle adresse et quel serveur DNS saisir. Il m’a renvoyé à la phrase du guide, « si nécessaire » : comme le boîtier fonctionnait déjà, il n’y avait pas d’adresse fixe à configurer.</p></div>
       </div>
