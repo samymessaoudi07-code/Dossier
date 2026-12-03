@@ -27,6 +27,17 @@ p{margin:.4rem 0}
 .lead{color:var(--soft);font-size:1.05rem;margin:0 0 1.4rem}
 .eyebrow{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
 .part{color:var(--soft);font-size:.95rem;margin:.2rem 0 1.2rem}
+.sect{background:var(--accent);color:#fff;border-radius:14px;padding:1.05rem 1.3rem;margin:3.2rem 0 1.3rem}
+.sect-n{display:block;font:600 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.72;margin-bottom:.35rem}
+.sect h2{font:700 clamp(1.5rem,4.6vw,2.05rem)/1.12 var(--display);letter-spacing:-.022em;
+  margin:0;padding:0;border:0;color:#fff}
+.sect p{margin:.35rem 0 0;font-size:.95rem;opacity:.85}
+.toc{display:grid;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.toc a{display:flex;gap:.7rem;align-items:baseline;text-decoration:none;color:var(--ink);
+  background:var(--card2);border:1px solid var(--rule);border-radius:9px;padding:.5rem .75rem}
+.toc a:hover{border-color:var(--accent)}
+.toc b{font:600 1rem/1.3 var(--display)}
+.toc em{margin-left:auto;font:500 .82rem/1.3 var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
 ul{padding-left:1.2rem;margin:.4rem 0}
 li{margin:.3rem 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
@@ -85,7 +96,9 @@ figure img{cursor:zoom-in}
   body{background:#fff;font-size:10pt}
   .wrap{max-width:none;padding:0}
   h2{break-after:avoid}
-  figure,.card,.tw,.tip,.stop,.steps>li{break-inside:avoid}
+  figure,.card,.tw,.tip,.stop,.steps>li,.sect{break-inside:avoid}
+  .sect{break-after:avoid;break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sect:first-of-type{break-before:auto}
   figure img{max-height:62mm;width:auto;cursor:auto}
   .lb{display:none!important}
 }
@@ -96,7 +109,7 @@ figure img{cursor:zoom-in}
 
 <p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
 <h1>L'écran d'information, étape par étape</h1>
-<p class="lead">Installer : étapes 1 à 13. Pas d'Internet : 14 à 16. Changer ce qui s'affiche : 17 à 23.</p>
+<p class="lead">23 étapes, dans l'ordre, réparties en cinq parties.</p>
 
 <div class="card">
 <h3>À avoir sous la main</h3>
@@ -105,13 +118,24 @@ figure img{cursor:zoom-in}
 <li>Le câble HDMI et le bloc d'alimentation du boîtier.</li>
 <li>Un câble réseau, ou le code du Wi-Fi.</li>
 <li>La télécommande de l'écran.</li>
-<li>Un clavier et une souris USB — étapes 14 à 16.</li>
-<li>Les identifiants de l'Espace Client — étapes 17 à 23.</li>
+<li>Un clavier et une souris USB — partie 4.</li>
+<li>Les identifiants de l'Espace Client — partie 5.</li>
+</ul>
+<ul class="toc">
+<li><a href="#p1"><b>1 · Installation</b><em>étapes 1-4</em></a></li>
+<li><a href="#p2"><b>2 · Réglages de la télé</b><em>étapes 5-11</em></a></li>
+<li><a href="#p3"><b>3 · Programmation de la télé</b><em>étapes 12-13</em></a></li>
+<li><a href="#p4"><b>4 · Le boîtier</b><em>étapes 14-16</em></a></li>
+<li><a href="#p5"><b>5 · Publier un contenu</b><em>étapes 17-23</em></a></li>
+<li><a href="#pb"><b>En cas de problème</b><em>tableau</em></a></li>
 </ul>
 </div>
 
-<h2>Partie 1 — Brancher</h2>
-<p class="part">Étapes 1 à 4.</p>
+<header class="sect" id="p1">
+<span class="sect-n">Partie 1 · Étapes 1 à 4</span>
+<h2>Installation</h2>
+<p>Brancher l'écran et le boîtier.</p>
+</header>
 
 <ol class="steps">
 
@@ -139,8 +163,11 @@ figure img{cursor:zoom-in}
 
 </ol>
 
-<h2>Partie 2 — Configurer l'écran</h2>
-<p class="part">Étapes 5 à 13. À la première mise sous tension.</p>
+<header class="sect" id="p2">
+<span class="sect-n">Partie 2 · Étapes 5 à 11</span>
+<h2>Réglages de la télé</h2>
+<p>L'assistant de première mise sous tension, puis quatre réglages dans les menus.</p>
+</header>
 
 <ol class="steps" style="counter-reset:s 4">
 
@@ -182,6 +209,16 @@ figure img{cursor:zoom-in}
 <figure><img src="images/e3c-veille.jpg" alt="Menu MARCHE, ligne Arrêt pour absence de réception infrarouge" loading="lazy"><figcaption>La deuxième ligne du menu Marche.</figcaption></figure>
 </li>
 
+</ol>
+
+<header class="sect" id="p3">
+<span class="sect-n">Partie 3 · Étapes 12 à 13</span>
+<h2>Programmation de la télé</h2>
+<p>Les horaires d'allumage et la vérification finale.</p>
+</header>
+
+<ol class="steps" style="counter-reset:s 11">
+
 <li><b>Programmer l'allumage et l'extinction</b>
 <p><b>Ajouter</b> à gauche : 07:30. <b>Ajouter</b> à droite : 18:30. Lundi à vendredi.</p>
 <p class="menu">Paramètres rapides ▸ Programmateur ▸ Paramétrage de l'heure active / désactivée</p>
@@ -196,8 +233,11 @@ figure img{cursor:zoom-in}
 
 </ol>
 
-<h2>Partie 3 — Pas d'Internet</h2>
-<p class="part">Étapes 14 à 16. Seulement si l'écran affiche une page d'erreur.</p>
+<header class="sect" id="p4">
+<span class="sect-n">Partie 4 · Étapes 14 à 16</span>
+<h2>Le boîtier</h2>
+<p>Seulement si l'écran affiche une page d'erreur au lieu des contenus.</p>
+</header>
 
 <ol class="steps" style="counter-reset:s 13">
 
@@ -221,8 +261,11 @@ figure img{cursor:zoom-in}
 
 </ol>
 
-<h2>Partie 4 — Changer ce qui s'affiche</h2>
-<p class="part">Étapes 17 à 23. Depuis n'importe quel ordinateur du lycée.</p>
+<header class="sect" id="p5">
+<span class="sect-n">Partie 5 · Étapes 17 à 23</span>
+<h2>Publier un contenu</h2>
+<p>L'Espace Client, depuis n'importe quel ordinateur du lycée. C'est la partie à utiliser au quotidien.</p>
+</header>
 
 <ol class="steps" style="counter-reset:s 16">
 
@@ -274,7 +317,11 @@ figure img{cursor:zoom-in}
 
 </ol>
 
+<header class="sect" id="pb">
+<span class="sect-n">Annexe</span>
 <h2>En cas de problème</h2>
+<p>Le symptôme à gauche, l'étape à refaire à droite.</p>
+</header>
 
 <div class="tw">
 <table>
