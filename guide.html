@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de l'écran d'information — Lycée Samuel de Champlain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f4f6f9; --card:#fff; --card2:#f8fafc;
+  --ink:#121b24; --soft:#5b6a78; --rule:#dde3ea;
+  --accent:#0f4c81; --accent-soft:#e7eff7;
+  --warn:#845109; --warn-soft:#fbf0db;
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+.wrap{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:1.6rem}
+.bar i{flex:1}
+h1{font:700 clamp(1.8rem,5vw,2.5rem)/1.12 var(--display);letter-spacing:-.022em;margin:0 0 .5rem;text-wrap:balance}
+h2{font:600 1.35rem/1.25 var(--display);margin:2.6rem 0 .6rem;padding-top:.7rem;border-top:2px solid var(--ink)}
+h3{font:600 1.05rem/1.3 var(--display);margin:1.6rem 0 .3rem}
+p{margin:.55rem 0}
+.lead{color:var(--soft);font-size:1.1rem;margin:0 0 1.6rem}
+.eyebrow{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+ol,ul{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.45rem 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1rem 0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 0 3.1rem;margin:0 0 1.4rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;
+  border-radius:50%;background:var(--accent);color:#fff;font:700 1.05rem/2.2rem var(--display);text-align:center}
+.steps b{font-family:var(--display)}
+.path{font:500 .9em/1.6 var(--mono);background:var(--card2);border:1px solid var(--rule);
+  border-radius:5px;padding:.1em .4em;overflow-wrap:break-word;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:1rem 0}
+.warn{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:1rem 0}
+.note>:first-child,.warn>:first-child{margin-top:0}
+.note>:last-child,.warn>:last-child{margin-bottom:0}
+.note b:first-child,.warn b:first-child{font-family:var(--display)}
+figure{margin:1.2rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:.5rem .7rem;font-size:.88rem;color:var(--soft)}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.97rem;min-width:28rem}
+th,td{padding:.65rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font:600 .76rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);background:var(--card2)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.2rem 1.3rem;margin:1.2rem 0}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--soft);font-size:.92rem}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .wrap{max-width:none;padding:0}
+  h2{break-after:avoid}
+  figure,.card,.tw,.note,.warn,.steps>li{break-inside:avoid}
+}
+</style></head><body>
+<div class="wrap">
+
+<div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
+
+<p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
+<h1>L'écran d'information : mode d'emploi</h1>
+<p class="lead">Comment changer ce qui s'affiche sur l'écran, et quoi faire si quelque chose ne va pas. Aucune connaissance technique n'est nécessaire.</p>
+
+<div class="card">
+<h3 style="margin-top:0">En deux mots, comment ça marche</h3>
+<p>L'écran n'est relié à aucun ordinateur. Un petit boîtier posé à côté de lui va chercher tout seul, par Internet, ce qu'il doit afficher.</p>
+<p>Vous préparez les contenus sur un site web, l'<b>Espace Client</b>, depuis n'importe quel ordinateur du lycée. Le boîtier les récupère et les montre à l'écran. Vous n'avez jamais besoin de toucher à l'écran lui-même.</p>
+</div>
+
+<h2>Se connecter</h2>
+<ol class="steps">
+<li><b>Ouvrez votre navigateur</b> et allez sur <span class="path">partenaires.media-jeunes.fr</span></li>
+<li><b>Entrez l'identifiant et le mot de passe</b> transmis par Média Jeunes à l'établissement. Ils ne figurent pas dans ce guide : demandez-les à la personne qui les détient.</li>
+<li><b>Vous arrivez sur l'Espace Client.</b> Le menu de gauche contient : Accueil, Scénarios, Messages Temporaires, Médias, Visuels, Déconnexion.</li>
+</ol>
+<div class="note"><b>La rubrique à retenir : Visuels.</b> C'est là que tout se passe pour changer ce qui s'affiche. Les autres rubriques ne vous serviront pas au quotidien.</div>
+
+<h2>Changer ce qui s'affiche</h2>
+<p>Les contenus sont rangés en <b>boucles</b>. Une boucle est une suite d'images qui défilent les unes après les autres. La boucle nommée <span class="path">BoucleDefaut</span> est celle que l'écran diffuse quand rien d'autre n'est prévu.</p>
+
+<ol class="steps">
+<li><b>Cliquez sur <span class="path">Visuels</span></b> dans le menu de gauche.</li>
+<li><b>Choisissez une boucle</b> dans la colonne de gauche, ou cliquez sur <span class="path">Ajouter une boucle</span> pour en créer une nouvelle. Créer une boucle à part est plus prudent : si quelque chose ne va pas, l'écran continue d'afficher la boucle habituelle.</li>
+<li><b>Cliquez sur <span class="path">Ajouter un média</span></b> et choisissez votre fichier sur l'ordinateur.</li>
+<li><b>Réglez la durée</b> d'affichage, en secondes, dans la colonne de droite. Quinze secondes est une bonne base.</li>
+<li><b>Programmez les dates</b> dans la partie <span class="path">Programmer</span> : une date de début, une date de fin. Juste en dessous, cochez les jours de la semaine concernés.</li>
+<li><b>Cliquez sur <span class="path">Enregistrer</span></b>, en haut à droite. C'est l'étape qu'on oublie le plus souvent.</li>
+</ol>
+
+<figure><img src="images/espace-client-visuels.jpg" alt="Page Visuels de l'Espace Client, avec la liste des boucles à gauche, le média et sa durée à droite, et la programmation des dates en dessous" loading="lazy"><figcaption>La page <b>Visuels</b> : les boucles à gauche, le contenu et sa durée à droite, les dates en dessous.</figcaption></figure>
+
+<div class="note"><b>Combien de temps avant que ça change ?</b> Le boîtier vérifie régulièrement s'il y a du nouveau. Comptez quelques minutes avant de voir le changement sur l'écran. Inutile de recharger la page ou de toucher à l'écran.</div>
+
+<h2>Quels fichiers sont acceptés</h2>
+<div class="tw"><table>
+<tbody>
+<tr><th>Formats</th><td>Tous les types de fichiers, <b>sauf les diaporamas</b> (PowerPoint, Impress). Une image ou un PDF fonctionne très bien.</td></tr>
+<tr><th>Poids</th><td><b>50 Mo maximum</b> par fichier.</td></tr>
+<tr><th>Dimensions</th><td><b>1440 × 1020 pixels</b> pour occuper correctement la zone du lycée. Une image aux mauvaises proportions sera déformée ou entourée de blanc.</td></tr>
+<tr><th>Durée</th><td>Réglable pour chaque contenu, en secondes.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Les horaires de l'écran</h2>
+<p>L'écran s'allume et s'éteint tout seul : <b>allumage à 7 h 30, extinction à 18 h 30, du lundi au vendredi</b>. Personne n'a à l'éteindre le soir, et il ne consomme ni la nuit ni le week-end.</p>
+<p>Ces horaires sont réglés dans l'écran lui-même, pas dans l'Espace Client. Pour les modifier, il faut la télécommande.</p>
+
+<h2>Si quelque chose ne va pas</h2>
+<div class="tw"><table>
+<thead><tr><th>Ce que vous voyez</th><th>Ce que vous pouvez faire</th></tr></thead>
+<tbody>
+<tr><td>L'écran est noir alors que le lycée est ouvert.</td><td>Vérifiez que la multiprise est allumée, puis appuyez sur le bouton d'alimentation de la télécommande.</td></tr>
+<tr><td>L'écran affiche « Aucun signal ».</td><td>Vérifiez que le petit boîtier blanc et rouge est alimenté. Débranchez puis rebranchez son alimentation, et attendez une minute.</td></tr>
+<tr><td>Le contenu n'est plus à jour, ou l'image est figée.</td><td>Débranchez puis rebranchez l'alimentation du boîtier : il redémarre et recharge les contenus.</td></tr>
+<tr><td>Le message « Aucun accès à Internet » s'affiche.</td><td>Vérifiez que le câble réseau est bien enfoncé dans le boîtier et dans la prise murale, puis redémarrez le boîtier. Si le message revient, essayez un autre câble et une autre prise.</td></tr>
+<tr><td>L'image est zoomée ou déformée.</td><td>Ne touchez pas aux réglages : prévenez le référent. Il s'agit d'une option de l'écran appelée « Mur vidéo », qu'il faut désactiver.</td></tr>
+<tr><td>Votre contenu n'apparaît pas.</td><td>Vérifiez trois choses : avez-vous cliqué sur Enregistrer ? Les dates de diffusion couvrent-elles aujourd'hui ? Le jour de la semaine est-il coché ?</td></tr>
+</tbody>
+</table></div>
+
+<div class="warn"><b>La règle la plus importante.</b> Ne débranchez jamais le câble HDMI pendant que le boîtier fonctionne. L'écran ne retrouve pas l'image tout seul, et il faut alors redémarrer les deux appareils dans le bon ordre.</div>
+
+<h2>Le résultat</h2>
+<figure><img src="images/test-affiche.jpg" alt="L'écran du lycée affichant un document publié depuis l'Espace Client" loading="lazy"><figcaption>Un document publié depuis l'Espace Client, affiché sur l'écran le lendemain matin.</figcaption></figure>
+
+<footer>
+<p>Guide rédigé en décembre 2026 par Samy, stagiaire au lycée Samuel de Champlain, à la suite de l'installation de l'écran et de son boîtier. Pour toute question technique qui dépasse ce guide, contacter Média Jeunes ou le service informatique de l'établissement.</p>
+</footer>
+
+</div>
+</body></html>
