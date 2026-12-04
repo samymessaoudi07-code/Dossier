@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Guide de l'écran d'information — Lycée Samuel de Champlain</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -35,7 +35,6 @@ p{margin:.4rem 0}
 .toc{display:grid;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
 .toc a{display:flex;gap:.7rem;align-items:baseline;text-decoration:none;color:var(--ink);
   background:var(--card2);border:1px solid var(--rule);border-radius:9px;padding:.5rem .75rem}
-.toc a:hover{border-color:var(--accent)}
 .toc b{font:600 1rem/1.3 var(--display)}
 .toc em{margin-left:auto;font:500 .82rem/1.3 var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
 ul{padding-left:1.2rem;margin:.4rem 0}
@@ -95,7 +94,6 @@ figure img{cursor:zoom-in}
 .lb-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + .7rem);right:max(12px,env(safe-area-inset-right,0px));
   width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
   font:400 1.5rem/1 system-ui;cursor:pointer}
-.lb-x:hover{background:rgba(255,255,255,.26)}
 .lb-hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:max(14px,env(safe-area-inset-left,0px));
   color:#9fb0c2;font-size:.84rem}
 @media print{
@@ -108,14 +106,116 @@ figure img{cursor:zoom-in}
   figure img{max-height:62mm;width:auto;cursor:auto}
   .lb{display:none!important}
 }
+
+/* --- finitions, d'après les principes d'Emil Kowalski : peu de mouvement, rapide, jamais décoratif --- */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ring:rgb(18 27 36 / .09);
+  --raised:0 0 0 1px var(--ring),0 1px 2px rgb(18 27 36 / .05);
+}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+a,button{touch-action:manipulation}
+
+/* Surfaces en relief : ombre semi-transparente plutôt que bordure pleine */
+figure,.card,.tw,.toc a{border:0;box-shadow:var(--raised)}
+
+/* Chiffres des étapes à chasse fixe ; titres de partie décollés du bord après un saut du sommaire */
+.steps>li::before,.legend li::before{font-variant-numeric:tabular-nums}
+.sect{scroll-margin-top:1rem}
+
+/* Retour au toucher : léger enfoncement */
+.toc a,.lb-x{transition:transform 140ms var(--ease-out),background-color 150ms ease,box-shadow 150ms ease}
+.toc a:active{transform:scale(.98)}
+.lb-x:active{transform:scale(.95)}
+
+/* Survol réservé à la souris : pas d'état bloqué après un appui sur téléphone */
+@media (hover:hover) and (pointer:fine){
+  .toc a:hover{box-shadow:0 0 0 1px var(--accent),0 1px 2px rgb(18 27 36 / .05)}
+  .lb-x:hover{background:rgba(255,255,255,.26)}
+}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Visionneuse : fondu et léger zoom à l'ouverture, fermeture plus rapide */
+.lb{display:block;visibility:hidden;opacity:0;pointer-events:none;
+  transition:opacity 160ms var(--ease-out),visibility 0s linear 160ms}
+.lb.on{visibility:visible;opacity:1;pointer-events:auto;
+  transition:opacity 220ms var(--ease-out),visibility 0s}
+.lb img{transform:scale(.96);transition:transform 160ms var(--ease-out)}
+.lb.on img{transform:none;transition:transform 240ms var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  .lb img,.lb.on img{transform:none;transition:none}
+  .toc a:active,.lb-x:active{transform:none}
+}
+/* --- Fond animé : dégradés liquides bleu nuit (#0B132B), ardoise (#1C2541) et bleu-vert (#3A506B)
+   qui dérivent lentement de gauche à droite, en boucle de 10 s sans à-coup. Chaque nappe entre en fondu,
+   glisse vers la droite et s'efface ; trois nappes décalées d'un tiers de cycle gardent une luminosité
+   constante. Seuls transform et opacity bougent (carte graphique). Figé si l'utilisateur réduit les
+   animations, absent à l'impression. Le texte du guide reste sur une feuille claire, immobile. --- */
+html{background:#0B132B}
+body{background:transparent}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(115deg,#0B132B 0%,#1C2541 52%,#0B132B 100%)}
+.bg i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
+  animation:bg-drift 10s linear infinite;animation-delay:var(--dl)}
+@keyframes bg-drift{
+  0%{transform:translate3d(calc(var(--dx) * -1),0,0);opacity:0}
+  16.667%{opacity:.25}
+  33.333%{opacity:.75}
+  50%{opacity:1}
+  66.667%{opacity:.75}
+  83.333%{opacity:.25}
+  100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}
+}
+.bg::before{content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(120% 90% at 50% 35%,transparent 55%,rgb(4 7 18 / .4))}
+.bg::after{content:"";position:absolute;inset:0;z-index:2;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:47rem;
+  padding:0 max(10px,env(safe-area-inset-right,0px)) 3rem max(10px,env(safe-area-inset-left,0px))}
+.hero{padding:clamp(2.4rem,9vh,5.5rem) .6rem clamp(1.6rem,5vh,2.8rem);color:#e8eef6}
+.hero .eyebrow{color:#b9d3ee}
+.hero h1{color:#f5f8fc}
+.hero .lead{color:rgb(232 238 246 / .82);margin-bottom:0}
+.sheet{background:var(--paper);border-radius:22px;padding:.1rem clamp(1rem,3.4vw,1.5rem) 1.6rem;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .06),0 30px 80px -40px rgb(0 0 0 / .7)}
+.sheet>.card:first-child{margin-top:1.3rem}
+@media (prefers-reduced-motion:reduce){.bg i{animation-play-state:paused}}
+@media print{
+  html,body{background:#fff!important}
+  .bg{display:none}
+  .wrap{padding:0}
+  .hero{padding:0 0 1rem;color:var(--ink)}
+  .hero .eyebrow{color:var(--accent)}
+  .hero h1{color:var(--ink)}
+  .hero .lead{color:var(--soft)}
+  .sheet{background:none;box-shadow:none;border-radius:0;padding:0}
+}
 </style></head><body>
+<div class="bg" aria-hidden="true">
+<i style="--x:72%;--y:24%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:-2vh;--dl:-1.667s"></i>
+<i style="--x:36%;--y:56%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:2vh;--dl:-5s"></i>
+<i style="--x:84%;--y:92%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:-2vh;--dl:-8.333s"></i>
+<i style="--x:28%;--y:22%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:3vh;--dl:0s"></i>
+<i style="--x:62%;--y:62%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:-3vh;--dl:-3.333s"></i>
+<i style="--x:18%;--y:88%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:2vh;--dl:-6.667s"></i>
+<i style="--x:52%;--y:42%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:-2vh;--dl:-.833s"></i>
+<i style="--x:10%;--y:62%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:3vh;--dl:-4.167s"></i>
+<i style="--x:88%;--y:12%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:2vh;--dl:-7.5s"></i>
+</div>
 <div class="wrap">
+<header class="hero">
 
 <div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
 
 <p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
 <h1>L'écran d'information, étape par étape</h1>
 <p class="lead">23 étapes, dans l'ordre, réparties en cinq parties.</p>
+</header>
+<div class="sheet">
 
 <div class="card">
 <h3>À avoir sous la main</h3>
@@ -355,28 +455,40 @@ figure img{cursor:zoom-in}
 <footer>
 <p>Guide d'installation et d'utilisation de l'écran d'information — lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne, décembre 2026. Les photos s'agrandissent d'un clic.</p>
 </footer>
+</div>
 
 </div>
 <script>
 (function(){
   var lb=document.createElement('div');lb.className='lb';
+  lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo agrandie');
   lb.innerHTML='<span class="lb-hint">Cliquer sur l\'image pour zoomer encore</span>'+
     '<button class="lb-x" aria-label="Fermer">&times;</button><img alt=""><div class="lb-cap"></div>';
   document.body.appendChild(lb);
-  var im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap');
+  var im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap'),btn=lb.querySelector('.lb-x'),last=null;
+  function open(t){
+    last=document.activeElement;
+    im.src=t.currentSrc||t.src;im.alt=t.alt||'';
+    var fc=t.closest('figure').querySelector('figcaption');
+    cap.innerHTML=fc?fc.innerHTML:'';cap.style.display=fc?'':'none';
+    lb.classList.remove('zoom');lb.scrollTop=0;lb.classList.add('on');
+    document.body.style.overflow='hidden';btn.focus({preventScroll:true});
+  }
+  function close(){
+    if(!lb.classList.contains('on'))return;
+    lb.classList.remove('on','zoom');document.body.style.overflow='';
+    if(last&&last.focus)last.focus({preventScroll:true});
+  }
   document.addEventListener('click',function(e){
     var t=e.target;
-    if(t.tagName==='IMG'&&t.closest('figure')&&!t.closest('.lb')){
-      im.src=t.currentSrc||t.src;im.alt=t.alt||'';
-      var fc=t.closest('figure').querySelector('figcaption');
-      cap.innerHTML=fc?fc.innerHTML:'';cap.style.display=fc?'':'none';
-      lb.classList.remove('zoom');lb.classList.add('on');lb.scrollTop=0;return;
+    if(lb.classList.contains('on')){
+      if(t===im){lb.classList.toggle('zoom');}
+      else if(lb.contains(t)){close();}
+      return;
     }
-    if(!lb.classList.contains('on'))return;
-    if(t===im){lb.classList.toggle('zoom');return;}
-    lb.classList.remove('on','zoom');
+    if(t.tagName==='IMG'&&t.closest('figure'))open(t);
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on','zoom');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body></html>
