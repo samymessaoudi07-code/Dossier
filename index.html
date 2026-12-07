@@ -406,7 +406,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   text-align:center;line-height:1.55;background:rgba(15,14,20,.92);box-shadow:0 0 0 1px rgba(231,228,238,.22);
   opacity:0;pointer-events:none;transition:opacity .2s ease}
 .vk-toast.on{opacity:1}
-/* Sans WebGL : les six parties s'affichent en grille simple, avec les mêmes photos */
+/* Sans WebGL : les cinq parties s'affichent en grille simple, avec les mêmes photos */
 .vk.no-gl .vk-list{inset:16% max(6vw,16px) 14%;width:auto;height:auto;margin:0;overflow:auto;clip-path:none;white-space:normal;
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40vw),1fr));gap:2vw;align-content:center;touch-action:pan-y}
 .vk.no-gl .vk-list a{display:grid;gap:.7em;color:var(--txt);text-decoration:none}
@@ -437,7 +437,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   <div class="vk-labs" aria-hidden="true"></div>
   <h1 class="vk-sr">Dossier numérique personnel de Samy, CS SNO : menu</h1>
 
-  <button class="vk-a vk-n1" type="button" data-toast="Dossier numérique — 6 parties">Dossier.num</button>
+  <button class="vk-a vk-n1" type="button" data-toast="Dossier numérique — 5 parties">Dossier.num</button>
   <button class="vk-a vk-n2" type="button" aria-pressed="false">Liste/grille</button>
   <div class="vk-logo" aria-hidden="true">
     <svg viewBox="0 0 40 46"><path d="M20 2v10M14 6h12"/><circle cx="20" cy="21" r="7"/><circle cx="20" cy="21" r="2.4" fill="#e7e4ee" stroke="none"/><path d="M9 21h4M27 21h4M20 28v6M20 34l-6 9M20 34l6 9"/></svg>
@@ -456,8 +456,6 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <a href="#pole-2" data-code="PÔLE 02" data-desc="Services logiciels&nbsp;: mise en service d’un écran d’affichage dynamique LG 55 pouces et de son boîtier Média Jeunes."><img src="images/m-pole2.jpg" alt=""><span>Pôle 2&nbsp;: Services logiciels</span></a>
     <a href="#pole-3" data-code="PÔLE 03" data-desc="Accompagnement et support&nbsp;: dépannage de l’affichage, diagnostic des problèmes rencontrés et accompagnement de l’équipe."><img src="images/m-pole3.jpg" alt=""><span>Pôle 3&nbsp;: Accompagnement et support</span></a>
     <a href="#outils" data-code="OUTILS" data-desc="Annexe&nbsp;: le matériel, la documentation et les logiciels qui m’ont servi, et ce que j’ai fait moi-même."><img src="images/m-outils.jpg" alt=""><span>Outils utilisés</span></a>
-    <a href="guide.html" data-code="PAS À PAS" data-go="Ouvrir le pas à pas" data-desc="Le pas à pas pour installer l’écran et le boîtier, régler la télé, puis publier des messages et des images."><img src="images/m-guide.jpg" alt=""><span>Pas à pas de l’écran</span></a>
-    <a href="guide-complet.html" data-code="GUIDE" data-go="Ouvrir le guide" data-desc="Le guide détaillé de l’écran : chaque étape avec sa photo et la raison du réglage, le dépannage et le lexique."><img src="images/m-guide-complet.jpg" alt=""><span>Guide de l’écran</span></a>
   </div>
 
   <button class="vk-a vk-sfx" type="button" aria-pressed="false" aria-label="Son des interactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w" d="M18 7a7 7 0 0 1 0 10"/></svg>Son</button>
