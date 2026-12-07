@@ -1,13 +1,6 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f1f4f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
-<style>[hidden]{display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Dossier numérique personnel – CS SNO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Mise en page : page de documentation technique — index à gauche, étapes numérotées dont la preuve est posée à côté du texte. */
@@ -437,8 +430,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 }
 @media print{#s-menu{display:none!important}body.menu-on{background:#fff!important;overflow:visible!important}body.menu-on .shell{display:block!important}}
 </style>
-</head>
-<body>
+
 <!-- ============ MENU DE DÉMARRAGE : galerie WebGL ============ -->
 <section id="s-menu" class="vk" hidden aria-label="Menu de démarrage">
   <canvas class="vk-gl" aria-hidden="true"></canvas>
@@ -464,7 +456,8 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <a href="#pole-2" data-code="PÔLE 02" data-desc="Services logiciels&nbsp;: mise en service d’un écran d’affichage dynamique LG 55 pouces et de son boîtier Média Jeunes."><img src="images/m-pole2.jpg" alt=""><span>Pôle 2&nbsp;: Services logiciels</span></a>
     <a href="#pole-3" data-code="PÔLE 03" data-desc="Accompagnement et support&nbsp;: dépannage de l’affichage, diagnostic des problèmes rencontrés et accompagnement de l’équipe."><img src="images/m-pole3.jpg" alt=""><span>Pôle 3&nbsp;: Accompagnement et support</span></a>
     <a href="#outils" data-code="OUTILS" data-desc="Annexe&nbsp;: le matériel, la documentation et les logiciels qui m’ont servi, et ce que j’ai fait moi-même."><img src="images/m-outils.jpg" alt=""><span>Outils utilisés</span></a>
-    <a href="guide.html" data-code="GUIDE" data-go="Ouvrir le guide" data-desc="Le guide pas à pas pour installer l’écran et le boîtier, régler la télé, puis publier des messages et des images."><img src="images/m-guide.jpg" alt=""><span>Guide de l’écran</span></a>
+    <a href="guide.html" data-code="PAS À PAS" data-go="Ouvrir le pas à pas" data-desc="Le pas à pas pour installer l’écran et le boîtier, régler la télé, puis publier des messages et des images."><img src="images/m-guide.jpg" alt=""><span>Pas à pas de l’écran</span></a>
+    <a href="guide-complet.html" data-code="GUIDE" data-go="Ouvrir le guide" data-desc="Le guide détaillé de l’écran : chaque étape avec sa photo et la raison du réglage, le dépannage et le lexique."><img src="images/m-guide-complet.jpg" alt=""><span>Guide de l’écran</span></a>
   </div>
 
   <button class="vk-a vk-sfx" type="button" aria-pressed="false" aria-label="Son des interactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w" d="M18 7a7 7 0 0 1 0 10"/></svg>Son</button>
@@ -578,7 +571,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   <div class="schema">
   <svg viewBox="0 0 620 626" role="img" aria-labelledby="sch-t sch-d">
     <title id="sch-t">Schéma d’architecture réseau de l’affichage dynamique</title>
-    <desc id="sch-d">Un PC du lycée envoie les contenus en HTTPS vers les serveurs de Média Jeunes sur Internet. Le boîtier Raspberry Pi, raccordé au réseau du lycée en RJ45, va chercher ces contenus en HTTPS sur le port 443 en sortie uniquement, puis les affiche sur l’écran LG par un câble HDMI. L’écran n’est pas connecté au réseau.</desc>
+    <desc id="sch-d">Un PC du lycée envoie les contenus en HTTPS vers les serveurs de Média Jeunes sur Internet. Le boîtier Raspberry Pi, raccordé au réseau du lycée en RJ45 sur une prise « accès admin » avec une adresse IP fixe, va chercher ces contenus en HTTPS sur le port 443 en sortie uniquement, puis les affiche sur l’écran LG par un câble HDMI. L’écran n’est pas connecté au réseau.</desc>
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0 0 L10 5 L0 10 z" class="s-head"/>
@@ -604,7 +597,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 
     <rect class="s-box" x="222" y="198" width="390" height="84" rx="10"/>
     <text class="s-t" x="244" y="228">Réseau du lycée</text>
-    <text class="s-s" x="244" y="250">prise murale RJ45, adresse du boîtier</text>
+    <text class="s-s" x="244" y="250">prise « accès admin », adresse IP fixe</text>
     <text class="s-s" x="244" y="268">autorisée par le service réseau</text>
 
     <path class="s-line" d="M417 282 V348" marker-end="url(#ar)"/>
@@ -861,8 +854,9 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <h4>Vérifier la configuration réseau du boîtier</h4>
 <p class="menu">Paramètres ▸ Configuration réseau avancée</p>
         <p>J’ai ouvert cette fenêtre pour comparer la configuration avec la procédure du guide, puis je l’ai refermée <b>sans rien modifier</b> : le boîtier recevait bien son adresse, il n’y avait donc rien à corriger.</p>
-<p>Le guide ne demande une adresse IP fixe que « si nécessaire ». Le boîtier affichant son contenu, l’adresse automatique suffisait.</p>
+<p>Le guide ne demande une adresse IP fixe que « si nécessaire ». Le boîtier affichant son contenu, l’adresse automatique suffisait à ce moment-là.</p>
 <div class="ia"><b>Aide de l’IA</b><p>J’ai photographié la fenêtre d’adresse IP et je l’ai envoyée à Claude en lui demandant quelle adresse et quel serveur DNS saisir. Il m’a renvoyé à la phrase du guide, « si nécessaire » : comme le boîtier fonctionnait déjà, il n’y avait pas d’adresse fixe à configurer.</p></div>
+<div class="expl"><b>Mise à jour, après le 2 décembre.</b> Le lycée a ensuite branché le boîtier sur une prise « accès admin », et un référent technique lui a saisi une adresse IP fixe (méthode Manuel, masque 255.255.255.128). Le détail et la photo sont dans l’incident 8 du <a href="#pole-3">pôle 3</a>.</div>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -917,7 +911,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <thead><tr><th>Solution retenue</th><th>Pourquoi</th><th>Option écartée</th></tr></thead>
     <tbody>
       <tr><td>Boîtier Média Jeunes relié à l’écran en HDMI</td><td>Il est fourni avec la solution, démarre seul et affiche la page sans que personne intervienne le matin.</td><td>Un ordinateur fixe près de l’écran : plus cher, à allumer chaque jour et à sécuriser.</td></tr>
-      <tr><td>Adresse IP automatique (DHCP)</td><td>Le guide ne demande une adresse fixe que « si nécessaire ». Le boîtier a obtenu son adresse et affiche son contenu : il n’y avait donc rien à forcer.</td><td>Adresse IP fixe : utile seulement si le réseau l’impose, et à faire valider par le service informatique.</td></tr>
+      <tr><td>Adresse IP fixe, sur une prise « accès admin »</td><td>Au départ, l’adresse automatique (DHCP) suffisait : le guide ne demande une adresse fixe que « si nécessaire ». Le lycée a ensuite placé le boîtier sur une prise « accès admin », avec une adresse fixe saisie par un référent technique : le service informatique reconnaît ainsi toujours le même appareil et peut lui appliquer ses règles (incident 8).</td><td>Garder l’adresse automatique : plus simple, mais l’adresse peut changer, et le boîtier est alors plus difficile à reconnaître et à autoriser sur le réseau.</td></tr>
       <tr><td>Écran laissé hors du réseau</td><td>Seul le boîtier a besoin d’Internet. Moins d’appareils connectés, c’est moins de risques.</td><td>Connecter l’écran au Wi-Fi : inutile ici, et un équipement de plus à surveiller.</td></tr>
       <tr><td>Veille désactivée, extinction par programmateur</td><td>Un affichage d’information doit rester visible toute la journée, puis s’éteindre seul le soir.</td><td>Garder la veille : l’écran s’éteint au bout de 4 heures, en pleine journée.</td></tr>
       <tr><td>Son coupé</td><td>L’écran est dans un lieu de passage, près des salles.</td><td>Garder le son : gênant pendant les cours.</td></tr>
@@ -948,7 +942,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <dt>Quelle solution j’ai apportée ?</dt>
     <dd>J’ai monté l’écran avec une autre personne, je l’ai paramétré à la télécommande en suivant le guide de Média Jeunes, j’ai raccordé le boîtier en HDMI et au réseau du lycée, j’ai vérifié sa configuration réseau, puis j’ai ouvert l’Espace Client depuis un PC du lycée. L’écran affiche aujourd’hui les contenus reçus par Internet.</dd>
     <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>Pendant l’installation, quatre problèmes se sont posés : l’absence de clavier, la perte d’image après le retrait du câble HDMI, le message « Aucun accès à Internet » et une image zoomée. Pour publier, il a ensuite fallu obtenir les identifiants et faire avec une seule prise réseau utilisable. Je les ai traités un par un ; le détail du diagnostic est dans le <a href="#pole-3">pôle 3</a>. Il reste un point à régler : la zone de contenus Média Jeunes n’apparaît pas encore.</dd>
+    <dd>Pendant l’installation, quatre problèmes se sont posés : l’absence de clavier, la perte d’image après le retrait du câble HDMI, le message « Aucun accès à Internet » et une image zoomée. Pour publier, il a ensuite fallu obtenir les identifiants et faire avec une seule prise réseau utilisable. Je les ai traités un par un ; le détail du diagnostic est dans le <a href="#pole-3">pôle 3</a>. Ensuite, le boîtier est passé sur une prise « accès admin » avec une adresse IP fixe, et le filtrage du lycée bloque maintenant le site de Média Jeunes (« Votre connexion n’est pas privée »). Il reste donc deux points à régler : faire autoriser ce site par le gestionnaire du réseau, et faire apparaître la zone de contenus Média Jeunes, qui en dépend peut-être.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
@@ -958,6 +952,8 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <li><b>Déposer les contenus définitifs du lycée</b> dans la boucle par défaut, une fois les affiches réunies.</li>
     <li><b>Faire confirmer les horaires du programmateur</b> (07 h 30 – 18 h 30, du lundi au vendredi) par la responsable, selon les heures d’ouverture de l’établissement.</li>
     <li><b>Faire valider le schéma d’architecture réseau</b> par mon tuteur de stage.</li>
+    <li><b>Faire autoriser les sites de Média Jeunes par le gestionnaire du réseau du lycée</b> (partenaires.media-jeunes.fr et communication-jeunes.fr) : c’est l’incident 9 du <a href="#pole-3">pôle 3</a>.</li>
+    <li><b>Faire confirmer les serveurs DNS du boîtier</b> par le gestionnaire du réseau : le champ est resté vide dans la configuration IP fixe.</li>
     <li><b>Vérifier sur l’écran le réglage « Arrêt pour absence de réception infrarouge »</b> : il doit être désactivé, sinon l’écran s’éteint seul au bout de 4 heures. Photographier le menu pour la preuve de l’étape 11.</li>
   </ul>
 
@@ -978,7 +974,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   <p class="lead">Journal d’incidents de la mise en service, et fiche de dépannage écrite pour l’équipe du lycée, qui n’est pas technicienne.</p>
 
   <div class="rubrique"><span>1</span><h2>Contexte</h2></div>
-  <p>Pendant la mise en service de l’écran (voir le <a href="#pole-2">pôle 2</a>), plusieurs pannes se sont présentées : pas de matériel pour piloter le boîtier, perte d’image, pas d’accès à Internet, image déformée, pas d’identifiants pour le logiciel, une seule prise réseau utilisable, et une zone de l’écran restée blanche. J’étais seul devant l’écran : c’est moi qui ai cherché les causes et appliqué les corrections.</p>
+  <p>Pendant la mise en service de l’écran (voir le <a href="#pole-2">pôle 2</a>), plusieurs pannes se sont présentées : pas de matériel pour piloter le boîtier, perte d’image, pas d’accès à Internet, image déformée, pas d’identifiants pour le logiciel, une seule prise réseau utilisable, une zone de l’écran restée blanche, puis, après le passage sur une prise « accès admin », un site de Média Jeunes bloqué par le filtrage du lycée. J’étais seul devant l’écran : c’est moi qui ai cherché les causes et appliqué les corrections.</p>
   <p>Deuxième besoin : une fois mon stage terminé, l’écran restera en service et <b>l’équipe du lycée n’est pas technicienne</b>. Si l’écran reste noir un matin, personne ne doit se retrouver bloqué. Il fallait donc laisser une trace écrite, simple à suivre.</p>
 
   <div class="rubrique"><span>2</span><h2>Conception</h2></div>
@@ -1067,13 +1063,14 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <p><b>Ma résolution</b>, en trois actions le 2 décembre :</p>
         <ol>
           <li>J’ai rédigé et envoyé un message à Média Jeunes pour demander comment obtenir les identifiants de l’Espace Client (14 h 01).</li>
-          <li>J’ai demandé à ma responsable de stage d’envoyer la demande depuis l’établissement, pour qu’elle vienne du signataire de la convention et non d’un stagiaire.</li>
+          <li>J’ai demandé à ma responsable de stage d’envoyer la demande depuis l’établissement, pour qu’elle vienne du signataire de la convention et non d’un stagiaire. Elle est partie à 14 h 30 (preuve 2).</li>
           <li>Pour aller plus vite, ma responsable de stage et moi avons contacté directement le <b>directeur opérationnel</b> de Média Jeunes.</li>
         </ol>
         <p>La réponse est arrivée à <b>14 h 46</b>, moins d’une heure après ma demande : lien de l’Espace Client, identifiants, tutoriel, manuel de configuration de l’écran et calendrier des campagnes. J’ai pu ouvrir l’Espace Client dans la foulée.</p>
         <div class="gal">
           <figure><img src="images/mail-demande.jpg" alt="Capture du message rédigé à Média Jeunes pour demander l’accès à l’Espace Client" loading="lazy"><figcaption><b>Preuve 1.</b> Ma demande, 2 décembre, 14 h 01.</figcaption></figure>
-          <figure><img src="images/mail-reponse.jpg" alt="Capture de la réponse de Média Jeunes, identifiant et mot de passe masqués par des bandes noires" loading="lazy"><figcaption><b>Preuve 2.</b> La réponse, 14 h 46. <b>Identifiant, mot de passe, noms et adresses sont masqués.</b></figcaption></figure>
+          <figure><img src="images/mail-etablissement.jpg" alt="Capture du message envoyé depuis l’établissement à Média Jeunes le 2 décembre à 14 h 30, noms et adresses floutés" loading="lazy"><figcaption><b>Preuve 2.</b> La demande transmise par l’établissement, 14 h 30. <b>Noms et adresses sont floutés.</b></figcaption></figure>
+          <figure><img src="images/mail-reponse.jpg" alt="Capture de la réponse de Média Jeunes, identifiant et mot de passe masqués par des bandes noires" loading="lazy"><figcaption><b>Preuve 3.</b> La réponse, 14 h 46. <b>Identifiant, mot de passe, noms et adresses sont masqués.</b></figcaption></figure>
         </div>
         <p><b>Ce que j’en retiens.</b> Un blocage n’est pas toujours technique. Ici, la bonne action n’était pas de chercher dans les menus, mais de trouver qui détient l’accès et de passer par la bonne voie. Faire porter la demande par l’établissement, puis s’adresser directement au bon interlocuteur, a fait gagner plusieurs jours.</p>
       </div>
@@ -1112,6 +1109,46 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 
   </div>
 
+  <h3>Journal d’incidents (suite, anonymisé) — après le 2 décembre 2026</h3>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="txt">
+        <p class="badge">Incident 8</p>
+        <h4>Passage sur une prise « accès admin » avec une adresse IP fixe <span class="pill ok">fait</span></h4>
+        <p><b>Ce qui s’est passé.</b> Un référent technique du lycée a changé la prise réseau du boîtier : il l’a rebranché sur une autre prise murale RJ45, une prise <b>« accès admin »</b>. C’est sur cette prise qu’il a saisi une adresse IP fixe dans le boîtier.</p>
+        <p><b>Ce que j’ai compris.</b> Les prises du lycée ne sont pas toutes reliées au même réseau, et chaque réseau a sa propre plage d’adresses. Sur la prise « accès admin », le boîtier n’utilise plus une adresse automatique (DHCP) mais une adresse choisie par le lycée, qui ne change jamais. Le service informatique peut ainsi le reconnaître et lui appliquer des règles précises.</p>
+        <p><b>Ce qui a été fait.</b> Dans <span class="path">Applications ▸ Paramètres ▸ Configuration réseau avancée</span>, onglet <span class="path">Paramètres IPv4</span> de la connexion filaire : méthode <b>Manuel</b>, puis l’adresse, le masque <span class="path">255.255.255.128</span> et la passerelle de ce réseau, et <b>Enregistrer</b>. C’est la procédure « Config IP fixe (si nécessaire) » de la notice Média Jeunes, page 7.</p>
+        <div class="expl"><b>En clair.</b> Le masque 255.255.255.128 (noté /25) délimite un petit réseau de 126 adresses utilisables. L’adresse du boîtier et celle de la passerelle doivent appartenir à ce même petit réseau, sinon le boîtier ne peut pas sortir vers Internet.</div>
+        <p><b>Résultat.</b> Le boîtier est relié au réseau du lycée avec une adresse fixe. C’est dans cette configuration que deux pages d’erreur sont apparues (incident 9). Point à faire confirmer par le gestionnaire du réseau : le champ <span class="path">Serveurs DNS</span> est resté vide.</p>
+      </div>
+      <div class="proof">
+        <p class="hdr">Preuve</p>
+        <figure><img src="images/inc-ip-fixe.jpg" alt="Fenêtre Modification de Connexion filaire 1, onglet Paramètres IPv4, méthode Manuel, masque 255.255.255.128 ; adresse IP et passerelle floutées" loading="lazy"><figcaption><b>Photo.</b> La configuration IPv4 sur la prise « accès admin ». <b>Adresse IP et passerelle floutées.</b></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <p class="badge">Incident 9</p>
+        <h4>« Votre connexion n’est pas privée » sur le site de Média Jeunes <span class="pill wait">en cours</span></h4>
+        <p><b>Ce qui s’est passé.</b> Sur la nouvelle prise, deux pages d’erreur se sont affichées à la place du site <span class="path">partenaires.media-jeunes.fr</span> : l’alerte « Votre connexion n’est pas privée », avec le code <span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>, puis, dans les paramètres avancés, le détail de l’erreur.</p>
+        <p><b>Mon diagnostic.</b> Le détail indique que le certificat de sécurité reçu pour <span class="path">partenaires.media-jeunes.fr</span> provient du domaine <span class="path">champlain-chennevieres.ac-creteil.fr</span>, celui du lycée. Ce n’est donc pas un pirate : c’est le <b>filtrage du réseau du lycée</b> qui intercepte la connexion chiffrée pour la contrôler et présente son propre certificat. Le navigateur ne le reconnaît pas pour ce site et bloque la page.</p>
+        <div class="ia"><b>Aide de l’IA</b><p>J’ai envoyé les photos des deux erreurs à Claude. Il m’a fait remarquer le nom de domaine du lycée dans le détail du certificat : c’est ce qui montre que le blocage vient du filtrage de l’établissement, et non de Média Jeunes ni du boîtier.</p></div>
+        <p><b>Ma résolution.</b> Ne surtout pas cliquer sur « Continuer vers le site (dangereux) » : ce serait contourner une sécurité au lieu de régler la cause. Il fallait <b>contacter le gestionnaire du réseau du lycée</b> pour qu’il donne accès au site, afin que ces deux pages n’apparaissent plus : autoriser <span class="path">partenaires.media-jeunes.fr</span> et <span class="path">communication-jeunes.fr</span>, les deux adresses utilisées par le boîtier selon le guide de Média Jeunes, sans inspection du certificat (liste blanche).</p>
+        <div class="expl"><b>En clair.</b> Un certificat, c’est la carte d’identité d’un site. Le filtrage du lycée ouvre les connexions pour les contrôler, puis les présente avec sa propre carte d’identité. Pour un site déclaré de confiance, il laisse passer la connexion telle quelle, et l’erreur disparaît.</div>
+        <p><b>Ce que j’en retiens.</b> Un message d’erreur se lit jusqu’au bout : la cause exacte était écrite dans le détail. Comme pour le switch (incident 7), la solution passe par la personne qui gère le réseau, pas par un contournement. Ce blocage pourrait aussi expliquer la zone Média Jeunes restée blanche (incident 6).</p>
+      </div>
+      <div class="proof">
+        <p class="hdr">Preuves</p>
+        <figure><img src="images/inc-cert-1.jpg" alt="Page d’alerte « Votre connexion n’est pas privée » pour partenaires.media-jeunes.fr, code NET::ERR_CERT_COMMON_NAME_INVALID" loading="lazy"><figcaption><b>Erreur 1, agrandie.</b> L’alerte du navigateur et son code.</figcaption></figure>
+        <figure><img src="images/inc-cert-2.jpg" alt="Détail de l’erreur : le certificat de partenaires.media-jeunes.fr provient du domaine champlain-chennevieres.ac-creteil.fr" loading="lazy"><figcaption><b>Erreur 2, agrandie.</b> Le détail : le certificat vient du domaine du lycée.</figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+
   <h3>Fiche de dépannage remise à l’équipe du lycée</h3>
   <p>Cette fiche est écrite pour des personnes qui ne sont pas techniciennes. Elle tient sur une page et ne demande aucun outil.</p>
   <div class="ia"><b>Aide de l’IA</b><p>Je l’ai rédigée avec l’aide de Claude, à partir de mon journal d’incidents : j’ai repris une par une les pannes que j’avais rencontrées et je les ai transformées en un geste simple, expliqué sans vocabulaire technique.</p></div>
@@ -1122,6 +1159,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
       <tr><td>L’écran est allumé, mais affiche « Aucun signal ».</td><td>Vérifier que le petit boîtier blanc et rouge est alimenté. Débrancher puis rebrancher son alimentation, et attendre une minute.</td></tr>
       <tr><td>Le contenu n’est plus à jour, ou l’image est figée.</td><td>Débrancher puis rebrancher l’alimentation du boîtier : il redémarre et recharge les contenus.</td></tr>
       <tr><td>Le message « Aucun accès à Internet » s’affiche.</td><td>Vérifier que le câble réseau est bien enfoncé dans le boîtier et dans la prise murale, puis redémarrer le boîtier. Si le message revient, essayer un autre câble et une autre prise murale : c’est ce qui avait résolu le problème à l’installation.</td></tr>
+      <tr><td>Le message « Votre connexion n’est pas privée » s’affiche.</td><td>Ne pas cliquer sur « Continuer vers le site » : prévenir le référent. Le site de Média Jeunes doit être autorisé par le gestionnaire du réseau du lycée.</td></tr>
       <tr><td>L’image est zoomée ou déformée.</td><td>Ne pas modifier les réglages : prévenir le référent. Il s’agit du réglage « Mur vidéo », à désactiver dans les Paramètres rapides.</td></tr>
       <tr><td>Vous voulez changer le message affiché.</td><td>Passer par l’Espace Client sur un ordinateur, rubrique « Visuels » : on ajoute le fichier à une boucle et on choisit ses dates de diffusion. Le logiciel accepte tous les types de fichiers sauf les diaporamas, dans la limite de 50 Mo. Rien ne se modifie depuis l’écran lui-même.</td></tr>
     </tbody>
@@ -1137,6 +1175,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
       <tr><td>Ne modifier qu’un seul réglage à la fois.</td><td>Pour savoir lequel a résolu le problème, et pouvoir revenir en arrière.</td></tr>
       <tr><td>Photographier chaque panne avant de la corriger.</td><td>Sans photo, un problème résolu ne laisse aucune trace : ces photos sont les preuves de ce dossier.</td></tr>
       <tr><td>Passer par le fournisseur pour les identifiants et la zone Média Jeunes.</td><td>Ces deux points ne dépendent pas du matériel du lycée : chercher une solution technique aurait fait perdre du temps.</td></tr>
+      <tr><td>Faire autoriser le site de Média Jeunes au lieu de cliquer sur « Continuer ».</td><td>Forcer le passage ne règle pas la cause et contourne une sécurité du lycée : seul le gestionnaire du réseau peut autoriser le site.</td></tr>
       <tr><td>Laisser une fiche écrite à l’équipe.</td><td>L’écran doit continuer à fonctionner après mon départ, sans que personne ait besoin de moi pour les gestes simples.</td></tr>
     </tbody>
   </table></div>
@@ -1148,12 +1187,13 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <dt>Quelle solution j’ai apportée ?</dt>
     <dd>Une méthode de diagnostic appliquée à chaque panne, un journal d’incidents qui garde la trace des causes et des corrections, et une fiche de dépannage en langage simple pour l’équipe.</dd>
     <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>La panne la plus difficile était l’image zoomée : la cause (« Mur vidéo ») se trouvait dans un menu différent de celui du réglage bloqué. J’ai dû parcourir les menus de l’écran et raisonner sur ce qui pouvait verrouiller une option, au lieu de m’acharner sur le réglage grisé. J’ai aussi appris à reconnaître ce qui ne dépend pas de moi : pour les identifiants, la bonne action était d’écrire au fournisseur.</dd>
+    <dd>La panne la plus difficile était l’image zoomée : la cause (« Mur vidéo ») se trouvait dans un menu différent de celui du réglage bloqué. J’ai dû parcourir les menus de l’écran et raisonner sur ce qui pouvait verrouiller une option, au lieu de m’acharner sur le réglage grisé. J’ai aussi appris à reconnaître ce qui ne dépend pas de moi : pour les identifiants, la bonne action était d’écrire au fournisseur. Pour le blocage du site, c’est le détail du message d’erreur, avec le nom de domaine du lycée, qui a donné la cause : le filtrage de l’établissement.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
   <ul class="next">
     <li><b>Remettre la fiche de dépannage à l’équipe</b> et la lui expliquer sur place, devant l’écran.</li>
+    <li><b>Faire autoriser les sites de Média Jeunes par le gestionnaire du réseau du lycée</b> (partenaires.media-jeunes.fr et communication-jeunes.fr), puis vérifier que les deux pages d’erreur ont disparu et que la zone Média Jeunes s’affiche (incidents 9 et 6).</li>
     <li><b>Compléter le journal d’incidents</b> avec les pannes qui se présenteront d’ici la fin de ma PFMP.</li>
   </ul>
 
@@ -1183,8 +1223,9 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <li>diagnostiquer l’image zoomée : c’est cet échange qui m’a mis sur la piste du mode « Mur vidéo », que j’ai ensuite trouvé et désactivé dans les Paramètres rapides ;</li>
         <li>établir la liste des points à vérifier pour le message « Aucun accès à Internet » ;</li>
         <li>savoir si une adresse IP fixe et un serveur DNS étaient nécessaires ;</li>
+        <li>comprendre l’erreur « Votre connexion n’est pas privée » et y reconnaître le filtrage du lycée ;</li>
         <li>comprendre que les identifiants venaient du fournisseur, et rédiger le message au directeur opérationnel ;</li>
-        <li>structurer ce dossier, rédiger ses textes, écrire la fiche de dépannage et ajouter les repères numérotés sur les photos.</li>
+        <li>structurer ce dossier, rédiger ses textes, écrire la fiche de dépannage et le pas à pas de l’écran, et ajouter les repères numérotés sur les photos.</li>
       </ul>
       <p>Ce qui reste entièrement de moi : le montage et le câblage, tous les réglages faits à la télécommande et sur le boîtier, les photos, les vérifications sur le matériel, et la décision finale à chaque étape. Je n’ai appliqué aucune réponse sans l’avoir vérifiée sur l’écran ou dans le guide de Média Jeunes.</p>
     </li>
@@ -1762,5 +1803,5 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
-</body>
-</html>
+
+</body></html>

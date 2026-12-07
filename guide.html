@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Guide de l'écran d'information — Lycée Samuel de Champlain</title>
+<title>Pas à pas de l'écran d'information — Lycée Samuel de Champlain</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -212,7 +212,7 @@ body{background:transparent}
 <div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
 
 <p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
-<h1>L'écran d'information, étape par étape</h1>
+<h1>L'écran d'information, pas à pas</h1>
 <p class="lead">23 étapes, dans l'ordre, réparties en cinq parties.</p>
 </header>
 <div class="sheet">
@@ -227,6 +227,7 @@ body{background:transparent}
 <li>Un clavier et une souris USB — partie 4.</li>
 <li>Les identifiants de l'Espace Client — partie 5.</li>
 </ul>
+<p class="tip"><b>Version détaillée.</b> Chaque étape avec la raison du réglage, le dépannage complet et le lexique : <a href="guide-complet.html">le guide</a>.</p>
 <ul class="toc">
 <li><a href="#p1"><b>1 · Installation</b><em>étapes 1-4</em></a></li>
 <li><a href="#p2"><b>2 · Réglages de la télé</b><em>étapes 5-11</em></a></li>
@@ -240,7 +241,7 @@ body{background:transparent}
 <header class="sect" id="p1">
 <span class="sect-n">Partie 1 · Étapes 1 à 4</span>
 <h2>Installation</h2>
-<p>Brancher l'écran et le boîtier.</p>
+<p>Brancher l'écran et le boîtier, dans cet ordre : le boîtier en dernier.</p>
 </header>
 
 <ol class="steps">
@@ -248,11 +249,6 @@ body{background:transparent}
 <li><b>Brancher et allumer l'écran</b>
 <p>Brancher l'écran sur une prise de courant, puis l'allumer avec la télécommande.</p>
 <figure class="mid"><img src="images/g-prise.jpg" alt="Multiprise sous l'écran, câble d'alimentation branché, télécommande à côté" loading="lazy"><figcaption>La multiprise sous l'écran.</figcaption></figure>
-</li>
-
-<li><b>Brancher l'alimentation du boîtier</b>
-<p>Brancher le bloc noir sur la prise, puis son câble sur le boîtier. Le boîtier démarre seul : il n'a pas de bouton.</p>
-<figure class="mid"><img src="images/g-alim-boitier.jpg" alt="Bloc d'alimentation noir et boîtier Média Jeunes" loading="lazy"><figcaption>Le bloc d'alimentation du boîtier.</figcaption></figure>
 </li>
 
 <li><b>Brancher le câble HDMI</b>
@@ -264,7 +260,13 @@ body{background:transparent}
 <li><b>Relier le boîtier à Internet</b>
 <p>Câble réseau sur la prise RJ45 du boîtier — ou Wi-Fi, en saisissant le code du réseau.</p>
 <figure class="mid"><img src="images/g-rj45.jpg" alt="Câble réseau devant la prise RJ45 du boîtier" loading="lazy"><figcaption>La prise réseau, à gauche des prises USB.</figcaption></figure>
-<p class="tip"><b>Au lycée.</b> L'adresse MAC inscrite sur l'étiquette du boîtier doit être autorisée par le service réseau.</p>
+<p class="tip"><b>Au lycée.</b> Le boîtier est branché sur une prise « accès admin ». L'adresse MAC inscrite sur l'étiquette du boîtier doit être autorisée par le service réseau.</p>
+</li>
+
+<li><b>Brancher l'alimentation du boîtier</b>
+<p>Brancher le bloc noir sur la prise, puis son câble sur le boîtier. Le boîtier démarre seul : il n'a pas de bouton.</p>
+<figure class="mid"><img src="images/g-alim-boitier.jpg" alt="Bloc d'alimentation noir et boîtier Média Jeunes" loading="lazy"><figcaption>Le bloc d'alimentation du boîtier.</figcaption></figure>
+<p class="tip"><b>En dernier.</b> Au démarrage, le boîtier repère l'écran et le réseau : tout doit déjà être branché.</p>
 </li>
 
 </ol>
@@ -334,6 +336,9 @@ body{background:transparent}
 
 <li><b>Vérifier l'affichage</b>
 <p>L'écran doit montrer les contenus du boîtier en plein écran. Si oui, aller à l'étape 17. Si « Aucun accès à Internet », faire les étapes 14 à 16.</p>
+<p>Si « Votre connexion n'est pas privée » : le filtrage du lycée bloque le site de Média Jeunes.</p>
+<figure><img src="images/inc-cert-1.jpg" alt="Page d'alerte « Votre connexion n'est pas privée » pour partenaires.media-jeunes.fr" loading="lazy"><figcaption>Le message du filtrage, à reconnaître.</figcaption></figure>
+<p class="stop"><b>Ne jamais cliquer sur « Continuer ».</b> Le gestionnaire du réseau doit autoriser partenaires.media-jeunes.fr et communication-jeunes.fr.</p>
 <p class="tip"><b>Image trop zoomée</b> et « Format de l'image » grisé : <span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span>.</p>
 </li>
 
@@ -358,10 +363,10 @@ body{background:transparent}
 <figure class="mid"><img src="images/a-menu.jpg" alt="Bureau du boîtier avec le menu Applications en haut à gauche" loading="lazy"><figcaption>Après F9 : le menu Applications, en haut à gauche.</figcaption></figure>
 </li>
 
-<li><b>Mettre une adresse IP fixe <span class="opt">Pas obligatoire</span></b>
-<p class="skip"><b>À faire seulement si l'étape 14 n'a pas suffi</b>, c'est-à-dire si le réseau du lycée n'attribue pas d'adresse automatiquement. Si l'écran affiche les contenus, passer directement à la partie 5.</p>
+<li><b>Mettre une adresse IP fixe <span class="opt">Déjà fait au lycée</span></b>
+<p class="skip"><b>Au lycée, c'est déjà fait</b> : sur la prise « accès admin », le boîtier a une adresse IP fixe. À refaire seulement si le boîtier change de prise ou si le service informatique le demande.</p>
 <p class="menu">Applications ▸ Paramètres ▸ Configuration réseau avancée</p>
-<p>Sélectionner <b>Wired connection 1</b> → roue crantée → onglet <b>Paramètres IPv4</b> → <b>Méthode : Manuel</b> → <b>Ajouter</b> → adresse, masque, passerelle → <b>Enregistrer</b>. Redémarrer le boîtier en le débranchant.</p>
+<p>Sélectionner <b>Wired connection 1</b> → roue crantée → onglet <b>Paramètres IPv4</b> → <b>Méthode : Manuel</b> → <b>Ajouter</b> → adresse, masque, passerelle → serveurs DNS → <b>Enregistrer</b>. Redémarrer le boîtier en le débranchant.</p>
 <figure><img src="images/guide-ip-fixe.jpg" alt="Page Config IP fixe de la notice Média Jeunes" loading="lazy"><figcaption>La notice Média Jeunes. Cliquer pour agrandir.</figcaption></figure>
 <p class="stop"><b>Les adresses viennent du service informatique.</b> Ne pas en inventer.</p>
 </li>
@@ -379,7 +384,8 @@ body{background:transparent}
 <li><b>Se connecter</b>
 <p class="menu">partenaires.media-jeunes.fr</p>
 <figure class="mid"><img src="images/ec-login.jpg" alt="Page de connexion Média Jeunes" loading="lazy"><figcaption>Identifiant, puis mot de passe.</figcaption></figure>
-<p class="tip"><b>Les codes ne sont pas dans ce guide.</b> Média Jeunes les fournit uniquement à l'établissement.</p>
+<p class="tip"><b>Les codes ne sont pas dans ce pas à pas.</b> Média Jeunes les fournit uniquement à l'établissement.</p>
+<p class="stop"><b>« Votre connexion n'est pas privée » ?</b> Ne pas cliquer sur « Continuer » : prévenir le service informatique (étape 13).</p>
 </li>
 
 <li><b>L'accueil</b>
@@ -435,9 +441,9 @@ body{background:transparent}
 <thead><tr><th>Ce que l'on voit</th><th>Ce qu'il faut faire</th></tr></thead>
 <tbody>
 <tr><td>Écran noir le matin</td><td>Étape 8, puis étape 12</td></tr>
-<tr><td>« Aucun signal »</td><td>Rebrancher le HDMI sur HDMI 1 — étape 3</td></tr>
+<tr><td>« Aucun signal »</td><td>Rebrancher le HDMI sur HDMI 1 — étape 2</td></tr>
 <tr><td>« Aucun accès à Internet »</td><td>Étapes 14 à 16</td></tr>
-<tr><td>« Votre connexion n'est pas privée », ou une page qui parle de proxy</td><td>Le filtrage du lycée bloque le site : service informatique</td></tr>
+<tr><td>« Votre connexion n'est pas privée », ou une page qui parle de proxy</td><td>Ne pas cliquer sur « Continuer » : faire autoriser partenaires.media-jeunes.fr et communication-jeunes.fr par le gestionnaire du réseau — étape 13</td></tr>
 <tr><td>Image trop zoomée, « Format de l'image » grisé</td><td><span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span></td></tr>
 <tr><td>Le contenu publié n'apparaît pas</td><td>Étapes 19 et 20, vérifier les dates</td></tr>
 <tr><td>Un diaporama est refusé</td><td>L'exporter en PDF — étape 22</td></tr>
@@ -453,7 +459,7 @@ body{background:transparent}
 </div>
 
 <footer>
-<p>Guide d'installation et d'utilisation de l'écran d'information — lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne, décembre 2026. Les photos s'agrandissent d'un clic.</p>
+<p>Pas à pas d'installation et d'utilisation de l'écran d'information — lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne, décembre 2026. Les photos s'agrandissent d'un clic.</p>
 </footer>
 </div>
 

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guide de l'écran d'information — Lycée Samuel de Champlain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f4f6f9; --card:#fff; --card2:#f8fafc;
+  --ink:#121b24; --soft:#5b6a78; --rule:#dde3ea;
+  --accent:#0f4c81; --accent-soft:#e7eff7;
+  --warn:#845109; --warn-soft:#fbf0db;
+  --red:#d6203c; --red-soft:#fdeaed;
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+.wrap{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:1.6rem}
+.bar i{flex:1}
+h1{font:700 clamp(1.8rem,5vw,2.4rem)/1.12 var(--display);letter-spacing:-.022em;margin:0 0 .5rem;text-wrap:balance}
+h2{font:600 1.3rem/1.25 var(--display);margin:2.6rem 0 .3rem;padding-top:.7rem;border-top:2px solid var(--ink)}
+h3{font:600 1.02rem/1.3 var(--display);margin:0 0 .4rem}
+p{margin:.4rem 0}
+.lead{color:var(--soft);font-size:1.05rem;margin:0 0 1.4rem}
+.eyebrow{font:600 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+.part{color:var(--soft);font-size:.95rem;margin:.2rem 0 1.2rem}
+.sect{background:var(--accent);color:#fff;border-radius:14px;padding:1.05rem 1.3rem;margin:3.2rem 0 1.3rem}
+.sect-n{display:block;font:600 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.72;margin-bottom:.35rem}
+.sect h2{font:700 clamp(1.5rem,4.6vw,2.05rem)/1.12 var(--display);letter-spacing:-.022em;
+  margin:0;padding:0;border:0;color:#fff}
+.sect p{margin:.35rem 0 0;font-size:.95rem;opacity:.85}
+.toc{display:grid;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.toc a{display:flex;gap:.7rem;align-items:baseline;text-decoration:none;color:var(--ink);
+  background:var(--card2);border:1px solid var(--rule);border-radius:9px;padding:.5rem .75rem}
+.toc b{font:600 1rem/1.3 var(--display)}
+.toc em{margin-left:auto;font:500 .82rem/1.3 var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
+ul{padding-left:1.2rem;margin:.4rem 0}
+li{margin:.3rem 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.1rem 0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 0 3rem;margin:0 0 1.6rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-.05rem;width:2.1rem;height:2.1rem;
+  border-radius:50%;background:var(--accent);color:#fff;font:700 1rem/2.1rem var(--display);text-align:center}
+.steps>li>b:first-child{display:block;font:600 1.1rem/1.3 var(--display);margin-bottom:.15rem}
+.steps b{font-family:var(--display)}
+.path{font:500 .9em/1.6 var(--mono);background:var(--card2);border:1px solid var(--rule);
+  border-radius:5px;padding:.1em .4em;overflow-wrap:break-word;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.menu{display:block;font:600 .97rem/1.5 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border-radius:9px;padding:.5rem .8rem;margin:.45rem 0 .6rem;
+  overflow-wrap:break-word;letter-spacing:-.01em}
+.menu::before{content:"Menu  ";font:600 .66rem/1 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;opacity:.65;vertical-align:.15em}
+.tip{font-size:.95rem;margin:.5rem 0;padding-left:.75rem;border-left:3px solid var(--accent);color:var(--soft)}
+.stop{font-size:.95rem;margin:.5rem 0;padding:.5rem .75rem;border-left:3px solid var(--warn);
+  background:var(--warn-soft);border-radius:0 8px 8px 0;color:#5f3c08}
+.tip b,.stop b{font-family:var(--display);color:var(--ink)}
+.opt{display:inline-block;vertical-align:.14em;margin-left:.5rem;font:600 .64rem/1 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);
+  border-radius:999px;padding:.34rem .6rem}
+.skip{font-size:.95rem;margin:.5rem 0;padding:.5rem .75rem;border-left:3px solid var(--red);
+  background:var(--red-soft);border-radius:0 8px 8px 0;color:#8a1026}
+.skip b{font-family:var(--display);color:var(--red)}
+figure{margin:.8rem 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:.42rem .65rem;font-size:.85rem;color:var(--soft)}
+figure.small{max-width:19rem}
+figure.mid{max-width:28rem}
+.legend{list-style:none;counter-reset:l;padding:0;margin:.7rem 0}
+.legend li{counter-increment:l;position:relative;padding-left:2.1rem;margin:.3rem 0;font-size:.97rem}
+.legend li::before{content:counter(l);position:absolute;left:0;top:.05rem;width:1.55rem;height:1.55rem;border-radius:50%;
+  background:var(--red);color:#fff;font:700 .82rem/1.55rem var(--display);text-align:center}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:28rem}
+th,td{padding:.55rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font:600 .74rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);background:var(--card2)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;margin:1.1rem 0}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+footer{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--soft);font-size:.9rem}
+figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:999;display:none;background:rgba(5,9,15,.94);
+  padding:calc(env(safe-area-inset-top,0px) + 3.6rem) max(12px,env(safe-area-inset-right,0px))
+          calc(env(safe-area-inset-bottom,0px) + 3.4rem) max(12px,env(safe-area-inset-left,0px));
+  overflow:auto;cursor:zoom-out;text-align:center}
+.lb.on{display:block}
+.lb img{display:inline-block;max-width:100%;max-height:100%;border-radius:6px;background:#fff}
+.lb.zoom{cursor:zoom-out}
+.lb.zoom img{max-width:none;max-height:none;width:190%}
+.lb-cap{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));
+  background:rgba(5,9,15,.92);color:#dfe6ef;font-size:.92rem;line-height:1.4}
+.lb-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + .7rem);right:max(12px,env(safe-area-inset-right,0px));
+  width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
+  font:400 1.5rem/1 system-ui;cursor:pointer}
+.lb-hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:max(14px,env(safe-area-inset-left,0px));
+  color:#9fb0c2;font-size:.84rem}
+@media print{
+  body{background:#fff;font-size:10pt}
+  .wrap{max-width:none;padding:0}
+  h2{break-after:avoid}
+  figure,.card,.tw,.tip,.stop,.steps>li,.sect{break-inside:avoid}
+  .sect{break-after:avoid;break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sect:first-of-type{break-before:auto}
+  figure img{max-height:62mm;width:auto;cursor:auto}
+  .lb{display:none!important}
+}
+
+/* --- finitions, d'après les principes d'Emil Kowalski : peu de mouvement, rapide, jamais décoratif --- */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ring:rgb(18 27 36 / .09);
+  --raised:0 0 0 1px var(--ring),0 1px 2px rgb(18 27 36 / .05);
+}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+a,button{touch-action:manipulation}
+
+/* Surfaces en relief : ombre semi-transparente plutôt que bordure pleine */
+figure,.card,.tw,.toc a{border:0;box-shadow:var(--raised)}
+
+/* Chiffres des étapes à chasse fixe ; titres de partie décollés du bord après un saut du sommaire */
+.steps>li::before,.legend li::before{font-variant-numeric:tabular-nums}
+.sect{scroll-margin-top:1rem}
+
+/* Retour au toucher : léger enfoncement */
+.toc a,.lb-x{transition:transform 140ms var(--ease-out),background-color 150ms ease,box-shadow 150ms ease}
+.toc a:active{transform:scale(.98)}
+.lb-x:active{transform:scale(.95)}
+
+/* Survol réservé à la souris : pas d'état bloqué après un appui sur téléphone */
+@media (hover:hover) and (pointer:fine){
+  .toc a:hover{box-shadow:0 0 0 1px var(--accent),0 1px 2px rgb(18 27 36 / .05)}
+  .lb-x:hover{background:rgba(255,255,255,.26)}
+}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lb-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Visionneuse : fondu et léger zoom à l'ouverture, fermeture plus rapide */
+.lb{display:block;visibility:hidden;opacity:0;pointer-events:none;
+  transition:opacity 160ms var(--ease-out),visibility 0s linear 160ms}
+.lb.on{visibility:visible;opacity:1;pointer-events:auto;
+  transition:opacity 220ms var(--ease-out),visibility 0s}
+.lb img{transform:scale(.96);transition:transform 160ms var(--ease-out)}
+.lb.on img{transform:none;transition:transform 240ms var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  .lb img,.lb.on img{transform:none;transition:none}
+  .toc a:active,.lb-x:active{transform:none}
+}
+/* --- Fond animé : dégradés liquides bleu nuit (#0B132B), ardoise (#1C2541) et bleu-vert (#3A506B)
+   qui dérivent lentement de gauche à droite, en boucle de 10 s sans à-coup. Chaque nappe entre en fondu,
+   glisse vers la droite et s'efface ; trois nappes décalées d'un tiers de cycle gardent une luminosité
+   constante. Seuls transform et opacity bougent (carte graphique). Figé si l'utilisateur réduit les
+   animations, absent à l'impression. Le texte du guide reste sur une feuille claire, immobile. --- */
+html{background:#0B132B}
+body{background:transparent}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(115deg,#0B132B 0%,#1C2541 52%,#0B132B 100%)}
+.bg i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);opacity:0;will-change:transform,opacity;
+  animation:bg-drift 10s linear infinite;animation-delay:var(--dl)}
+@keyframes bg-drift{
+  0%{transform:translate3d(calc(var(--dx) * -1),0,0);opacity:0}
+  16.667%{opacity:.25}
+  33.333%{opacity:.75}
+  50%{opacity:1}
+  66.667%{opacity:.75}
+  83.333%{opacity:.25}
+  100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}
+}
+.bg::before{content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(120% 90% at 50% 35%,transparent 55%,rgb(4 7 18 / .4))}
+.bg::after{content:"";position:absolute;inset:0;z-index:2;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:47rem;
+  padding:0 max(10px,env(safe-area-inset-right,0px)) 3rem max(10px,env(safe-area-inset-left,0px))}
+.hero{padding:clamp(2.4rem,9vh,5.5rem) .6rem clamp(1.6rem,5vh,2.8rem);color:#e8eef6}
+.hero .eyebrow{color:#b9d3ee}
+.hero h1{color:#f5f8fc}
+.hero .lead{color:rgb(232 238 246 / .82);margin-bottom:0}
+.sheet{background:var(--paper);border-radius:22px;padding:.1rem clamp(1rem,3.4vw,1.5rem) 1.6rem;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .06),0 30px 80px -40px rgb(0 0 0 / .7)}
+.sheet>.card:first-child{margin-top:1.3rem}
+@media (prefers-reduced-motion:reduce){.bg i{animation-play-state:paused}}
+@media print{
+  html,body{background:#fff!important}
+  .bg{display:none}
+  .wrap{padding:0}
+  .hero{padding:0 0 1rem;color:var(--ink)}
+  .hero .eyebrow{color:var(--accent)}
+  .hero h1{color:var(--ink)}
+  .hero .lead{color:var(--soft)}
+  .sheet{background:none;box-shadow:none;border-radius:0;padding:0}
+}
+</style></head><body>
+<div class="bg" aria-hidden="true">
+<i style="--x:72%;--y:24%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:-2vh;--dl:-1.667s"></i>
+<i style="--x:36%;--y:56%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:2vh;--dl:-5s"></i>
+<i style="--x:84%;--y:92%;--s:82vmax;--c:rgb(28 37 65 / .95);--dx:10vw;--dy:-2vh;--dl:-8.333s"></i>
+<i style="--x:28%;--y:22%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:3vh;--dl:0s"></i>
+<i style="--x:62%;--y:62%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:-3vh;--dl:-3.333s"></i>
+<i style="--x:18%;--y:88%;--s:62vmax;--c:rgb(58 80 107 / 1);--dx:18vw;--dy:2vh;--dl:-6.667s"></i>
+<i style="--x:52%;--y:42%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:-2vh;--dl:-.833s"></i>
+<i style="--x:10%;--y:62%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:3vh;--dl:-4.167s"></i>
+<i style="--x:88%;--y:12%;--s:54vmax;--c:rgb(11 19 43 / .55);--dx:14vw;--dy:2vh;--dl:-7.5s"></i>
+</div>
+<div class="wrap">
+<header class="hero">
+
+<div class="bar"><i style="background:#7ab93f"></i><i style="background:#3a56a0"></i><i style="background:#f6e24a"></i><i style="background:#e73f90"></i><i style="background:#7c4594"></i></div>
+
+<p class="eyebrow">Lycée Samuel de Champlain · Décembre 2026</p>
+<h1>Guide de l'écran d'information</h1>
+<p class="lead">Tout pour installer, régler et utiliser l'écran : 23 étapes en cinq parties, chacune avec sa photo et la raison du réglage, puis le dépannage et le lexique.</p>
+</header>
+<div class="sheet">
+
+<div class="card">
+<h3>Objet du guide</h3>
+<p>Ce guide met en service un écran LG Digital Signage piloté par un boîtier Média Jeunes, du branchement des câbles jusqu'à la publication d'un contenu. Il complète le guide constructeur « Installation &amp; mise en route » de Média Jeunes.</p>
+<ul>
+<li><b>Pour qui :</b> la personne chargée d'installer, de régler ou de dépanner l'écran dans l'établissement.</li>
+<li><b>Comment le lire :</b> une étape = une action, avec sa photo et, quand c'est utile, la raison du réglage.</li>
+<li><b>Ce que le guide ne couvre pas :</b> le montage mécanique (support mural VESA, fixation de l'écran).</li>
+</ul>
+<p class="tip"><b>Version courte.</b> Les mêmes 23 étapes, sans les explications : <a href="guide.html">le pas à pas</a>.</p>
+<ul class="toc">
+<li><a href="#mat"><b>Matériel et prérequis</b><em>tableaux</em></a></li>
+<li><a href="#p1"><b>1 · Installation</b><em>étapes 1-4</em></a></li>
+<li><a href="#p2"><b>2 · Réglages de la télé</b><em>étapes 5-11</em></a></li>
+<li><a href="#p3"><b>3 · Programmation de la télé</b><em>étapes 12-13</em></a></li>
+<li><a href="#p4"><b>4 · Le boîtier</b><em>étapes 14-16</em></a></li>
+<li><a href="#p5"><b>5 · Publier un contenu</b><em>étapes 17-23</em></a></li>
+<li><a href="#pb"><b>En cas de problème</b><em>tableau</em></a></li>
+<li><a href="#lex"><b>Lexique</b><em>18 termes</em></a></li>
+</ul>
+<h3 style="margin-top:1.2rem">Quand faire chaque partie</h3>
+<div class="tw">
+<table>
+<thead><tr><th>Partie</th><th>Étapes</th><th>Quand la faire</th></tr></thead>
+<tbody>
+<tr><td>1 · Installation</td><td>1 à 4</td><td>Une seule fois, à l'installation</td></tr>
+<tr><td>2 · Réglages de la télé</td><td>5 à 11</td><td>Une seule fois, au premier allumage de l'écran</td></tr>
+<tr><td>3 · Programmation de la télé</td><td>12 et 13</td><td>À l'installation, puis à chaque changement d'horaires</td></tr>
+<tr><td>4 · Le boîtier</td><td>14 à 16</td><td>Seulement si l'écran affiche une page d'erreur</td></tr>
+<tr><td>5 · Publier un contenu</td><td>17 à 23</td><td>Au quotidien, depuis un ordinateur du lycée</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2 id="mat">Matériel et prérequis</h2>
+<p>Dix éléments ; le clavier, la souris et les identifiants ne servent qu'aux parties 4 et 5.</p>
+<div class="tw">
+<table>
+<thead><tr><th>Élément</th><th>Détail</th><th>Sert à</th><th>Partie</th></tr></thead>
+<tbody>
+<tr><td>Écran</td><td>LG Digital Signage 55 pouces (139 cm)</td><td>Afficher les contenus</td><td>1 à 3</td></tr>
+<tr><td>Télécommande</td><td>Fournie avec l'écran</td><td>Allumer l'écran et régler ses menus</td><td>1 à 3</td></tr>
+<tr><td>Boîtier Média Jeunes</td><td>Petit boîtier blanc et rouge, sans bouton</td><td>Récupérer et diffuser les contenus programmés</td><td>1 et 4</td></tr>
+<tr><td>Bloc d'alimentation</td><td>Bloc noir fourni avec le boîtier</td><td>Alimenter le boîtier</td><td>1</td></tr>
+<tr><td>Câble HDMI</td><td>Fourni avec le boîtier</td><td>Envoyer l'image du boîtier vers l'écran</td><td>1</td></tr>
+<tr><td>Câble réseau RJ45</td><td>Ou, à défaut, le code du Wi-Fi</td><td>Relier le boîtier à Internet</td><td>1 et 4</td></tr>
+<tr><td>Multiprise</td><td>Deux prises libres : écran et boîtier</td><td>Alimenter l'écran et le boîtier</td><td>1</td></tr>
+<tr><td>Clavier et souris USB</td><td>À brancher sur le boîtier, pas sur l'écran</td><td>Ouvrir les réglages réseau du boîtier</td><td>4</td></tr>
+<tr><td>Identifiants de l'Espace Client</td><td>Fournis par Média Jeunes à l'établissement</td><td>Publier et programmer les contenus</td><td>5</td></tr>
+<tr><td>Support mural</td><td>Dacomex W70-600T (fixation VESA)</td><td>Tenir l'écran au mur</td><td>Hors guide</td></tr>
+</tbody>
+</table>
+</div>
+<h3 style="margin-top:1.2rem">Prérequis à obtenir auprès d'autres personnes</h3>
+<div class="tw">
+<table>
+<thead><tr><th>Prérequis</th><th>Auprès de qui</th><th>Étape</th></tr></thead>
+<tbody>
+<tr><td>La prise murale à utiliser et l'autorisation du boîtier sur le réseau (lui donner l'adresse MAC inscrite sur l'étiquette du boîtier)</td><td>Service informatique du lycée</td><td>3</td></tr>
+<tr><td>Une adresse IP fixe, un masque, une passerelle et des serveurs DNS, si le réseau n'attribue pas d'adresse automatiquement (c'est le cas de la prise « accès admin » du lycée)</td><td>Service informatique du lycée</td><td>16</td></tr>
+<tr><td>L'accès aux sites partenaires.media-jeunes.fr et communication-jeunes.fr dans le filtrage du réseau</td><td>Gestionnaire du réseau du lycée</td><td>13 et 17</td></tr>
+<tr><td>Les identifiants et le lien de l'Espace Client</td><td>Média Jeunes</td><td>17</td></tr>
+</tbody>
+</table>
+</div>
+
+<header class="sect" id="p1">
+<span class="sect-n">Partie 1 · Étapes 1 à 4</span>
+<h2>Installation</h2>
+<p>Quatre branchements, dans cet ordre : l'écran d'abord, le boîtier en dernier.</p>
+</header>
+
+<ol class="steps">
+
+<li><b>Brancher et allumer l'écran</b>
+<p>Brancher le câble d'alimentation de l'écran sur la multiprise, puis allumer l'écran avec la touche Marche de la télécommande.</p>
+<figure class="mid"><img src="images/g-prise.jpg" alt="Multiprise sous l'écran, câble d'alimentation branché, télécommande à côté" loading="lazy"><figcaption>La multiprise sous l'écran.</figcaption></figure>
+<p class="tip"><b>Pourquoi l'écran en premier.</b> Le boîtier repère l'écran au moment où il démarre. S'il démarre avant que l'écran soit branché et allumé, il peut n'envoyer aucune image.</p>
+</li>
+
+<li><b>Brancher le câble HDMI</b>
+<p>Du boîtier vers la prise <b>HDMI&nbsp;1</b>, à l'arrière de l'écran. Le numéro de la prise compte : c'est la source que l'écran affichera.</p>
+<figure class="mid"><img src="images/a-hdmi.jpg" alt="Prises à l'arrière de l'écran, câble HDMI branché" loading="lazy"><figcaption><b>1</b> prises HDMI · <b>2</b> prises USB de l'écran, inutilisées.</figcaption></figure>
+<p class="stop"><b>Ne jamais débrancher ce câble pendant que le boîtier fonctionne.</b> L'écran afficherait « Aucun signal » ; il faudrait alors rebrancher le câble sur HDMI 1, puis redémarrer le boîtier (étape 4).</p>
+</li>
+
+<li><b>Relier le boîtier à Internet</b>
+<p>Câble réseau entre la prise RJ45 du boîtier et la prise murale indiquée par le service informatique — ou Wi-Fi, en saisissant le code du réseau.</p>
+<figure class="mid"><img src="images/g-rj45.jpg" alt="Câble réseau devant la prise RJ45 du boîtier" loading="lazy"><figcaption>La prise réseau, à gauche des prises USB.</figcaption></figure>
+<p class="tip"><b>Au lycée.</b> Le boîtier est branché sur une prise « accès admin ». Il n'a accès à Internet que si le service informatique l'a autorisé : il le reconnaît grâce à son adresse MAC, inscrite sur l'étiquette du boîtier.</p>
+<p class="tip"><b>Pourquoi la prise compte.</b> Les prises murales ne sont pas toutes reliées au même réseau (pédagogique, administratif) ; ces réseaux sont séparés par des VLAN. Une prise du mauvais réseau donne « Aucun accès à Internet », même avec le câble branché.</p>
+</li>
+
+<li><b>Brancher l'alimentation du boîtier</b>
+<p>Brancher le bloc noir sur la multiprise, puis son câble sur le boîtier. Le boîtier n'a pas de bouton : il démarre seul dès qu'il est alimenté.</p>
+<figure class="mid"><img src="images/g-alim-boitier.jpg" alt="Bloc d'alimentation noir et boîtier Média Jeunes" loading="lazy"><figcaption>Le bloc d'alimentation du boîtier.</figcaption></figure>
+<p class="tip"><b>Redémarrer le boîtier.</b> Débrancher son alimentation, attendre quelques secondes, rebrancher. C'est la seule façon de le faire, puisqu'il n'a pas de bouton.</p>
+<p class="tip"><b>Ensuite.</b> Au premier allumage, l'écran affiche son propre assistant de configuration au lieu des contenus : c'est la partie 2.</p>
+</li>
+
+</ol>
+
+<header class="sect" id="p2">
+<span class="sect-n">Partie 2 · Étapes 5 à 11</span>
+<h2>Réglages de la télé</h2>
+<p>L'assistant du premier allumage (étapes 5 à 8), puis trois réglages dans les menus (étapes 9 à 11). On se déplace avec les flèches de la télécommande et on valide avec OK.</p>
+</header>
+
+<ol class="steps" style="counter-reset:s 4">
+
+<li><b>Langue et emplacement</b>
+<p>Français · Europe · France · Paris, puis <b>Suivant</b>.</p>
+<figure><img src="images/gs-langue.jpg" alt="Page Langue et paramètres d'emplacement de l'écran LG" loading="lazy"><figcaption>Page 01 de l'assistant.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Les menus s'affichent en français et l'écran applique les réglages prévus pour la France.</p>
+</li>
+
+<li><b>Ne pas connecter l'écran au réseau</b>
+<p>À la question « Si vous vous connectez au réseau, vous pouvez utiliser plus de fonctions. Continuer ? », répondre <b>Annuler</b>, puis <b>Suivant</b>.</p>
+<figure><img src="images/gs-reseau.jpg" alt="Page Paramètres réseau avec la fenêtre de confirmation" loading="lazy"><figcaption>Page 02 : répondre Annuler.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> C'est le boîtier qui est connecté à Internet, pas l'écran. L'écran reçoit l'image par le câble HDMI et n'a pas besoin du réseau.</p>
+</li>
+
+<li><b>Démarrage Rapide</b>
+<p>Première ligne : <b>Démarrage Rapide / Configuration normale</b>, puis <b>Suivant</b>.</p>
+<figure><img src="images/gs-pret.jpg" alt="Page Prêt à être utilisé, première ligne sélectionnée" loading="lazy"><figcaption>Page 05 : la première ligne.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Les autres choix (paramètres complets, clonage depuis une clé USB, code client d'entreprise) servent à installer plusieurs écrans à la fois.</p>
+</li>
+
+<li><b>Heure et date</b>
+<p>Sur la page suivante, ouvrir <b>Heure et date</b> : <b>Définir automatiquement → Désactivé</b>, saisir l'heure, les minutes, le jour, le mois et l'année, puis <b>Enregistrer</b>.</p>
+<figure><img src="images/gs-heure.jpg" alt="Fenêtre Heure Et Date, Définir automatiquement sur Désactivé" loading="lazy"><figcaption>Réglage à la main.</figcaption></figure>
+<p class="stop"><b>Indispensable.</b> C'est cette horloge qui allume et éteint l'écran à l'étape 12. Avec une heure fausse, l'écran s'allume au mauvais moment.</p>
+<p class="tip"><b>Pourquoi à la main.</b> L'écran n'est pas connecté au réseau (étape 6), il ne peut donc pas se mettre à l'heure seul. Vérifier son heure après chaque changement d'heure, fin mars et fin octobre.</p>
+</li>
+
+<li><b>Couper le son</b>
+<p class="menu">Paramètres ▸ Son ▸ Sortie audio ▸ Désactivé</p>
+<figure><img src="images/gs-son.jpg" alt="Menu SON, Sortie audio sur Désactivé" loading="lazy"><figcaption>Sortie audio désactivée.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> L'écran est dans un lieu de passage et les contenus se lisent sans le son.</p>
+</li>
+
+<li><b>Commutation source</b>
+<p>Priorité d'entrée : <b>HDMI&nbsp;1 → HDMI&nbsp;2 → HDMI&nbsp;3</b>.</p>
+<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
+<figure><img src="images/gs-source.jpg" alt="Menu Commutation Source réglé sur Activé" loading="lazy"><figcaption>Commutation Source activée.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Après une coupure de courant, l'écran revient seul sur l'image du boîtier, sans passer par la télécommande.</p>
+</li>
+
+<li><b>Empêcher l'extinction automatique</b>
+<p>Décocher la case.</p>
+<p class="menu">Général ▸ Marche ▸ Arrêt pour absence de réception infrarouge</p>
+<figure><img src="images/e3c-veille.jpg" alt="Menu MARCHE, ligne Arrêt pour absence de réception infrarouge" loading="lazy"><figcaption>La deuxième ligne du menu Marche.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Sinon, l'écran s'éteint au bout de 4 heures sans appui sur la télécommande, en pleine journée.</p>
+</li>
+
+</ol>
+
+<header class="sect" id="p3">
+<span class="sect-n">Partie 3 · Étapes 12 à 13</span>
+<h2>Programmation de la télé</h2>
+<p>L'écran s'allume et s'éteint seul aux heures d'ouverture ; on termine en vérifiant l'affichage.</p>
+</header>
+
+<ol class="steps" style="counter-reset:s 11">
+
+<li><b>Programmer l'allumage et l'extinction</b>
+<p class="menu">Paramètres rapides ▸ Programmateur ▸ Paramétrage de l'heure active / désactivée</p>
+<ol>
+<li>Colonne de gauche, <b>Heure d'allumage</b> : <b>Ajouter</b>, puis 07:30, du lundi au vendredi.</li>
+<li>Colonne de droite, <b>Heure d'arrêt</b> : <b>Ajouter</b>, puis 18:30, du lundi au vendredi.</li>
+</ol>
+<figure><img src="images/gs-prog-vide.jpg" alt="Page du programmateur, vide, avec deux boutons Ajouter" loading="lazy"><figcaption>Avant.</figcaption></figure>
+<figure><img src="images/gs-prog-ok.jpg" alt="Programmateur réglé sur allumage 07:30 et arrêt 18:30, lundi à vendredi" loading="lazy"><figcaption>Après : allumage à 07:30, arrêt à 18:30, du lundi au vendredi.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> L'écran ne reste pas allumé la nuit ni le week-end, ce qui économise l'électricité et ménage la dalle. Adapter les horaires à ceux de l'établissement.</p>
+</li>
+
+<li><b>Vérifier l'affichage</b>
+<p>L'écran doit montrer les contenus du boîtier en plein écran, sans texte coupé sur les bords ; le boîtier envoie une image en 1920 × 1080 (Full HD).</p>
+<ul>
+<li><b>Les contenus s'affichent :</b> passer à la partie 5 (étape 17).</li>
+<li><b>« Aucun accès à Internet » :</b> faire la partie 4 (étapes 14 à 16).</li>
+<li><b>« Votre connexion n'est pas privée » :</b> le filtrage du lycée bloque le site de Média Jeunes (photo ci-dessous).</li>
+<li><b>Image trop zoomée et « Format de l'image » grisé :</b> <span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span>, puis régler <b>Format de l'image</b> pour afficher l'image entière.</li>
+</ul>
+<figure><img src="images/inc-cert-1.jpg" alt="Page d'alerte « Votre connexion n'est pas privée » pour partenaires.media-jeunes.fr, code NET::ERR_CERT_COMMON_NAME_INVALID" loading="lazy"><figcaption>Le message du filtrage, à reconnaître.</figcaption></figure>
+<p class="stop"><b>Ne jamais cliquer sur « Continuer vers le site (dangereux) ».</b> Le gestionnaire du réseau du lycée doit autoriser partenaires.media-jeunes.fr et communication-jeunes.fr ; l'erreur disparaît alors seule.</p>
+<p class="tip"><b>Pourquoi cette erreur.</b> Le filtrage du lycée ouvre les connexions chiffrées pour les contrôler et présente son propre certificat, au nom du domaine du lycée. Le navigateur ne le reconnaît pas pour le site de Média Jeunes et bloque la page.</p>
+<p class="tip"><b>Pourquoi le zoom.</b> Le mode Mur vidéo (Tile Mode) assemble plusieurs écrans en un seul grand. Activé sur un écran seul, il agrandit l'image et grise le réglage du format.</p>
+</li>
+
+</ol>
+
+<header class="sect" id="p4">
+<span class="sect-n">Partie 4 · Étapes 14 à 16</span>
+<h2>Le boîtier</h2>
+<p>Seulement si l'écran affiche une page d'erreur au lieu des contenus. Les étapes vont de la plus simple à la plus technique : s'arrêter dès que les contenus reviennent.</p>
+</header>
+
+<ol class="steps" style="counter-reset:s 13">
+
+<li><b>Vérifier le câble et la prise murale</b>
+<p>À faire quand l'écran affiche « Aucun accès à Internet » (<span class="path">ERR_INTERNET_DISCONNECTED</span>) au lieu des contenus.</p>
+<figure><img src="images/a-internet.jpg" alt="Écran affichant « Aucun accès à Internet », code ERR_INTERNET_DISCONNECTED" loading="lazy"><figcaption>Le message à reconnaître.</figcaption></figure>
+<ol>
+<li>Réenfoncer le câble réseau des deux côtés, boîtier et prise murale, jusqu'au clic.</li>
+<li>Regarder le voyant de la prise RJ45 du boîtier : allumé ou clignotant, le câble est relié ; éteint, le câble ou la prise murale ne fonctionne pas.</li>
+<li>Essayer un autre câble réseau.</li>
+<li>Essayer une autre prise murale, en demandant au service informatique laquelle utiliser.</li>
+<li>Redémarrer le boîtier (étape 4) et attendre que les contenus reviennent.</li>
+</ol>
+<p class="tip"><b>Lors de l'installation,</b> c'est le changement de câble et de prise murale qui a résolu le problème.</p>
+<p class="tip"><b>Pourquoi demander pour la prise.</b> Chaque prise murale est reliée à un réseau précis, avec sa propre plage d'adresses. Changer de prise ne suffit pas toujours : l'adresse du boîtier doit correspondre au réseau de la nouvelle prise (étape 16).</p>
+</li>
+
+<li><b>Brancher un clavier et une souris sur le boîtier</b>
+<p>Sur les prises USB du boîtier, pas sur celles de l'écran. Appuyer ensuite sur <b>F9</b> pour sortir du plein écran : le menu <b>Applications</b> apparaît en haut à gauche.</p>
+<figure><img src="images/g-clavier.jpg" alt="Câble USB du clavier branché sur le boîtier, à côté du câble réseau" loading="lazy"><figcaption>Le clavier se branche sur une prise USB du boîtier ; le voyant de la prise réseau est allumé.</figcaption></figure>
+<figure class="mid"><img src="images/a-menu.jpg" alt="Bureau du boîtier avec le menu Applications ouvert, repère 1 sur Paramètres" loading="lazy"><figcaption>Après F9 : le menu Applications ; repère <b>1</b>, Paramètres.</figcaption></figure>
+<p class="tip"><b>Pourquoi le boîtier.</b> Les réglages réseau sont ceux du boîtier ; l'écran ne fait qu'afficher son image. Le redémarrage de l'étape 16 remet l'affichage en plein écran.</p>
+</li>
+
+<li><b>Mettre une adresse IP fixe <span class="opt">Déjà fait au lycée</span></b>
+<p class="skip"><b>Au lycée, c'est déjà fait</b> : sur la prise « accès admin », un référent technique a saisi une adresse IP fixe dans le boîtier. À refaire seulement si le boîtier change de prise ou si le service informatique le demande.</p>
+<p class="menu">Applications ▸ Paramètres ▸ Configuration réseau avancée</p>
+<ol>
+<li>Ouvrir <b>Applications ▸ Paramètres ▸ Configuration réseau avancée</b>.</li>
+<li>Sélectionner <b>Wired connection 1</b> (la connexion filaire), puis cliquer sur la roue crantée en bas de la fenêtre.</li>
+<li>Ouvrir l'onglet <b>Paramètres IPv4</b>.</li>
+<li>Dans <b>Méthode</b>, choisir <b>Manuel</b> au lieu d'Automatique (DHCP).</li>
+<li>Dans <b>Adresses</b>, cliquer sur <b>Ajouter</b>, puis saisir l'adresse, le masque de réseau et la passerelle.</li>
+<li>Remplir <b>Serveurs DNS</b> avec les adresses données par le service informatique.</li>
+<li>Cliquer sur <b>Enregistrer</b>, puis redémarrer le boîtier en le débranchant et en le rebranchant.</li>
+</ol>
+<figure><img src="images/inc-ip-fixe.jpg" alt="Fenêtre Paramètres IPv4 du boîtier, méthode Manuel, masque 255.255.255.128 ; adresse IP et passerelle floutées" loading="lazy"><figcaption>La configuration du lycée, sur la prise « accès admin ». Adresse IP et passerelle floutées.</figcaption></figure>
+<figure><img src="images/guide-ip-fixe.jpg" alt="Page Config IP fixe de la notice Média Jeunes" loading="lazy"><figcaption>La même procédure dans la notice Média Jeunes, page 7. Cliquer pour agrandir.</figcaption></figure>
+<p>Les quatre champs à remplir, tous fournis par le service informatique :</p>
+<div class="tw">
+<table>
+<thead><tr><th>Champ</th><th>À quoi il sert</th><th>Valeur à saisir</th></tr></thead>
+<tbody>
+<tr><td>Adresse IP</td><td>Identifie le boîtier sur le réseau, toujours avec la même adresse</td><td>Adresse fixe fournie par le service informatique</td></tr>
+<tr><td>Masque de réseau</td><td>Indique la taille du sous-réseau ; par exemple, 255.255.255.128 (/25) donne 126 adresses utilisables</td><td>Fourni par le service informatique</td></tr>
+<tr><td>Passerelle</td><td>Routeur par lequel le boîtier sort du réseau local vers Internet</td><td>Fournie par le service informatique</td></tr>
+<tr><td>Serveurs DNS</td><td>Traduisent un nom comme partenaires.media-jeunes.fr en adresse IP</td><td>Fournis par le service informatique ; ne pas laisser vide</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tip"><b>Pourquoi une adresse fixe.</b> Elle ne change jamais. Le service informatique peut donc reconnaître le boîtier et lui appliquer des règles précises, par exemple l'autoriser à joindre les serveurs de Média Jeunes.</p>
+<p class="tip"><b>Au lycée,</b> le champ Serveurs DNS est resté vide : à faire confirmer par le gestionnaire du réseau.</p>
+<p class="stop"><b>Ne jamais inventer d'adresse.</b> Une adresse déjà prise coupe l'autre appareil du réseau, et une adresse hors de la plage de la prise n'a pas Internet. Sans serveur DNS, le boîtier ne trouve pas les sites par leur nom.</p>
+</li>
+
+</ol>
+
+<header class="sect" id="p5">
+<span class="sect-n">Partie 5 · Étapes 17 à 23</span>
+<h2>Publier un contenu</h2>
+<p>Tout se fait dans l'Espace Client Média Jeunes, depuis n'importe quel ordinateur du lycée : c'est la partie à utiliser au quotidien. Le boîtier récupère seul les nouveautés.</p>
+</header>
+
+<ol class="steps" style="counter-reset:s 16">
+
+<li><b>Se connecter</b>
+<p class="menu">partenaires.media-jeunes.fr</p>
+<p>Saisir l'identifiant, cliquer sur <b>Suivant</b>, puis saisir le mot de passe.</p>
+<figure class="mid"><img src="images/ec-login.jpg" alt="Page de connexion Média Jeunes" loading="lazy"><figcaption>Identifiant, puis mot de passe.</figcaption></figure>
+<p class="tip"><b>Les codes ne sont pas dans ce guide.</b> Média Jeunes les fournit uniquement à l'établissement. Les garder dans un endroit sûr, partagé avec la personne responsable du projet ; pour les obtenir, écrire au responsable technique de Média Jeunes avec un responsable de l'établissement en copie.</p>
+<p class="stop"><b>Sécurité.</b> Si le navigateur affiche « Votre connexion n'est pas privée » ou une page qui parle de proxy, le filtrage du lycée bloque le site (étape 13). Ne jamais cliquer sur « Continuer vers le site (dangereux) » ni saisir de mot de passe sur cette page : prévenir le service informatique.</p>
+</li>
+
+<li><b>L'accueil</b>
+<p>Le menu de gauche donne accès à tout l'Espace Client. Le formulaire de contact Média Jeunes est sur cette page.</p>
+<figure><img src="images/ec-accueil.jpg" alt="Page d'accueil de l'Espace Client Média Jeunes" loading="lazy"><figcaption>L'accueil : tutoriel, manuel d'installation, questions fréquentes et formulaire de contact.</figcaption></figure>
+<div class="tw">
+<table>
+<thead><tr><th>Menu</th><th>À quoi il sert</th></tr></thead>
+<tbody>
+<tr><td>Accueil</td><td>Tutoriel de formation, manuel d'installation, questions fréquentes et formulaire « Un problème ? Contactez-nous »</td></tr>
+<tr><td>Scénarios</td><td>Choisir ce que l'écran diffuse (étape 19)</td></tr>
+<tr><td>Messages Temporaires</td><td>Faire défiler un texte entre deux dates (étape 20)</td></tr>
+<tr><td>Médias</td><td>Déposer les fichiers, rangés en dossiers (étapes 21 et 22)</td></tr>
+<tr><td>Visuels</td><td>Ranger les médias en boucles qui défilent : la boucle par défaut tourne en permanence, une boucle datée sert à une annonce ponctuelle</td></tr>
+<tr><td>Déconnexion</td><td>Quitter l'Espace Client, à faire sur un poste partagé</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tip"><b>Bon à savoir.</b> Le formulaire « Un problème ? Contactez-nous » envoie la demande à Média Jeunes ; le nom de l'établissement y est renseigné automatiquement.</p>
+</li>
+
+<li><b>Activer le scénario « Communication Lycée »</b>
+<figure class="small"><img src="images/ec-nav-scen.jpg" alt="Menu de gauche, entrée Scénarios" loading="lazy"><figcaption>Menu : Scénarios.</figcaption></figure>
+<p><b>Communication Lycée</b> doit porter la mention <b>Actif</b>. Sinon, cliquer sur <b>Activer</b> au bout de sa ligne.</p>
+<figure><img src="images/ec-scenarios.jpg" alt="Liste des scénarios, Communication Lycée marqué Actif" loading="lazy"><figcaption><b>1</b> la ligne Communication Lycée · <b>2</b> le bouton Activer.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Un seul scénario est actif à la fois ; c'est « Communication Lycée » qui diffuse les messages et les médias de l'établissement.</p>
+</li>
+
+<li><b>Afficher un message qui défile</b>
+<figure class="small"><img src="images/ec-nav-msg.jpg" alt="Menu de gauche, entrée Messages Temporaires" loading="lazy"><figcaption>Menu : Messages Temporaires.</figcaption></figure>
+<figure><img src="images/ec-msg-prog.jpg" alt="Formulaire Message Défilant annoté de 1 à 6" loading="lazy"><figcaption>Les six repères du formulaire.</figcaption></figure>
+<ol class="legend">
+<li>Écrire le texte dans le grand cadre.</li>
+<li>Cliquer sur <b>Programmer</b>.</li>
+<li><b>Du … Au …</b> : date et heure de début, puis de fin de diffusion.</li>
+<li><b>Seulement le(s)</b> : cocher du lundi au vendredi.</li>
+<li><b>De … À …</b> : 07:30 à 18:30.</li>
+<li><b>Enregistrer</b>, en haut à droite.</li>
+</ol>
+<p class="tip"><b>Pourquoi ces horaires.</b> Ce sont ceux du programmateur de l'écran (étape 12) : diffuser quand l'écran est éteint ne sert à rien.</p>
+<p class="tip"><b>Conseil.</b> Une phrase courte, lisible de loin. La date de fin évite qu'un message périmé reste affiché.</p>
+</li>
+
+<li><b>Créer un dossier dans Médias</b>
+<figure class="small"><img src="images/ec-nav-med.jpg" alt="Menu de gauche, entrée Médias" loading="lazy"><figcaption>Menu : Médias.</figcaption></figure>
+<p><b>+ Nouveau dossier</b>, lui donner un nom, puis le sélectionner.</p>
+<figure class="mid"><img src="images/ec-medias.jpg" alt="Page Médias avec le bouton Nouveau dossier et le dossier pfmp sélectionné" loading="lazy"><figcaption>Le dossier <b>pfmp</b> sélectionné.</figcaption></figure>
+<p class="tip"><b>Pourquoi.</b> Un dossier par sujet (stages, examens, événements) permet de retrouver et de retirer les fichiers facilement.</p>
+</li>
+
+<li><b>Déposer le fichier</b>
+<p>Glisser le fichier dans la zone en pointillés, indiquer sa <b>durée d'affichage en secondes</b>, puis enregistrer.</p>
+<div class="tw">
+<table>
+<thead><tr><th>Règle</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Formats acceptés</td><td>Tous les fichiers, sauf les diaporamas</td></tr>
+<tr><td>Diaporama (PowerPoint, Google Slides)</td><td>L'exporter d'abord en PDF</td></tr>
+<tr><td>Poids maximal</td><td>50 Mo par fichier</td></tr>
+<tr><td>Taille idéale</td><td>1440 × 1020 pixels</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tip"><b>Durée d'affichage.</b> Compter le temps de lire tout le texte, à quelques mètres de l'écran.</p>
+</li>
+
+<li><b>Vérifier sur l'écran</b>
+<p>Le contenu apparaît au bout de quelques minutes, sans rien faire de plus.</p>
+<figure class="mid"><img src="images/test-affiche.jpg" alt="L'écran affichant le contenu publié depuis l'Espace Client" loading="lazy"><figcaption>Le contenu publié, visible à l'écran.</figcaption></figure>
+<p class="tip"><b>S'il n'apparaît pas.</b> Vérifier que le scénario Communication Lycée est actif (étape 19), que les dates de diffusion couvrent aujourd'hui (étape 20) et que l'écran est dans ses horaires d'allumage (étape 12).</p>
+</li>
+
+</ol>
+
+<header class="sect" id="pb">
+<span class="sect-n">Annexe</span>
+<h2>En cas de problème</h2>
+<p>Le symptôme à gauche, la cause probable au milieu, ce qu'il faut faire à droite.</p>
+</header>
+
+<div class="tw">
+<table>
+<thead><tr><th>Ce que l'on voit</th><th>Cause probable</th><th>Ce qu'il faut faire</th></tr></thead>
+<tbody>
+<tr><td>Écran noir le matin</td><td>Heure de l'écran fausse ou programmateur mal réglé</td><td>Vérifier l'heure (étape 8), puis le programmateur (étape 12)</td></tr>
+<tr><td>Écran éteint en pleine journée</td><td>Extinction après 4 heures sans télécommande</td><td>Décocher l'arrêt pour absence de réception infrarouge (étape 11)</td></tr>
+<tr><td>« Aucun signal »</td><td>Câble HDMI débranché ou sur une autre prise</td><td>Rebrancher le câble sur HDMI 1 (étape 2), puis redémarrer le boîtier (étape 4)</td></tr>
+<tr><td>L'image ne revient pas seule après une coupure de courant</td><td>Commutation source désactivée</td><td>L'activer (étape 10)</td></tr>
+<tr><td>« Aucun accès à Internet » alors que le câble est branché</td><td>Câble, prise murale d'un autre réseau ou adresse IP incorrecte</td><td>Étapes 14 à 16, avec le service informatique</td></tr>
+<tr><td>Les sites ne s'ouvrent pas alors que l'adresse IP est bonne</td><td>Serveurs DNS vides ou incorrects</td><td>Saisir les serveurs DNS du service informatique (étape 16)</td></tr>
+<tr><td>« Votre connexion n'est pas privée » (<span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>), ou une page qui parle de proxy</td><td>Le filtrage du lycée intercepte la connexion</td><td>Ne jamais forcer le passage ; faire autoriser partenaires.media-jeunes.fr et communication-jeunes.fr par le gestionnaire du réseau (étape 13)</td></tr>
+<tr><td>Image trop zoomée, « Format de l'image » grisé</td><td>Mode Mur vidéo (Tile Mode) activé</td><td><span class="path">Paramètres&nbsp;▸ Affichage&nbsp;▸ Mur vidéo&nbsp;▸ Désactivé</span> (étape 13)</td></tr>
+<tr><td>Le contenu publié n'apparaît pas</td><td>Scénario inactif ou dates de diffusion dépassées</td><td>Vérifier le scénario (étape 19) et les dates (étape 20)</td></tr>
+<tr><td>Un diaporama est refusé</td><td>Format non accepté</td><td>L'exporter en PDF (étape 22)</td></tr>
+<tr><td>L'écran fait du bruit</td><td>Sortie audio active</td><td>Couper le son (étape 9)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card" id="qui">
+<h3>Qui contacter</h3>
+<p><b>Logiciel, contenus, identifiants de l'Espace Client :</b> Média Jeunes, par le formulaire « Un problème ? Contactez-nous » de l'accueil de l'Espace Client (étape 18).</p>
+<p><b>Prise réseau, filtrage, autorisation du boîtier, adresse IP :</b> le service informatique du lycée, en lui donnant l'adresse MAC du boîtier.</p>
+<p><b>Horaires d'allumage, choix des contenus à diffuser :</b> la personne responsable du projet dans l'établissement.</p>
+</div>
+
+<header class="sect" id="lex">
+<span class="sect-n">Annexe</span>
+<h2>Lexique</h2>
+<p>Les termes techniques du guide, expliqués simplement.</p>
+</header>
+
+<div class="tw">
+<table>
+<thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+<tbody>
+<tr><td>Adresse IP fixe</td><td>Adresse qui ne change jamais, saisie à la main (méthode Manuel)</td></tr>
+<tr><td>Adresse MAC</td><td>Numéro unique de la carte réseau d'un appareil, inscrit sur l'étiquette du boîtier ; le service informatique s'en sert pour reconnaître et autoriser le boîtier</td></tr>
+<tr><td>Certificat de sécurité (SSL/TLS)</td><td>Carte d'identité numérique d'un site en HTTPS : le navigateur vérifie que le site est bien celui demandé</td></tr>
+<tr><td>Commutation source</td><td>Réglage de l'écran qui revient seul sur la bonne entrée HDMI, par exemple après une coupure de courant</td></tr>
+<tr><td>DHCP</td><td>Service qui donne automatiquement une adresse IP aux appareils du réseau</td></tr>
+<tr><td>Digital Signage</td><td>Affichage dynamique : écrans professionnels qui diffusent des contenus programmés</td></tr>
+<tr><td>DNS</td><td>Service qui traduit un nom de site (partenaires.media-jeunes.fr) en adresse IP</td></tr>
+<tr><td>Espace Client</td><td>Site de Média Jeunes où l'on se connecte pour gérer le boîtier et ses contenus</td></tr>
+<tr><td>Filtrage (proxy, pare-feu)</td><td>Système du réseau du lycée qui contrôle, autorise ou bloque les sites visités</td></tr>
+<tr><td>HDMI</td><td>Câble et prise qui transportent l'image et le son du boîtier vers l'écran</td></tr>
+<tr><td>Liste blanche</td><td>Liste des sites que le filtrage laisse toujours passer</td></tr>
+<tr><td>Masque de réseau</td><td>Valeur qui indique la taille du sous-réseau, par exemple 255.255.255.128 (/25)</td></tr>
+<tr><td>NET::ERR_CERT_COMMON_NAME_INVALID</td><td>Erreur du navigateur : le nom inscrit dans le certificat ne correspond pas au site demandé</td></tr>
+<tr><td>Passerelle</td><td>Routeur par lequel les appareils sortent du réseau local vers Internet</td></tr>
+<tr><td>RJ45</td><td>Prise et connecteur des câbles réseau Ethernet</td></tr>
+<tr><td>Scénario</td><td>Dans l'Espace Client, l'ensemble des contenus que l'écran diffuse ; un seul scénario est actif à la fois</td></tr>
+<tr><td>Tile Mode</td><td>Mode de l'écran LG qui assemble plusieurs écrans en un seul grand (menu Mur vidéo)</td></tr>
+<tr><td>VLAN</td><td>Réseau virtuel : il sépare des groupes de prises ou d'appareils sur le même matériel réseau</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>Guide d'installation et d'utilisation de l'écran d'information — lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne, décembre 2026. Les photos s'agrandissent d'un clic.</p>
+</footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var lb=document.createElement('div');lb.className='lb';
+  lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo agrandie');
+  lb.innerHTML='<span class="lb-hint">Cliquer sur l\'image pour zoomer encore</span>'+
+    '<button class="lb-x" aria-label="Fermer">&times;</button><img alt=""><div class="lb-cap"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap'),btn=lb.querySelector('.lb-x'),last=null;
+  function open(t){
+    last=document.activeElement;
+    im.src=t.currentSrc||t.src;im.alt=t.alt||'';
+    var fc=t.closest('figure').querySelector('figcaption');
+    cap.innerHTML=fc?fc.innerHTML:'';cap.style.display=fc?'':'none';
+    lb.classList.remove('zoom');lb.scrollTop=0;lb.classList.add('on');
+    document.body.style.overflow='hidden';btn.focus({preventScroll:true});
+  }
+  function close(){
+    if(!lb.classList.contains('on'))return;
+    lb.classList.remove('on','zoom');document.body.style.overflow='';
+    if(last&&last.focus)last.focus({preventScroll:true});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(lb.classList.contains('on')){
+      if(t===im){lb.classList.toggle('zoom');}
+      else if(lb.contains(t)){close();}
+      return;
+    }
+    if(t.tagName==='IMG'&&t.closest('figure'))open(t);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body></html>
