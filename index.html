@@ -138,8 +138,10 @@ figcaption b{color:var(--ink);font-weight:600}
   font:600 .85rem/1.65 var(--mono);color:var(--accent)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem;margin:1rem 0}
 .gal figure{margin:0;min-width:0}
+.gal.g3{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));align-items:start}
 .ref{max-width:21rem;margin:1.2rem 0 0}
 .lieu{margin:1rem 0 1.6rem}
+.nw{white-space:nowrap}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1.3rem;
   align-items:start;padding:1.1rem 0;border-top:1px dashed var(--rule)}
 .duo .d-t{min-width:0}
@@ -307,187 +309,33 @@ nav a::after{content:"";flex:none;align-self:center;margin-left:auto;width:.5rem
 .sweep .p{background:var(--sw-paper,var(--paper))}
 @media print{.sweep{display:none}}
 
-/* ---------- Menu de démarrage : galerie WebGL en bande « sourire ». Il reste sombre quelle que soit l’apparence choisie. ---------- */
-body.menu-on{background:#0f0e14;overflow:hidden}
-body.menu-on .shell{display:none}
-/* Pages de contenu : plus de sommaire à gauche, une seule colonne centrée,
-   et une flèche en haut, qui suit le défilement, pour revenir au menu */
+/* ---------- Une seule colonne centrée, avec une barre de navigation en haut ---------- */
 .shell{display:block;max-width:calc(49rem + 32px)}
 main{max-width:none}
-aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;margin-bottom:1rem;pointer-events:none}
-.back{pointer-events:auto;display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;margin:0;border-radius:50%;
-  color:var(--ink);text-decoration:none;background:var(--card);
-  box-shadow:var(--raised),0 6px 16px -10px rgb(15 24 33 / .35);
-  transition:transform 140ms var(--ease-out),box-shadow 150ms ease}
-.back svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;
-  transition:transform 160ms var(--ease-out)}
-.back:active{transform:scale(.95)}
-@media (min-width:1100px){aside{height:0;margin-bottom:0}.back{margin-left:-4.25rem}}
-.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (hover:hover) and (pointer:fine){
-  .back:hover{box-shadow:0 0 0 1px var(--accent),0 1px 2px rgb(15 24 33 / .05)}
-  .back:hover svg{transform:translateX(-2px)}
-}
-@media (prefers-reduced-motion:reduce){.back:active,.back:hover svg{transform:none}}
-@media print{.back{display:none}}
-.vk{--txt:#e7e4ee;--mute:rgba(231,228,238,.56);--base:#0f0e14;--vk-ease:cubic-bezier(.16,1,.3,1);
-  position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--base);color:var(--txt);color-scheme:dark;
-  font:400 max(9px,.74vw)/1.2 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
-  letter-spacing:.04em;text-transform:uppercase;-webkit-user-select:none;user-select:none;touch-action:none;
-  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.vk-gl{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden}
-.vk.gl-on .vk-gl{visibility:visible}
-.vk-labs{position:absolute;inset:0;z-index:1;pointer-events:none}
-.vk-lab{position:absolute;left:0;top:0;transform-origin:0 0;white-space:pre;line-height:1.15;color:rgba(231,228,238,.62);visibility:hidden;will-change:transform}
-.vk-a{position:absolute;z-index:3;margin:0;padding:.35em 0;border:0;background:none;color:inherit;font:inherit;line-height:1.2;
-  letter-spacing:inherit;text-transform:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
-.vk-a::after,.vk-go::after{content:"";position:absolute;left:0;right:0;bottom:.12em;height:1px;background:currentColor;
-  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--vk-ease)}
-@media (hover:hover) and (pointer:fine){.vk-a:hover::after,.vk-go:hover::after{transform:scaleX(1);transform-origin:left}}
-.vk-a[aria-pressed="true"]::after{transform:scaleX(1);transform-origin:left}
-.vk a:focus-visible,.vk button:focus-visible{outline:1px solid var(--txt);outline-offset:4px}
-.vk-n1{left:31.1%;top:calc(1.7% + env(safe-area-inset-top,0px))}
-.vk-n2{left:37.5%;top:calc(4.5% + env(safe-area-inset-top,0px))}
-.vk-n3{left:61.6%;top:calc(4.5% + env(safe-area-inset-top,0px))}
-.vk-n4{left:66.4%;top:calc(1.7% + env(safe-area-inset-top,0px))}
-.vk-logo{position:absolute;z-index:3;left:50%;top:calc(.6% + env(safe-area-inset-top,0px));transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:.25em;pointer-events:none}
-.vk-logo svg{display:block;width:max(20px,2.2vw);height:auto;fill:none;stroke:var(--txt);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.vk-logo span{font-size:max(8px,.62vw);letter-spacing:.12em}
-.vk-f{position:absolute;z-index:3;bottom:calc(2.1% + env(safe-area-inset-bottom,0px));margin:0;padding:.35em 0}
-.vk-sfx{top:auto;left:calc(1.1% + env(safe-area-inset-left,0px));bottom:calc(2.1% + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.5em}
-.vk-sfx svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.vk-sfx .w{opacity:0;transition:opacity .2s ease}
-.vk-sfx[aria-pressed="true"] .w{opacity:1}
-.vk-f2{left:29.1%}
-.vk-f3{left:50%;transform:translateX(-50%)}
-.vk-f4{left:68.8%}
-.vk-pal{right:calc(1% + env(safe-area-inset-right,0px));padding:0;list-style:none;text-align:right;font-size:max(8px,.66vw);line-height:1.18}
-.vk-pal li{margin:0}
-.vk-pal button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;
-  text-transform:inherit;cursor:pointer;opacity:.6;transition:opacity .2s ease}
-.vk-pal button[aria-pressed="true"]{opacity:1}
-.vk-pal button[aria-pressed="true"]::before{content:"▪ "}
-@media (hover:hover) and (pointer:fine){.vk-pal button:hover{opacity:1}}
-.vk-title{position:absolute;z-index:1;left:29%;top:85.7%;transform:translateY(-50%);margin:0;font-size:4.5vw;font-weight:400;
-  line-height:1;letter-spacing:.02em;white-space:pre;pointer-events:none;transition:opacity .4s ease}
-.vk-title.is-kb{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
-.vk-rule{position:absolute;z-index:1;left:57.1%;top:89.7%;width:13.8%;height:1px;background:rgba(231,228,238,.5);transition:opacity .4s ease}
-.vk-rule i{position:absolute;left:0;top:-3px;width:1px;height:7px;background:var(--txt);transition:left .6s var(--vk-ease)}
-.vk-xhit{position:absolute;z-index:2;left:50%;top:76%;width:9vw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer}
-.vk.is-grid .vk-title,.vk.is-grid .vk-rule{opacity:0}
-.vk.is-grid .vk-xhit{display:none}
-/* fiche ouverte : le grand titre et les étiquettes s'effacent derrière elle */
-.vk-labs{transition:opacity .3s ease}
-.vk.is-ov .vk-title,.vk.is-ov .vk-rule,.vk.is-ov .vk-labs{opacity:0}
-.vk-sr,.vk-list{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.vk-list a{color:inherit}
-/* Fiche d'une partie : s'ouvre depuis le milieu (rideau), puis les blocs sombres disparaissent au hasard */
-.vk-ov{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:5vw;
-  padding:calc(9vh + env(safe-area-inset-top,0px)) max(6vw,env(safe-area-inset-right,0px)) calc(9vh + env(safe-area-inset-bottom,0px)) max(6vw,env(safe-area-inset-left,0px));
-  overflow:auto;background:rgba(15,14,20,.92);clip-path:inset(50% 0 50% 0);transition:clip-path .7s cubic-bezier(.77,0,.18,1);
-  touch-action:pan-y;-webkit-user-select:text;user-select:text;outline:none}
-.vk-ov.on{clip-path:inset(0)}
-.vk-ov:not(.on){pointer-events:none}
-.vk-close{top:calc(1.7% + env(safe-area-inset-top,0px));right:calc(1.1% + env(safe-area-inset-right,0px))}
-.vk-ov-img{position:relative;justify-self:end;height:70vh;aspect-ratio:.68;max-width:100%;border-radius:.6vw;overflow:hidden;background:#0b0b0f}
-.vk-ov-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
-.vk-blocks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,1fr)}
-.vk-blocks i{background:#0b0b0f}
-.vk-ov.on .vk-blocks i{animation:vk-gone 1ms linear both;animation-delay:var(--dl,0ms)}
-@keyframes vk-gone{to{visibility:hidden}}
-.vk-ov-n{margin:0;color:var(--mute)}
-.vk-ov-t{margin:.35em 0 .55em;font-family:inherit;font-size:4.5vw;font-weight:400;line-height:1;letter-spacing:.02em;white-space:pre}
-.vk-ov-d{margin:0;max-width:44ch;font-size:max(13px,.95vw);line-height:1.7;letter-spacing:0;text-transform:none;color:var(--txt)}
-.vk-go{position:relative;display:inline-flex;gap:.7em;margin-top:2.4em;padding:.35em 0;font-size:max(11px,.9vw);color:var(--txt);text-decoration:none;
-  border-bottom:1px solid rgba(231,228,238,.32)}
-.vk-go b{font-weight:500}
-.vk-go span{transition:transform .3s var(--vk-ease)}
-@media (hover:hover) and (pointer:fine){.vk-go:hover span{transform:translateX(4px)}}
-.vk-toast{position:absolute;z-index:6;left:50%;top:50%;max-width:min(84vw,48ch);margin:0;padding:.9em 1.3em;transform:translate(-50%,-50%);
-  text-align:center;line-height:1.55;background:rgba(15,14,20,.92);box-shadow:0 0 0 1px rgba(231,228,238,.22);
-  opacity:0;pointer-events:none;transition:opacity .2s ease}
-.vk-toast.on{opacity:1}
-/* Sans WebGL : les cinq parties s'affichent en grille simple, avec les mêmes photos */
-.vk.no-gl .vk-list{inset:16% max(6vw,16px) 14%;width:auto;height:auto;margin:0;overflow:auto;clip-path:none;white-space:normal;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40vw),1fr));gap:2vw;align-content:center;touch-action:pan-y}
-.vk.no-gl .vk-list a{display:grid;gap:.7em;color:var(--txt);text-decoration:none}
-.vk.no-gl .vk-list img{display:block;width:100%;aspect-ratio:.68;object-fit:cover;border-radius:.6vw}
-.vk.no-gl .vk-gl,.vk.no-gl .vk-labs,.vk.no-gl .vk-title,.vk.no-gl .vk-rule,.vk.no-gl .vk-xhit,.vk.no-gl .vk-n2,.vk.no-gl .vk-pal{display:none}
-@media (max-width:759.98px){
-  .vk-n1,.vk-n4,.vk-f2,.vk-f4{display:none}
-  .vk-n2{left:6%}
-  .vk-n3{left:auto;right:6%}
-  .vk-title{left:6%;top:82%;font-size:10vw}
-  .vk-rule{left:6%;top:89%;width:50%}
-  .vk-xhit{top:70%;width:24vw}
-  .vk-ov{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:4vh}
-  .vk-ov-img{justify-self:center;height:40vh}
-  .vk-ov-t{font-size:10vw}
-}
-@media (prefers-reduced-motion:reduce){
-  .vk-ov{transition:none}
-  .vk-ov.on .vk-blocks i{animation:none;visibility:hidden}
-  .vk-rule i,.vk-a::after,.vk-go::after,.vk-go span,.vk-title,.vk-rule{transition:none}
-}
-@media print{#s-menu{display:none!important}body.menu-on{background:#fff!important;overflow:visible!important}body.menu-on .shell{display:block!important}}
+aside{position:sticky;top:0;z-index:5;margin:0 0 1.4rem;padding-top:env(safe-area-inset-top,0px);
+  background:var(--paper);box-shadow:0 1px 0 var(--rule)}
+nav ul{display:flex;flex-wrap:nowrap;gap:.45rem;margin:0;padding:.65rem 2px;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li{flex:none;margin:0}
+nav a{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:0;border-radius:99px;background:var(--card);
+  box-shadow:var(--raised);font-size:.92rem;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weight:600;box-shadow:0 0 0 1.5px var(--accent)}
+@media (max-width:480px){nav ul{gap:.3rem}nav a{padding:.38rem .62rem;font-size:.86rem}nav a::after{display:none}}
+@media print{aside{display:none}}
 </style>
 
-<!-- ============ MENU DE DÉMARRAGE : galerie WebGL ============ -->
-<section id="s-menu" class="vk" hidden aria-label="Menu de démarrage">
-  <canvas class="vk-gl" aria-hidden="true"></canvas>
-  <div class="vk-labs" aria-hidden="true"></div>
-  <h1 class="vk-sr">Dossier numérique personnel de Samy, CS SNO : menu</h1>
-
-  <button class="vk-a vk-n1" type="button" data-toast="Dossier numérique — 5 parties">Dossier.num</button>
-  <button class="vk-a vk-n2" type="button" aria-pressed="false">Liste/grille</button>
-  <div class="vk-logo" aria-hidden="true">
-    <svg viewBox="0 0 40 46"><path d="M20 2v10M14 6h12"/><circle cx="20" cy="21" r="7"/><circle cx="20" cy="21" r="2.4" fill="#e7e4ee" stroke="none"/><path d="M9 21h4M27 21h4M20 28v6M20 34l-6 9M20 34l6 9"/></svg>
-    <span>CS SNO</span>
-  </div>
-  <button class="vk-a vk-n3" type="button" data-toast="Samy · CS SNO · lycée Samuel de Champlain">À propos</button>
-  <button class="vk-a vk-n4" type="button" data-toast="Molette, glisser ou flèches ← → pour défiler · cliquer sur une carte pour l’ouvrir">Aide</button>
-
-  <p class="vk-title" aria-hidden="true">MON STAGE</p>
-  <div class="vk-rule" aria-hidden="true"><i></i></div>
-  <div class="vk-xhit" aria-hidden="true"></div>
-
-  <div class="vk-list" role="navigation" aria-label="Parties du dossier">
-    <a href="#accueil" data-code="MON STAGE" data-desc="Le lycée Samuel de Champlain, ma mission de stage et les moyens mis à ma disposition."><img src="images/m-stage.jpg" alt=""><span>Mon stage</span></a>
-    <a href="#pole-1" data-code="PÔLE 01" data-go="Voir la partie" data-desc="Présence en ligne&nbsp;: site web, communication et réseaux sociaux. Cette partie est à venir."><img src="images/m-pole1.jpg" alt=""><span>Pôle 1&nbsp;: Présence en ligne (à venir)</span></a>
-    <a href="#pole-2" data-code="PÔLE 02" data-desc="Services logiciels&nbsp;: mise en service d’un écran d’affichage dynamique LG 55 pouces et de son boîtier Média Jeunes."><img src="images/m-pole2.jpg" alt=""><span>Pôle 2&nbsp;: Services logiciels</span></a>
-    <a href="#pole-3" data-code="PÔLE 03" data-desc="Accompagnement et support&nbsp;: dépannage de l’affichage, diagnostic des problèmes rencontrés et accompagnement de l’équipe."><img src="images/m-pole3.jpg" alt=""><span>Pôle 3&nbsp;: Accompagnement et support</span></a>
-    <a href="#outils" data-code="OUTILS" data-desc="Annexe&nbsp;: le matériel, la documentation et les logiciels qui m’ont servi."><img src="images/m-outils.jpg" alt=""><span>Outils utilisés</span></a>
-  </div>
-
-  <button class="vk-a vk-sfx" type="button" aria-pressed="false" aria-label="Son des interactions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w" d="M18 7a7 7 0 0 1 0 10"/></svg>Son</button>
-  <p class="vk-f vk-f2">Dossier numérique</p>
-  <p class="vk-f vk-f3">Samy · CS SNO</p>
-  <p class="vk-f vk-f4">©2026</p>
-  <ul class="vk-f vk-pal" aria-label="Couleur du fond">
-    <li><button type="button" data-c="0" aria-pressed="false">Noir</button></li>
-    <li><button type="button" data-c="1" aria-pressed="false">Rouge</button></li>
-    <li><button type="button" data-c="2" aria-pressed="true">Vert</button></li>
-    <li><button type="button" data-c="3" aria-pressed="false">Jaune</button></li>
-    <li><button type="button" data-c="4" aria-pressed="false">Bleu</button></li>
-  </ul>
-
-  <div class="vk-ov" role="dialog" aria-modal="true" aria-labelledby="vk-ov-t" aria-describedby="vk-ov-d" tabindex="-1" hidden>
-    <button class="vk-a vk-close" type="button">Fermer</button>
-    <div class="vk-ov-img"><img alt=""><div class="vk-blocks" aria-hidden="true"></div></div>
-    <div>
-      <p class="vk-ov-n">Partie 01</p>
-      <h2 class="vk-ov-t" id="vk-ov-t">MON STAGE</h2>
-      <p class="vk-ov-d" id="vk-ov-d"></p>
-      <a class="vk-go" href="#accueil"><b>Entrer dans la partie</b><span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <p class="vk-toast" role="status" aria-live="polite"></p>
-</section>
 
 <div class="shell">
 <aside>
-  <a class="back" href="#menu" aria-label="Revenir au menu de démarrage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+  <nav aria-label="Parties du dossier">
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#pole-1">Pôle 1</a></li>
+      <li><a href="#pole-2">Pôle 2</a></li>
+      <li><a href="#pole-3">Pôle 3</a></li>
+      <li><a href="#outils">Outils</a></li>
+    </ul>
+  </nav>
 </aside>
 
 <main>
@@ -501,7 +349,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <dl class="facts">
       <div><dt>Élève</dt><dd>Samy</dd></div>
       <div><dt>Structure</dt><dd>Lycée polyvalent Samuel de Champlain, Chennevières-sur-Marne</dd></div>
-      <div><dt>Période</dt><dd>PFMP en cours — travaux des 1<sup>er</sup> et 2 décembre 2026</dd></div>
+      <div><dt>Période</dt><dd>PFMP en cours, décembre 2026</dd></div>
       <div><dt>Support</dt><dd>Site web consultable à distance par le jury</dd></div>
     </dl>
   </div>
@@ -513,27 +361,12 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     <li><a href="#pole-3"><span class="n">3</span><span><b>Accompagnement et support</b><small>Diagnostiquer les pannes et guider les utilisateurs</small></span><span class="pill wait">en cours</span></a></li>
   </ul>
 
-  <p><b>Ma PFMP n’est pas terminée</b> : ce dossier est en cours et je le complète au fur et à mesure. Les parties déjà rédigées portent sur les travaux des 1<sup>er</sup> et 2 décembre 2026, et chaque pôle se termine par ce qu’il me reste à faire.</p>
-
   <h2>Ma mission de stage</h2>
-  <p>Le lycée a reçu un écran d’affichage dynamique et un boîtier prêtés par Média Jeunes, dans le cadre d’une convention de partenariat. Rien n’était installé. Ma mission : <b>mettre cet affichage en service</b> pour informer les élèves, en particulier pendant la période de Noël.</p>
-  <p>J’ai commencé le 1<sup>er</sup> décembre 2026 : j’ai monté l’écran avec une autre personne. J’ai continué le 2 décembre : j’ai réglé l’écran, branché et connecté le boîtier au réseau du lycée, puis j’ai traité les problèmes rencontrés.</p>
+  <p>Mettre en service l’écran d’affichage et le boîtier prêtés au lycée par Média Jeunes, pour informer les élèves avant Noël. J’ai monté l’écran le 1<sup>er</sup> décembre 2026, puis je l’ai réglé et raccordé au réseau le 2 décembre.</p>
+  <p><b>Matériel :</b> écran LG 55 pouces, boîtier Média Jeunes (Raspberry Pi), câbles HDMI, RJ45 et <span class="nw">USB-C</span>, clavier et souris USB, PC du lycée, guide d’installation de Média Jeunes.</p>
 
-  <h3>Moyens et outils mobilisés</h3>
-  <ul class="plain">
-    <li><b>Matériel :</b> écran LG Digital Signage 55 pouces (139 cm) et sa télécommande, boîtier Média Jeunes (Raspberry Pi), câbles HDMI, RJ45 et USB-C, clavier et souris USB, PC du lycée.</li>
-    <li><b>Documentation :</b> guide « Installation et mise en route » de Média Jeunes.</li>
-    <li><b>Logiciel :</b> Espace Client Média Jeunes, accessible depuis un navigateur web.</li>
-  </ul>
-
-  <h2>Hébergement, accès et sécurité de ce dossier</h2>
-  <ul class="plain">
-    <li>Ce dossier est un <b>site web</b> consultable à distance par un lien, sans rien installer.</li>
-    <li><b>Aucun identifiant ni mot de passe</b> n’y figure, ni dans le texte, ni sur les photos.</li>
-    <li>Les photos où apparaissait une feuille d’identifiants ont été <b>recadrées ou floutées</b> avant d’être publiées. L’étiquette du boîtier, visible sur certaines photos, ne porte que son nom et son adresse MAC, déjà communiquée au service réseau.</li>
-    <li>Les personnes citées le sont par leur <b>fonction</b>, jamais par leur nom.</li>
-    <li>Les liens pointent vers les <b>sites officiels</b> de la solution, en HTTPS.</li>
-  </ul>
+  <h2>Confidentialité</h2>
+  <p>Aucun identifiant ni mot de passe dans ce dossier, et les personnes sont citées par leur fonction. Les photos sensibles sont recadrées ou floutées.</p>
 </section>
 
 <!-- ============ PÔLE 1 ============ -->
@@ -548,24 +381,12 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 <section id="s-pole-2" hidden>
   <p class="eyebrow">Pôle 2 · Fiche de réalisation</p>
   <h1>Mise en service d’un écran d’affichage dynamique</h1>
-  <p class="lead">Installation, paramétrage et raccordement au réseau d’un écran LG 55 pouces et de son boîtier Média Jeunes, au lycée Samuel de Champlain.</p>
+  <p class="lead">Installation et réglage d’un écran LG 55 pouces et de son boîtier Média Jeunes, raccordé au réseau du lycée.</p>
 
   <div class="rubrique"><span>1</span><h2>Contexte</h2></div>
-  <div class="steps"><div class="step">
-    <div class="txt">
-      <p><b>La structure.</b> Le lycée polyvalent Samuel de Champlain a signé une convention de partenariat avec Média Jeunes. Elle prévoit le prêt gratuit d’un écran, d’un boîtier de diffusion et d’un logiciel de pilotage en ligne. En échange, le lycée fournit une prise électrique et un accès au réseau, et une partie de l’écran est réservée aux contenus de Média Jeunes.</p>
-      <p><b>Le besoin de départ.</b> Le matériel était livré, mais rien n’était installé : l’écran était encore dans son carton et le boîtier n’avait jamais été allumé. L’affichage devait être opérationnel <b>avant les vacances de Noël</b>, pour diffuser les informations du lycée.</p>
-      <p><b>Le problème à résoudre.</b> La personne qui publie les contenus travaille dans un bureau, loin de l’écran, et aucun ordinateur n’est installé à côté de l’écran. Il fallait donc un affichage qui reçoive ses contenus <b>à distance</b> et fonctionne seul toute la journée.</p>
-    </div>
-    <div class="proof">
-      <p class="hdr">Preuve</p>
-      <figure><img src="images/carton.jpg" alt="Carton de l’écran LG Digital Signage, 139 cm / 55 pouces, posé contre un mur" loading="lazy"></figure>
-    </div>
-  </div></div>
+  <p>Par une convention, Média Jeunes prête au lycée un écran, un boîtier et un logiciel en ligne ; en échange, une partie de l’écran diffuse ses contenus. Rien n’était installé. Il fallait un affichage <b>qui fonctionne seul</b>, piloté à distance depuis un bureau, prêt avant Noël.</p>
 
   <div class="rubrique"><span>2</span><h2>Conception</h2></div>
-  <p>Avant de brancher quoi que ce soit, j’ai lu le guide de Média Jeunes pour comprendre le rôle de chaque élément et ce que le réseau du lycée devait autoriser. J’en ai tiré le schéma ci-dessous : il suit le chemin d’une information, depuis l’ordinateur où on la prépare jusqu’à l’écran.</p>
-
   <div class="schema">
   <svg viewBox="0 0 620 626" role="img" aria-labelledby="sch-t sch-d">
     <title id="sch-t">Schéma d’architecture réseau de l’affichage dynamique</title>
@@ -616,91 +437,57 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   </svg>
   </div>
 
-  <div class="expl"><b>Comment lire ce schéma.</b>
-    <ol>
-      <li>Sur un <b>PC du lycée</b>, on prépare le message dans l’Espace Client, qui est un site web.</li>
-      <li>Le message est enregistré sur les <b>serveurs de Média Jeunes</b>, sur Internet.</li>
-      <li>Le <b>boîtier</b>, branché sur une prise réseau du lycée, va chercher ce message tout seul, à intervalles réguliers.</li>
-      <li>Il l’envoie à l’<b>écran</b> par le câble HDMI, comme un lecteur DVD enverrait un film.</li>
-    </ol>
-    <p>Les flèches montrent le <b>trajet des contenus</b>, d’Internet jusqu’à l’écran. Mais c’est toujours le boîtier qui <b>ouvre la connexion</b> vers Internet, en HTTPS sur le port 443 : rien ne peut l’appeler depuis l’extérieur. C’est comme un téléphone qui ne passerait que des appels sortants, et c’est ce qui rend l’installation sûre pour le réseau du lycée.</p>
-  </div>
+  <div class="expl"><b>Comment ça marche.</b> On prépare les affiches sur un PC, dans l’Espace Client (un site web). Le boîtier va les chercher sur Internet et les envoie à l’écran en HDMI. C’est toujours le boîtier qui ouvre la connexion (HTTPS, port 443, en sortie) : personne ne peut l’appeler de l’extérieur, ce qui protège le réseau du lycée.</div>
 
   <div class="steps"><div class="step">
     <div class="txt">
-      <h4>Ce qu’imposent le guide et la convention</h4>
+      <h4>Ce qu’impose le guide</h4>
       <ul class="plain">
-        <li>Le boîtier n’utilise que le <span class="path">port 443</span> en sortie, en HTTPS.</li>
-        <li>Il ne demande <b>aucun accès entrant</b>, aucun accès à distance, aucun service ouvert sur le réseau local.</li>
-        <li>L’adresse réseau (adresse MAC) de chaque boîtier est communiquée au service réseau pour être autorisée.</li>
-        <li>La convention prévoit le partage de l’écran : <b>25 %</b> pour Média Jeunes, <b>75 %</b> pour le lycée.</li>
+        <li>Boîtier : <span class="path">port 443</span> en sortie uniquement, aucun accès entrant.</li>
+        <li>Adresse MAC du boîtier déclarée au service réseau.</li>
+        <li>Écran partagé : 75 % pour le lycée, 25 % pour Média Jeunes.</li>
       </ul>
     </div>
-    <div class="proof">
-      <p class="hdr">Preuve</p>
-      <figure><img src="images/guide-specs-boitier.jpg" alt="Page 6 du guide Média Jeunes décrivant les caractéristiques réseau du boîtier" loading="lazy"></figure>
-    </div>
+      <div class="proof">
+        <p class="hdr">Preuve</p>
+        <figure><img src="images/guide-specs-boitier.jpg" alt="Page 6 du guide Média Jeunes décrivant les caractéristiques réseau du boîtier" loading="lazy"></figure>
+      </div>
   </div></div>
 
   <div class="rubrique"><span>3</span><h2>Mise en œuvre</h2></div>
-  <p>À partir d’ici, chaque étape correspond à <b>une seule action</b>. Pour chacune, la preuve est posée à côté du texte : la photo de ce que j’avais sous les yeux, et la page du guide que j’ai appliquée.</p>
-  <ol class="somm">
-    <li>Réceptionner et identifier le matériel</li>
-    <li>Fixer le support et accrocher l’écran</li>
-    <li>Brancher le boîtier à l’écran, en HDMI</li>
-    <li>Alimenter le boîtier et le raccorder au réseau</li>
-    <li>Premier démarrage : langue et emplacement</li>
-    <li>Refuser la connexion de l’écran au réseau</li>
-    <li>Choisir le mode de configuration</li>
-    <li>Régler l’heure et la date à la main</li>
-    <li>Couper le son</li>
-    <li>Activer la commutation source</li>
-    <li>Désactiver l’extinction automatique</li>
-    <li>Programmer l’allumage et l’extinction</li>
-    <li>Prendre la main sur le boîtier</li>
-    <li>Vérifier la configuration réseau du boîtier</li>
-    <li>Ouvrir l’Espace Client depuis un PC du lycée</li>
-  </ol>
-
   <div class="steps">
 
     <div class="step">
       <div class="txt">
         <p class="badge">Étape 1</p>
-        <h4>Réceptionner et identifier le matériel</h4>
-<p>L’écran est arrivé dans son carton, livré au lycée le 1<sup>er</sup> décembre. Avant toute chose, j’ai identifié le matériel : un écran <b>LG Digital Signage de 139 cm</b> (55 pouces), sa télécommande, le boîtier Média Jeunes et le guide « Installation et mise en route » fourni par le partenaire.</p>
-<p>C’est ce guide qui a servi de référence à toute l’installation. Je l’ai lu en entier avant de commencer, pour savoir dans quel ordre procéder.</p>
+        <h4>Réceptionner le matériel</h4>
+        <p>Écran LG 55 pouces, télécommande, boîtier Média Jeunes et guide d’installation, livrés le 1<sup>er</sup> décembre.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/carton.jpg" alt="Carton de l’écran LG Digital Signage, 139 cm / 55 pouces, posé contre un mur" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Étape 2</p>
-        <h4>Fixer le support et accrocher l’écran</h4>
-<p>J’ai monté l’écran <b>avec une autre personne</b> : un écran de 55 pouces ne se porte pas seul, et il faut quelqu’un pour le présenter pendant que l’autre l’accroche.</p>
-<p>Nous avons suivi le schéma du guide : fixation du support au mur, puis accrochage de l’écran sur ce support.</p>
-<div class="expl"><b>En clair.</b> Le support est une plaque vissée au mur, sur laquelle l’écran vient se poser par l’arrière. C’est la norme VESA : les trous à l’arrière de l’écran respectent des écartements standard, communs à toutes les marques. Un support prévu pour cet écartement convient donc à n’importe quel écran compatible.</div>
+        <h4>Monter l’écran</h4>
+        <p>Support vissé au mur, puis écran accroché dessus, à deux personnes, en suivant le guide.</p>
       </div>
       <div class="proof">
         <p class="hdr">Référence</p>
         <figure><img src="images/guide-montage.jpg" alt="Page 2 du guide : fixation du support au mur et accrochage de l’écran" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Étape 3</p>
-        <h4>Brancher le boîtier à l’écran, en HDMI</h4>
-<p class="menu">Boîtier ▸ prise micro-HDMI &nbsp;→&nbsp; Écran ▸ entrée HDMI 1</p>
-        <p>J’ai relié le boîtier à l’écran avec le câble HDMI : côté boîtier une prise <b>micro-HDMI</b>, côté écran l’entrée <b>HDMI 1</b>.</p>
-<p><b>Un ordre à respecter :</b> ce câble doit être branché <i>avant</i> que le boîtier démarre. Sinon le boîtier ne détecte pas l’écran, et l’image n’apparaît pas.</p>
-<ol class="marks">
-          <li>Le câble HDMI, branché sur l’écran.</li>
-          <li>Les ports USB de l’écran, que je n’utilise pas : le clavier et la souris se branchent sur le boîtier.</li>
+        <h4>Brancher le boîtier à l’écran</h4>
+        <p class="menu">Boîtier ▸ micro-HDMI &nbsp;→&nbsp; Écran ▸ HDMI 1</p>
+        <p>Toujours brancher ce câble <b>avant</b> d’allumer le boîtier, sinon il ne détecte pas l’écran.</p>
+        <ol class="marks">
+          <li>Le câble HDMI.</li>
+          <li>Les ports USB de l’écran, non utilisés.</li>
         </ol>
       </div>
       <div class="proof">
@@ -708,175 +495,77 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <figure><img src="images/a-hdmi.jpg" alt="Côté de l’écran avec le câble HDMI branché, repère 1, et les ports USB, repère 2" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Étape 4</p>
-        <h4>Alimenter le boîtier et le raccorder au réseau</h4>
-<p>J’ai fait deux branchements côté boîtier : le <b>câble réseau RJ45</b> sur une prise murale du lycée, puis l’<b>alimentation USB-C</b> sur la multiprise.</p>
-<p>Le boîtier démarre alors tout seul, sans bouton : dès qu’il est alimenté, il s’allume, ouvre son navigateur en plein écran et affiche la page de Média Jeunes.</p>
-<p>Sur la photo, l’étiquette technique du boîtier est floutée.</p>
+        <h4>Raccorder le boîtier au réseau</h4>
+        <p>Câble RJ45 sur la prise murale, puis alimentation <span class="nw">USB-C</span> : le boîtier démarre seul et affiche la page de Média Jeunes. Son étiquette est floutée.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/branchement-boitier.jpg" alt="Le boîtier posé sur le bureau sous l’écran, avec ses câbles" loading="lazy"></figure>
       </div>
     </div>
-
-    <div class="step">
+    <div class="step wide">
       <div class="txt">
         <p class="badge">Étape 5</p>
-        <h4>Premier démarrage : langue et emplacement</h4>
-<p>À la première mise sous tension, l’écran lance son assistant de configuration. Premier écran : la langue et le lieu.</p>
-<p>J’ai renseigné langue <b>français</b>, région <b>Europe</b>, pays <b>France</b>, ville <b>Paris</b>, puis <span class="path">Suivant</span>.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/e2a-langue.jpg" alt="Écran LG affichant Langue et paramètres d’emplacement : français, Europe, France, Paris" loading="lazy"></figure>
+        <h4>Premier démarrage de l’écran</h4>
+        <p>Français et France, écran <b>laissé hors réseau</b>, Démarrage rapide, puis heure et date réglées à la main : l’écran n’a pas Internet (seul le boîtier en a besoin), il ne peut donc pas prendre l’heure tout seul.</p>
+        <div class="gal">
+          <figure><img src="images/e2a-langue.jpg" alt="Écran LG affichant Langue et paramètres d’emplacement : français, Europe, France, Paris" loading="lazy"></figure>
+          <figure><img src="images/e2b-reseau.jpg" alt="Écran LG affichant Paramètres réseau et la question sur la connexion" loading="lazy"></figure>
+          <figure><img src="images/e2c-pret.jpg" alt="Écran LG affichant Prêt à être utilisé, avec Démarrage Rapide sélectionné" loading="lazy"></figure>
+          <figure><img src="images/e2d-heure.jpg" alt="Écran LG affichant la fenêtre Heure et date, avec Définir automatiquement sur Désactivé" loading="lazy"></figure>
+        </div>
       </div>
     </div>
-
-    <div class="step">
+    <div class="step wide">
       <div class="txt">
         <p class="badge">Étape 6</p>
-        <h4>Refuser la connexion de l’écran au réseau</h4>
-<p>L’assistant propose ensuite de connecter l’écran au réseau, avec ce message : « Si vous vous connectez au réseau, vous pouvez utiliser plus de fonctions. » Le guide demande de ne <b>pas</b> le faire : je suis passé à la suite sans raccorder l’écran.</p>
-<div class="expl"><b>En clair.</b> L’écran n’a pas besoin d’Internet. Il se contente d’afficher ce que le boîtier lui envoie par le câble HDMI. C’est le boîtier qui a besoin du réseau, pas lui. Un appareil de moins sur le réseau, c’est aussi un risque de moins.</div>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/e2b-reseau.jpg" alt="Écran LG affichant Paramètres réseau et la question sur la connexion" loading="lazy"></figure>
+        <h4>Régler l’écran pour qu’il fonctionne seul</h4>
+        <ul class="plain">
+          <li><span class="path">Son ▸ Sortie audio ▸ Désactivé</span> : lieu de passage, près des salles.</li>
+          <li><span class="path">Commutation Source ▸ Activé</span> : l’écran retrouve seul l’entrée HDMI 1.</li>
+          <li><span class="path">Général ▸ Marche</span> : couper l’arrêt après 4 h sans télécommande (à vérifier).</li>
+          <li><span class="path">Programmateur</span> : allumage 07 h 30, extinction 18 h 30, du lundi au vendredi.</li>
+        </ul>
+        <div class="gal">
+          <figure><img src="images/e3a-son.jpg" alt="Menu Son de l’écran LG, Sortie audio réglée sur Désactivé" loading="lazy"></figure>
+          <figure><img src="images/e3b-source.jpg" alt="Menu Commutation Source réglé sur Activé, avec l’ordre HDMI 1, HDMI 2, HDMI 3" loading="lazy"></figure>
+          <figure><img src="images/e3c-veille.jpg" alt="Menu Général puis Marche, avec les options d’arrêt automatique" loading="lazy"></figure>
+          <figure><img src="images/e4-programmateur.jpg" alt="Paramétrage de l’heure active et désactivée : allumage 07h30, arrêt 18h30, du lundi au vendredi" loading="lazy"></figure>
+        </div>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Étape 7</p>
-        <h4>Choisir le mode de configuration</h4>
-<p>L’écran propose quatre options : <span class="path">Démarrage Rapide / Configuration normale</span>, <span class="path">Accéder aux paramètres</span>, <span class="path">Clonage des données de paramétrage</span> et <span class="path">Paramètres de l’entreprise</span>.</p>
-<p>J’ai choisi la première, celle que le guide indique : elle règle l’essentiel, à savoir la rotation, l’entrée et l’heure.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/e2c-pret.jpg" alt="Écran LG affichant Prêt à être utilisé, avec Démarrage Rapide sélectionné" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 8</p>
-        <h4>Régler l’heure et la date à la main</h4>
-<p>J’ai confirmé l’entrée <span class="path">HDMI&nbsp;1</span>, puis mis <span class="path">Définir automatiquement</span> sur <span class="path">Désactivé</span> avant de saisir l’heure et la date.</p>
-<div class="expl"><b>En clair.</b> Pourquoi à la main ? Parce que l’écran n’est pas connecté à Internet : il ne peut pas aller chercher l’heure tout seul. Sur la photo, il est encore au 1<sup>er</sup> janvier 2021, sa date d’usine. Sans cette saisie, la programmation de l’allumage, réglée plus loin, ne tomberait pas aux bonnes heures.</div>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuves</p>
-        <figure><img src="images/e2d-heure.jpg" alt="Écran LG affichant la fenêtre Heure et date, avec Définir automatiquement sur Désactivé" loading="lazy"></figure>
-        <figure><img src="images/guide-demarrage.jpg" alt="Page 3 du guide : réglages au démarrage de l’écran" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 9</p>
-        <h4>Couper le son</h4>
-<p class="menu">Son ▸ Sortie audio ▸ Désactivé</p>
-<p>L’écran est dans un lieu de passage, près des salles. Un son qui démarre sans prévenir gênerait les cours. J’ai coupé la sortie audio plutôt que de baisser le volume : un volume peut être remonté par erreur avec la télécommande, alors qu’une sortie désactivée ne se réactive qu’en allant dans les menus.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/e3a-son.jpg" alt="Menu Son de l’écran LG, Sortie audio réglée sur Désactivé" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 10</p>
-        <h4>Activer la commutation source</h4>
-<p class="menu">Paramètres rapides ▸ Commutation Source ▸ Activé</p>
-<p>J’ai activé cette option : l’écran cherche alors tout seul une entrée qui reçoit une image, dans l’ordre <span class="path">HDMI 1 → HDMI 2 → HDMI 3</span>. Le boîtier étant branché sur HDMI 1, l’écran se place dessus sans que personne touche à la télécommande, y compris après une coupure de courant.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/e3b-source.jpg" alt="Menu Commutation Source réglé sur Activé, avec l’ordre HDMI 1, HDMI 2, HDMI 3" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 11</p>
-        <h4>Désactiver l’extinction automatique</h4>
-<p class="menu">Général ▸ Marche</p>
-<p>Ce menu rassemble toutes les extinctions automatiques de l’écran. Sur la photo, le curseur est sur <span class="path">Arrêt pour absence de signal (15 min.)</span>, dont l’infobulle explique le fonctionnement. Le réglage juste en dessous, <span class="path">Arrêt pour absence de réception infrarouge</span>, est celui que le guide demande de désactiver : c’est lui qui éteint l’écran au bout de 4 heures sans ordre de la télécommande. Sur cette photo, il est encore activé (pastille à droite) : je dois vérifier sur l’écran qu’il est bien passé sur <b>Désactivé</b>.</p>
-<p>Un écran d’information n’est jamais piloté à la télécommande en journée. Sans cette modification, il s’éteindrait tout seul chaque matin, en pleine utilisation.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuves</p>
-        <figure><img src="images/e3c-veille.jpg" alt="Menu Général puis Marche, avec les options d’arrêt automatique" loading="lazy"></figure>
-        <figure><img src="images/guide-son-source-veille.jpg" alt="Page 4 du guide : son, source et veille" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 12</p>
-        <h4>Programmer l’allumage et l’extinction</h4>
-<p class="menu">Paramètres rapides ▸ Programmateur</p>
-<p>J’ai créé deux programmations, du <b>lundi au vendredi</b> : <b>allumage à 07 h 30</b>, avant l’arrivée des élèves, et <b>extinction à 18 h 30</b>, après la fin des cours.</p>
-<div class="expl"><b>En clair.</b> Les deux derniers réglages vont ensemble. Une fois la veille désactivée, l’écran n’a plus de façon de s’éteindre tout seul ; le programmateur lui en redonne une, choisie à l’avance, à heure fixe, au lieu de dépendre de la télécommande. L’écran ne consomme donc presque rien la nuit et le week-end.</div>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuves</p>
-        <figure><img src="images/e4-programmateur.jpg" alt="Paramétrage de l’heure active et désactivée : allumage 07h30, arrêt 18h30, du lundi au vendredi" loading="lazy"></figure>
-        <figure><img src="images/guide-programmateur.jpg" alt="Page 5 du guide : programmation de l’allumage et de l’extinction" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Étape 13</p>
         <h4>Prendre la main sur le boîtier</h4>
-<p>Le boîtier n’a ni clavier ni écran à lui. J’ai branché un <b>clavier et une souris USB</b> dessus : son bureau s’est alors affiché sur l’écran, comme sur un ordinateur ordinaire. La touche <span class="path">F9</span> permet de quitter l’affichage plein écran.</p>
-<ol class="marks">
-          <li>L’entrée <b>Paramètres</b>, qui donne accès à la configuration réseau.</li>
-        </ol>
+        <p>Clavier et souris USB branchés sur le boîtier, puis <span class="path">F9</span> pour quitter le plein écran.</p>
+        <ol class="marks"><li>Les paramètres du boîtier.</li></ol>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/a-menu.jpg" alt="Menu du bureau du boîtier affiché sur l’écran, repère 1 sur Paramètres" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
-        <p class="badge">Étape 14</p>
-        <h4>Vérifier la configuration réseau du boîtier</h4>
-<p class="menu">Paramètres ▸ Configuration réseau avancée</p>
-        <p>J’ai ouvert cette fenêtre pour comparer la configuration avec la procédure du guide, puis je l’ai refermée <b>sans rien modifier</b> : le boîtier recevait bien son adresse, il n’y avait donc rien à corriger.</p>
-<p>Le guide ne demande une adresse IP fixe que « si nécessaire ». Le boîtier affichant son contenu, l’adresse automatique suffisait à ce moment-là.</p>
-<div class="expl"><b>Mise à jour, après le 2 décembre.</b> Le lycée a ensuite branché le boîtier sur une prise « accès admin », et un référent technique lui a saisi une adresse IP fixe (méthode Manuel, masque 255.255.255.128). Le détail et la photo sont dans l’incident 8 du <a href="#pole-3">pôle 3</a>.</div>
+        <p class="badge">Étape 8</p>
+        <h4>Vérifier la configuration réseau</h4>
+        <p>Comparée au guide : rien à changer, l’adresse automatique fonctionnait. Le boîtier est ensuite passé en adresse IP fixe (incident 7 du <a href="#pole-3">pôle 3</a>).</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/inc-ip.jpg" alt="Fenêtre de configuration réseau du boîtier comparée à la page du guide" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
-        <p class="badge">Étape 15</p>
-        <h4>Ouvrir l’Espace Client depuis un PC du lycée</h4>
-        <p>Les contenus ne se préparent pas sur l’écran, mais sur un site web. Depuis un <b>PC du lycée</b>, j’ai ouvert l’Espace Client de Média Jeunes, développé par Béring Systems, avec l’identifiant et le mot de passe transmis à l’établissement.</p>
-        <p>Le menu de gauche donne accès aux rubriques <span class="path">Accueil</span>, <span class="path">Scénarios</span>, <span class="path">Messages temporaires</span>, <span class="path">Médias</span> et <span class="path">Visuels</span>. C’est dans <span class="path">Visuels</span> que se prépare ce qui sera diffusé.</p>
-        <p>Les contenus y sont rangés en <b>boucles</b>, des suites de médias qui défilent. La boucle <span class="path">BoucleDefaut</span> est celle que l’écran diffuse en permanence : c’est dans celle-là que j’ai déposé les contenus courants, chacun avec sa durée d’affichage. Au moment de la capture, elle contient deux médias, l’un affiché 20 secondes et l’autre 180 secondes. Sur la capture, l’adresse du compte et les noms sont masqués.</p>
-        <p>Créer une <b>seconde boucle</b> sert à autre chose : diffuser un contenu sur une période précise. Celle qui apparaît dans la liste est programmée pour prendre le relais du 24 décembre à 7 h 30 au 25 décembre à 6 h 30, les jeudi et vendredi, de 7 h 30 à 18 h 30. Passé cette période, l’écran revient seul à la boucle par défaut.</p>
-        <div class="expl"><b>En clair.</b> Deux usages, deux boucles. La boucle par défaut, c’est le fond permanent, ce qui tourne tous les jours. Une boucle datée, c’est une annonce ponctuelle qui s’affiche puis disparaît toute seule, sans que personne ait à penser à la retirer.</div>
-        <h4 style="margin-top:1.2rem">Ce que le logiciel accepte</h4>
-        <ul class="plain">
-          <li>Tous les types de fichiers, <b>sauf les diaporamas</b>.</li>
-          <li>Une taille maximale de <b>50 Mo</b> par fichier.</li>
-          <li>Une durée d’affichage propre à chaque média, réglée en secondes.</li>
-        </ul>
+        <p class="badge">Étape 9</p>
+        <h4>Publier depuis l’Espace Client</h4>
+        <p>Sur un PC du lycée, rubrique <span class="path">Visuels</span>. Les affiches tournent en <b>boucles</b> : <span class="path">BoucleDefaut</span> passe en permanence, et une boucle programmée prend sa place à certaines dates et heures. Fichiers acceptés : tous sauf les diaporamas, 50 Mo au maximum.</p>
+        <p>J’y ai créé deux boucles : les affiches du concours photo et une boucle de Noël.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuves</p>
@@ -884,17 +573,15 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <figure><img src="images/test-affiche.jpg" alt="L’écran du lycée affichant un document publié depuis l’Espace Client" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Résultat</p>
         <h4>L’écran est en service</h4>
-        <p>L’écran est monté, réglé, relié au boîtier et au réseau. Il s’allume et s’éteint seul, affiche les contenus publiés à distance, et n’a besoin de personne au quotidien.</p>
+        <p>Il s’allume, affiche les contenus publiés à distance et s’éteint seul.</p>
         <ol class="marks">
           <li>Le contenu envoyé par le boîtier.</li>
-          <li>La zone restée blanche le 2 décembre, sans les contenus de Média Jeunes.</li>
+          <li>La zone Média Jeunes, blanche le 2 décembre : elle affiche maintenant leur publicité (incident 8 du <a href="#pole-3">pôle 3</a>).</li>
         </ol>
-        <div class="expl"><b>Mise à jour, après le 2 décembre.</b> Cette zone affiche maintenant la publicité de Média Jeunes : il fallait installer le certificat du réseau du lycée dans Chromium, le navigateur du boîtier, et désactiver sa protection. Le détail est dans l’incident 6 du <a href="#pole-3">pôle 3</a>.</div>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -905,65 +592,58 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   </div>
 
   <div class="rubrique"><span>4</span><h2>Justification des choix</h2></div>
-  <p>Pour chaque point, j’indique la solution retenue, la raison, et l’autre possibilité que j’ai écartée.</p>
   <div class="tw"><table>
-    <thead><tr><th>Solution retenue</th><th>Pourquoi</th><th>Option écartée</th></tr></thead>
+    <thead><tr><th>Choix</th><th>Pourquoi</th><th>Option écartée</th></tr></thead>
     <tbody>
-      <tr><td>Boîtier Média Jeunes relié à l’écran en HDMI</td><td>Il est fourni avec la solution, démarre seul et affiche la page sans que personne intervienne le matin.</td><td>Un ordinateur fixe près de l’écran : plus cher, à allumer chaque jour et à sécuriser.</td></tr>
-      <tr><td>Adresse IP fixe, sur une prise « accès admin »</td><td>Au départ, l’adresse automatique (DHCP) suffisait : le guide ne demande une adresse fixe que « si nécessaire ». Le lycée a ensuite placé le boîtier sur une prise « accès admin », avec une adresse fixe saisie par un référent technique : le service informatique reconnaît ainsi toujours le même appareil et peut lui appliquer ses règles (incident 8).</td><td>Garder l’adresse automatique : plus simple, mais l’adresse peut changer, et le boîtier est alors plus difficile à reconnaître et à autoriser sur le réseau.</td></tr>
-      <tr><td>Écran laissé hors du réseau</td><td>Seul le boîtier a besoin d’Internet. Moins d’appareils connectés, c’est moins de risques.</td><td>Connecter l’écran au Wi-Fi : inutile ici, et un équipement de plus à surveiller.</td></tr>
-      <tr><td>Veille désactivée, extinction par programmateur</td><td>Un affichage d’information doit rester visible toute la journée, puis s’éteindre seul le soir.</td><td>Garder la veille : l’écran s’éteint au bout de 4 heures, en pleine journée.</td></tr>
-      <tr><td>Son coupé</td><td>L’écran est dans un lieu de passage, près des salles.</td><td>Garder le son : gênant pendant les cours.</td></tr>
+      <tr><td>Boîtier relié en HDMI</td><td>Il démarre seul : rien à faire le matin.</td><td>Un PC fixe : plus cher, à allumer chaque jour.</td></tr>
+      <tr><td>Écran hors réseau</td><td>Seul le boîtier a besoin d’Internet : moins de risques.</td><td>Écran en Wi-Fi : inutile.</td></tr>
+      <tr><td>Veille coupée, programmateur</td><td>Visible toute la journée, éteint le soir.</td><td>Veille : extinction au bout de 4 h.</td></tr>
+      <tr><td>Son coupé</td><td>Lieu de passage, près des salles.</td><td>Son actif : gêne les cours.</td></tr>
+      <tr><td>Adresse IP fixe</td><td>Le service réseau reconnaît toujours le boîtier.</td><td>Adresse automatique : elle peut changer.</td></tr>
     </tbody>
   </table></div>
 
   <h2>Gestion des droits d’accès</h2>
-  <p>L’Espace Client est le seul endroit d’où l’on peut changer ce qui s’affiche : c’est donc lui qu’il faut protéger. Les règles que j’ai appliquées :</p>
-  <ol>
-    <li>Un seul compte, fourni par Média Jeunes à l’établissement, réservé aux personnes chargées de la communication.</li>
-    <li>Je n’ai conservé aucune copie du mot de passe.</li>
-    <li>Les identifiants n’apparaissent nulle part dans ce dossier : les photos où une feuille d’identifiants était visible ont été recadrées ou floutées.</li>
-    <li>Le boîtier, lui, n’accepte aucune connexion entrante : on ne peut pas le piloter depuis l’extérieur.</li>
-  </ol>
+  <ul class="plain">
+    <li>Un seul compte Espace Client, réservé aux personnes chargées de la communication.</li>
+    <li>Aucune copie du mot de passe, et aucun identifiant dans ce dossier.</li>
+    <li>Le boîtier n’accepte aucune connexion entrante.</li>
+  </ul>
 
   <h2>Liens et preuves en ligne</h2>
-  <p>Ce sont les adresses indiquées par Média Jeunes dans son guide (page 6), et les seules que le boîtier utilise.</p>
   <ul class="plain">
-    <li><a href="https://partenaires.media-jeunes.fr/" target="_blank" rel="noopener">partenaires.media-jeunes.fr</a> — site des partenaires, où se trouve l’Espace Client.</li>
-    <li><a href="https://communication-jeunes.fr/" target="_blank" rel="noopener">communication-jeunes.fr</a> — second site utilisé par le boîtier pour récupérer les contenus.</li>
+    <li><a href="https://partenaires.media-jeunes.fr/" target="_blank" rel="noopener">partenaires.media-jeunes.fr</a> : l’Espace Client, accessible avec un identifiant.</li>
+    <li><a href="https://communication-jeunes.fr/" target="_blank" rel="noopener">communication-jeunes.fr</a> : le site d’où le boîtier récupère les contenus.</li>
   </ul>
-  <p>L’accès à l’Espace Client demande un identifiant et un mot de passe : sans eux, on n’obtient que la page de connexion.</p>
 
   <h2>Analyse réflexive : bilan de cette réalisation</h2>
   <div class="rex"><dl>
     <dt>Quel était le besoin ?</dt>
-    <dd>Rendre opérationnel, avant Noël, un écran d’information que personne ne peut piloter depuis l’endroit où il est installé.</dd>
+    <dd>Un écran d’information qui fonctionne seul, piloté à distance, prêt avant Noël.</dd>
     <dt>Quelle solution j’ai apportée ?</dt>
-    <dd>J’ai monté l’écran avec une autre personne, je l’ai paramétré à la télécommande en suivant le guide de Média Jeunes, j’ai raccordé le boîtier en HDMI et au réseau du lycée, j’ai vérifié sa configuration réseau, puis j’ai ouvert l’Espace Client depuis un PC du lycée. L’écran affiche aujourd’hui les contenus reçus par Internet.</dd>
+    <dd>Écran monté et réglé, boîtier raccordé au réseau, contenus publiés depuis l’Espace Client.</dd>
     <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>Pendant l’installation, quatre problèmes se sont posés : l’absence de clavier, la perte d’image après le retrait du câble HDMI, le message « Aucun accès à Internet » et une image zoomée. Pour publier, il a ensuite fallu obtenir les identifiants et faire avec une seule prise réseau utilisable. Je les ai traités un par un ; le détail du diagnostic est dans le <a href="#pole-3">pôle 3</a>. Ensuite, le boîtier est passé sur une prise « accès admin » avec une adresse IP fixe. Le site de Média Jeunes affichait alors « Votre connexion n’est pas privée », et la publicité de Média Jeunes n’apparaissait toujours pas. J’ai contacté Média Jeunes, puis ouvert un ticket pour joindre le responsable réseau du lycée, afin que les techniciens réseau puissent faire apparaître la publicité. Finalement, c’était simplement un problème de Chromium, le navigateur du boîtier : il fallait y installer le certificat du réseau du lycée et désactiver sa protection. Depuis, la publicité s’affiche sur le côté droit de l’écran.</dd>
+    <dd>Plusieurs pannes à l’installation, puis la publicité de Média Jeunes bloquée. Après un contact avec Média Jeunes et un ticket au responsable réseau, la solution était dans Chromium, le navigateur du boîtier : installer le certificat du réseau du lycée et désactiver sa protection. Le détail est dans le <a href="#pole-3">pôle 3</a>.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
-  <p>L’écran est en service, mais la mission n’est pas terminée : il reste à le remplir, à le régler avec la responsable du projet et à l’installer à son emplacement définitif.</p>
   <ul class="next">
-    <li><b>Rechercher et préparer les contenus du lycée.</b> Réunir les photos et les affiches à diffuser, notamment pour la période de Noël, et les mettre au bon format avec la responsable du projet.</li>
-    <li><b>Déposer les contenus définitifs du lycée</b> dans la boucle par défaut, une fois les affiches réunies.</li>
-    <li><b>Faire confirmer les horaires du programmateur</b> (07 h 30 – 18 h 30, du lundi au vendredi) par la responsable, selon les heures d’ouverture de l’établissement.</li>
-    <li><b>Faire valider le schéma d’architecture réseau</b> par mon tuteur de stage.</li>
-    <li><b>Faire confirmer les serveurs DNS du boîtier</b> par le responsable réseau : le champ est resté vide dans la configuration IP fixe.</li>
-    <li><b>Vérifier sur l’écran le réglage « Arrêt pour absence de réception infrarouge »</b> : il doit être désactivé, sinon l’écran s’éteint seul au bout de 4 heures. Photographier le menu pour la preuve de l’étape 11.</li>
-    <li><b>Installer l’écran à son emplacement définitif</b>, dans le couloir : il remplacera le calendrier PFMP affiché sur ce tableau (repère 1 sur la photo ci-dessous).</li>
+    <li>Préparer les affiches du lycée avec la responsable du projet et les mettre dans les boucles.</li>
+    <li>Faire confirmer les horaires (07 h 30 – 18 h 30) par la responsable.</li>
+    <li>Faire valider le schéma réseau par mon tuteur.</li>
+    <li>Faire confirmer les serveurs DNS du boîtier par le responsable réseau.</li>
+    <li>Vérifier sur l’écran que l’arrêt après 4 h sans télécommande est bien coupé.</li>
+    <li><b>Installer l’écran à son emplacement définitif</b>, dans le couloir, à la place du calendrier PFMP (repère 1).</li>
   </ul>
   <figure class="lieu"><img src="images/emplacement-ecran.jpg" alt="Couloir du lycée : entre deux portes, le tableau d’affichage du calendrier PFMP, entouré par le repère 1, à l’endroit où l’écran sera installé" loading="lazy"></figure>
 
   <h2>Compétences mises en œuvre</h2>
   <ul class="plain">
-    <li>Installer et raccorder un équipement numérique : montage, câblage HDMI, USB-C et RJ45.</li>
-    <li>Paramétrer un matériel en suivant une documentation constructeur.</li>
-    <li>Raccorder un équipement au réseau local et contrôler sa configuration IP.</li>
-    <li>Appliquer des règles de sécurité : pas de flux entrant, identifiants non diffusés, données masquées sur les preuves.</li>
-    <li>Rendre compte d’une installation par un schéma d’architecture réseau.</li>
+    <li>Installer et raccorder un équipement numérique (HDMI, <span class="nw">USB-C</span>, RJ45).</li>
+    <li>Paramétrer un matériel en suivant la documentation du constructeur.</li>
+    <li>Raccorder un équipement au réseau et contrôler sa configuration IP.</li>
+    <li>Appliquer des règles de sécurité : aucun flux entrant, identifiants protégés.</li>
+    <li>Représenter une installation par un schéma réseau.</li>
   </ul>
 </section>
 
@@ -971,79 +651,59 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 <section id="s-pole-3" hidden>
   <p class="eyebrow">Pôle 3 · Fiche de réalisation</p>
   <h1>Dépannage de l’affichage et accompagnement de l’équipe</h1>
-  <p class="lead">Journal d’incidents de la mise en service, et fiche de dépannage écrite pour l’équipe du lycée, qui n’est pas technicienne.</p>
+  <p class="lead">Les pannes rencontrées pendant la mise en service, et une fiche de dépannage pour l’équipe du lycée.</p>
 
   <div class="rubrique"><span>1</span><h2>Contexte</h2></div>
-  <p>Pendant la mise en service de l’écran (voir le <a href="#pole-2">pôle 2</a>), plusieurs pannes se sont présentées : pas de matériel pour piloter le boîtier, perte d’image, pas d’accès à Internet, image déformée, pas d’identifiants pour le logiciel, une seule prise réseau utilisable, une zone de l’écran restée blanche, puis, après le passage sur une prise « accès admin », un site de Média Jeunes bloqué par le filtrage du lycée. J’étais seul devant l’écran : c’est moi qui ai cherché les causes et appliqué la plupart des corrections. Quand le blocage venait du réseau du lycée, je suis passé par le responsable réseau.</p>
-  <p>Deuxième besoin : une fois mon stage terminé, l’écran restera en service et <b>l’équipe du lycée n’est pas technicienne</b>. Si l’écran reste noir un matin, personne ne doit se retrouver bloqué. Il fallait donc laisser une trace écrite, simple à suivre.</p>
+  <p>Pendant la mise en service (<a href="#pole-2">pôle 2</a>), plusieurs pannes se sont présentées. J’ai cherché les causes et appliqué la plupart des corrections ; quand le problème venait du réseau du lycée, je suis passé par le responsable réseau. L’équipe n’étant pas technicienne, je lui laisse aussi une fiche de dépannage.</p>
 
   <div class="rubrique"><span>2</span><h2>Conception</h2></div>
-  <p>J’ai appliqué la même méthode à chaque panne, du plus simple au plus compliqué :</p>
-  <ol>
-    <li><b>Observer</b> ce que l’écran affiche exactement, et le photographier.</li>
-    <li><b>Vérifier le matériel</b> : câbles, prises, alimentation, voyants.</li>
-    <li><b>Comparer avec le guide</b> de Média Jeunes plutôt que de modifier des réglages au hasard.</li>
-    <li><b>Tester une seule modification à la fois</b>, pour savoir laquelle résout le problème.</li>
-  </ol>
-  <p>J’ai noté chaque incident au fur et à mesure, puis j’en ai tiré une fiche de dépannage pour l’équipe.</p>
+  <p>Même méthode pour chaque panne : <b>observer et photographier</b>, <b>vérifier le matériel</b>, <b>comparer avec le guide</b>, puis <b>changer un seul réglage à la fois</b>.</p>
 
   <div class="rubrique"><span>3</span><h2>Mise en œuvre</h2></div>
-  <h3>Journal d’incidents (anonymisé) — 2 décembre 2026</h3>
-
+  <h3>Journal d’incidents (anonymisé)</h3>
   <div class="steps">
 
     <div class="step">
       <div class="txt">
         <p class="badge">Incident 1</p>
         <h4>Aucun moyen de piloter le boîtier <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> Le boîtier n’a ni clavier, ni souris, ni écran à lui, et il n’y a pas d’unité centrale à côté de l’écran. Impossible d’ouvrir le moindre menu.</p>
-        <p><b>Mon diagnostic.</b> Le guide indique que le clavier et la souris USB se branchent <b>sur le boîtier</b>, pas sur l’écran, et que la touche <span class="path">F9</span> fait sortir du plein écran.</p>
-        <p><b>Ma résolution.</b> J’ai récupéré un clavier et une souris USB dans l’établissement et je les ai branchés sur le boîtier. Son bureau est apparu sur l’écran.</p>
+        <p><b>Cause :</b> le boîtier n’a ni clavier ni souris.</p>
+        <p><b>Solution :</b> clavier et souris USB branchés sur le boîtier.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/g-clavier.jpg" alt="Le câble USB du clavier branché sur une prise USB du boîtier Média Jeunes, à côté du câble réseau" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step wide">
       <div class="txt">
         <p class="badge">Incident 2</p>
         <h4>Plus d’image après avoir retiré le câble HDMI <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> J’ai retiré le câble HDMI du boîtier pendant un test, et l’image n’est pas revenue quand je l’ai rebranché.</p>
-        <p><b>Mon diagnostic.</b> Sans câble, le boîtier n’envoie plus rien. Surtout, il reconnaît mal l’écran quand le câble est rebranché <i>après</i> son démarrage : la liaison HDMI se négocie à l’allumage.</p>
-        <p><b>Ma résolution.</b> J’ai remis le câble aux deux bouts, redémarré l’écran, puis redémarré le boîtier en le débranchant et le rebranchant, dans cet ordre. L’image est revenue. J’en ai tiré une règle, notée dans la fiche de l’équipe : <b>ne jamais débrancher le HDMI quand le boîtier fonctionne</b>.</p>
+        <p><b>Cause :</b> la liaison HDMI se règle au démarrage du boîtier.</p>
+        <p><b>Solution :</b> rebrancher le câble, allumer l’écran, puis redémarrer le boîtier. Depuis, règle de la fiche : ne jamais débrancher le HDMI quand le boîtier fonctionne.</p>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Incident 3</p>
         <h4>« Aucun accès à Internet » <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> Le navigateur du boîtier affichait l’erreur <span class="path">ERR_INTERNET_DISCONNECTED</span>, alors que le câble réseau était branché.</p>
-        <p><b>Mon diagnostic.</b> J’ai repris le problème dans l’ordre : le câble RJ45 aux deux extrémités, la prise murale, les voyants de la prise réseau du boîtier. J’ai aussi vérifié, dans les paramètres du boîtier, que la connexion filaire était bien active. Le réseau du lycée peut par ailleurs n’autoriser que les équipements déclarés.</p>
-        <p><b>Ma résolution.</b> J’ai changé le câble Ethernet et je l’ai rebranché sur une autre prise murale. Le boîtier a immédiatement obtenu l’accès : la page de Média Jeunes s’est affichée à la place du message d’erreur. Résolu.</p>
-        <p><b>Ce que j’en retiens.</b> La panne était physique, pas logicielle : ni les réglages de l’écran ni la configuration du boîtier n’étaient en cause. C’est ce qui justifie de commencer un diagnostic par le matériel : j’aurais pu passer une heure dans les menus sans rien trouver.</p>
-        <ol class="marks"><li>Le message d’erreur affiché par le navigateur du boîtier.</li></ol>
+        <p><b>Cause :</b> câble ou prise réseau défectueux.</p>
+        <p><b>Solution :</b> autre câble, autre prise murale : la page de Média Jeunes s’affiche. Commencer par le matériel m’a fait gagner du temps.</p>
+        <ol class="marks"><li>Le message d’erreur.</li></ol>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/a-internet.jpg" alt="Écran affichant le message « Aucun accès à Internet », repère 1" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Incident 4</p>
-        <h4>Image zoomée, réglage du format impossible <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> L’image du boîtier débordait de l’écran, alors que la source est en <span class="path">1920 × 1080</span>. Dans le menu de l’écran, <span class="path">Format de l’image</span> était grisé : impossible de le modifier.</p>
-        <p><b>Mon diagnostic.</b> Un léger rognage des bords est courant sur un écran (overscan), mais pas un zoom pareil. Un réglage grisé signifie en général qu’un <b>autre réglage le verrouille</b>. En parcourant les menus, j’ai trouvé l’option <span class="path">Mur vidéo</span> activée dans les <span class="path">Paramètres rapides</span>.</p>
-        <p><b>Ma résolution.</b> J’ai désactivé le Mur vidéo. L’image est immédiatement redevenue normale, et <span class="path">Format de l’image</span> est redevenu modifiable.</p>
-        <div class="expl"><b>En clair.</b> Le Mur vidéo sert à fabriquer un écran géant avec plusieurs écrans côte à côte : chacun n’affiche qu’un morceau de l’image. Sur un écran seul, il agrandit donc l’image, comme si on regardait un bout d’une photo géante.</div>
-        <ul class="plain">
-          <li><b>Première photo, repère 1 :</b> le réglage <b>Format de l’image</b>, grisé.</li>
-          <li><b>Deuxième photo, repère 1 :</b> l’option <b>Mur vidéo</b>, la vraie cause. Les repères 2 et 3 montrent le programmateur et la commutation source, réglés aux étapes 12 et 10 du pôle 2.</li>
-        </ul>
+        <h4>Image zoomée, format de l’image grisé <span class="pill ok">résolu</span></h4>
+        <p><b>Cause :</b> l’option <span class="path">Mur vidéo</span> était activée.</p>
+        <p><b>Solution :</b> la désactiver dans les Paramètres rapides.</p>
+        <div class="expl"><b>En clair.</b> Le Mur vidéo sert à former un grand écran avec plusieurs écrans : chacun n’affiche qu’un morceau de l’image, d’où le zoom.</div>
+        <p>Repère 1 : le réglage grisé, puis le Mur vidéo.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuves</p>
@@ -1051,64 +711,26 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <figure><img src="images/a-tile.jpg" alt="Menu Paramètres rapides, avec le repère 1 sur l’option Mur vidéo" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step wide">
       <div class="txt">
         <p class="badge">Incident 5</p>
         <h4>Pas d’identifiants pour l’Espace Client <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> L’écran fonctionnait, mais je ne pouvais rien publier : l’Espace Client demande un identifiant et un mot de passe, et l’établissement ne les avait pas encore.</p>
-        <p><b>Mon diagnostic.</b> Ce blocage ne venait ni de l’écran ni du réseau : les accès sont créés par Média Jeunes. Il fallait donc les demander au fournisseur, et non chercher une solution technique. J’ai aussi compris que la demande aurait plus de poids en partant de l’établissement, qui est le signataire de la convention.</p>
-        <p><b>Ma résolution</b>, en trois actions le 2 décembre :</p>
-        <ol>
-          <li>J’ai rédigé et envoyé un message à Média Jeunes pour demander comment obtenir les identifiants de l’Espace Client (14 h 01).</li>
-          <li>J’ai demandé à ma responsable de stage d’envoyer la demande depuis l’établissement, pour qu’elle vienne du signataire de la convention et non d’un stagiaire. Elle est partie à 14 h 30.</li>
-          <li>Pour aller plus vite, ma responsable de stage et moi avons contacté directement le <b>directeur opérationnel</b> de Média Jeunes.</li>
-        </ol>
-        <p>La réponse est arrivée à <b>14 h 46</b>, moins d’une heure après ma demande : lien de l’Espace Client, identifiants, tutoriel, manuel de configuration de l’écran et calendrier des campagnes. J’ai pu ouvrir l’Espace Client dans la foulée. Sur les captures, les noms, les adresses et les identifiants sont masqués.</p>
-        <div class="gal">
+        <p><b>Cause :</b> les accès sont créés par Média Jeunes.</p>
+        <p><b>Solution :</b> demande à Média Jeunes (14 h 01), puis par l’établissement (14 h 30), et appel au directeur opérationnel : identifiants reçus à 14 h 46. Noms, adresses et identifiants sont masqués.</p>
+        <div class="gal g3">
           <figure><img src="images/mail-demande.jpg" alt="Capture du message rédigé à Média Jeunes pour demander l’accès à l’Espace Client" loading="lazy"></figure>
           <figure><img src="images/mail-etablissement.jpg" alt="Capture du message envoyé depuis l’établissement à Média Jeunes le 2 décembre à 14 h 30, noms et adresses floutés" loading="lazy"></figure>
           <figure><img src="images/mail-reponse.jpg" alt="Capture de la réponse de Média Jeunes, identifiant et mot de passe masqués par des bandes noires" loading="lazy"></figure>
         </div>
-        <p><b>Ce que j’en retiens.</b> Un blocage n’est pas toujours technique. Ici, la bonne action n’était pas de chercher dans les menus, mais de trouver qui détient l’accès et de passer par la bonne voie. Faire porter la demande par l’établissement, puis s’adresser directement au bon interlocuteur, a fait gagner plusieurs jours.</p>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
         <p class="badge">Incident 6</p>
-        <h4>La zone Média Jeunes reste blanche <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> L’affichage fonctionne, mais le côté droit de l’écran reste blanc : la publicité de Média Jeunes, prévue par la convention, n’apparaît pas.</p>
-        <p><b>Mon premier diagnostic.</b> J’ai d’abord pensé que cette zone était gérée uniquement du côté de Média Jeunes, et qu’aucun réglage de l’écran ou du boîtier ne la ferait apparaître.</p>
-        <p><b>Ma démarche</b>, après le 2 décembre. J’ai contacté Média Jeunes, puis j’ai ouvert un ticket pour joindre le responsable réseau du lycée, afin que les techniciens réseau puissent faire apparaître la publicité.</p>
-        <p><b>La vraie cause.</b> Finalement, le problème venait simplement de <b>Chromium</b>, le navigateur du boîtier, qui affiche les contenus. Il lui fallait deux choses :</p>
-        <ol>
-          <li>le <b>certificat du réseau du lycée</b> (« RIDF Lycees - Root CA », de la Région Île-de-France), installé dans Chromium depuis la clé USB que fournit le responsable réseau ;</li>
-          <li>la <b>protection désactivée</b> : dans les paramètres de sécurité de Chromium, la Navigation sécurisée réglée sur « Aucune protection ».</li>
-        </ol>
-        <p><b>Résultat.</b> La publicité de Média Jeunes s’affiche maintenant sur le côté droit de l’écran, la zone qui lui est destinée.</p>
-        <div class="expl"><b>En clair.</b> Le filtrage du réseau du lycée contrôle les connexions sécurisées et les présente avec son propre certificat (voir l’incident 9). Tant que Chromium ne connaissait pas ce certificat, la publicité ne s’affichait pas. Une fois le certificat installé, le navigateur lui fait confiance.</div>
-        <p><b>Ce que j’en retiens.</b> Ma première piste était fausse : la solution ne se trouvait pas chez Média Jeunes, mais sur le boîtier lui-même, dans les réglages de son navigateur. Passer par Média Jeunes et par le responsable réseau m’a quand même permis d’avancer jusqu’à cette solution.</p>
-        <ol class="marks">
-          <li>Le contenu envoyé par le boîtier.</li>
-          <li>La zone restée blanche, avant la correction.</li>
-        </ol>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/a-resultat.jpg" alt="Écran avec le contenu à gauche, repère 1, et la zone blanche à droite, repère 2" loading="lazy"></figure>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Incident 7</p>
-        <h4>Une seule prise réseau disponible dans la pièce <span class="pill wait">contourné</span></h4>
-        <p><b>Ce qui s’est passé.</b> Une seule prise murale fonctionne dans la pièce, alors qu’il fallait raccorder un second appareil au réseau en même temps que le boîtier.</p>
-        <p><b>Ma recherche de solution.</b> J’ai pensé à un <b>switch</b> : un petit boîtier qui transforme une prise réseau en plusieurs. Je me suis procuré un switch de bureau à 5 ports, non PoE, et j’ai lu sa notice pour vérifier son branchement : il se place entre la prise murale et les appareils, et il a besoin de sa propre alimentation.</p>
-        <p><b>Pourquoi cela n’a pas fonctionné.</b> Le réseau du lycée n’accepte pas n’importe quel appareil sur une prise. Le guide de Média Jeunes le signale déjà pour le boîtier : son adresse réseau (adresse MAC) doit être communiquée au service réseau pour être autorisée. Un appareil non déclaré, branché derrière un switch, est donc refusé par la sécurité de l’établissement.</p>
-        <p><b>Ma décision.</b> J’ai laissé la prise qui fonctionne au <b>boîtier</b>, qui en a besoin en permanence pour afficher les contenus. Le raccordement d’un second appareil devra passer par le service informatique du lycée, seul habilité à déclarer un équipement sur le réseau.</p>
-        <p><b>Ce que j’en retiens.</b> Une solution peut être techniquement correcte et malgré tout inapplicable. Sur un réseau d’établissement, la question n’est pas seulement « est-ce que ça marche ? », mais « est-ce que j’ai le droit de le brancher ? ». Savoir s’arrêter et passer la main au service compétent fait partie du travail.</p>
+        <h4>Une seule prise réseau dans la pièce <span class="pill wait">contourné</span></h4>
+        <p><b>Essai :</b> un switch 5 ports, pour transformer une prise en plusieurs.</p>
+        <p><b>Pourquoi ça ne marche pas :</b> le réseau du lycée n’accepte que les appareils déclarés (adresse MAC).</p>
+        <p><b>Décision :</b> la prise reste au boîtier ; un autre appareil passera par le service informatique.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuves</p>
@@ -1116,42 +738,36 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
         <figure><img src="images/switch-notice.jpg" alt="Page de la notice du switch montrant le branchement entre le routeur et les appareils" loading="lazy"></figure>
       </div>
     </div>
-
-  </div>
-
-  <h3>Journal d’incidents (suite, anonymisé) — après le 2 décembre 2026</h3>
-
-  <div class="steps">
-
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 8</p>
-        <h4>Passage sur une prise « accès admin » avec une adresse IP fixe <span class="pill ok">fait</span></h4>
-        <p><b>Ce qui s’est passé.</b> Un référent technique du lycée a changé la prise réseau du boîtier : il l’a rebranché sur une autre prise murale RJ45, une prise <b>« accès admin »</b>. C’est sur cette prise qu’il a saisi une adresse IP fixe dans le boîtier.</p>
-        <p><b>Ce que j’ai compris.</b> Les prises du lycée ne sont pas toutes reliées au même réseau, et chaque réseau a sa propre plage d’adresses. Sur la prise « accès admin », le boîtier n’utilise plus une adresse automatique (DHCP) mais une adresse choisie par le lycée, qui ne change jamais. Le service informatique peut ainsi le reconnaître et lui appliquer des règles précises.</p>
-        <p><b>Ce qui a été fait.</b> Dans <span class="path">Applications ▸ Paramètres ▸ Configuration réseau avancée</span>, onglet <span class="path">Paramètres IPv4</span> de la connexion filaire : méthode <b>Manuel</b>, puis l’adresse, le masque <span class="path">255.255.255.128</span> et la passerelle de ce réseau, et <b>Enregistrer</b>. C’est la procédure « Config IP fixe (si nécessaire) » de la notice Média Jeunes, page 7. Sur la photo, l’adresse IP et la passerelle sont floutées.</p>
-        <div class="expl"><b>En clair.</b> Le masque 255.255.255.128 (noté /25) délimite un petit réseau de 126 adresses utilisables. L’adresse du boîtier et celle de la passerelle doivent appartenir à ce même petit réseau, sinon le boîtier ne peut pas sortir vers Internet.</div>
-        <p><b>Résultat.</b> Le boîtier est relié au réseau du lycée avec une adresse fixe. C’est dans cette configuration que deux pages d’erreur sont apparues (incident 9). Point à faire confirmer par le responsable réseau : le champ <span class="path">Serveurs DNS</span> est resté vide.</p>
+        <p class="badge">Incident 7</p>
+        <h4>Passage en adresse IP fixe <span class="pill ok">fait</span></h4>
+        <p>Un référent technique a branché le boîtier sur une prise « accès admin » et lui a donné une adresse IP fixe : méthode <b>Manuel</b>, masque <span class="path">255.255.255.128</span> (notice Média Jeunes, page 7). Adresse et passerelle sont floutées.</p>
+        <div class="expl"><b>En clair.</b> Une adresse fixe ne change jamais : le service réseau reconnaît toujours le boîtier. Le masque /25 crée un petit réseau de 126 adresses ; le boîtier et la passerelle doivent en faire partie.</div>
+        <p>À faire confirmer : le champ <span class="path">Serveurs DNS</span> est resté vide.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
         <figure><img src="images/inc-ip-fixe.jpg" alt="Fenêtre Modification de Connexion filaire 1, onglet Paramètres IPv4, méthode Manuel, masque 255.255.255.128 ; adresse IP et passerelle floutées" loading="lazy"></figure>
       </div>
     </div>
-
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 9</p>
-        <h4>« Votre connexion n’est pas privée » sur le site de Média Jeunes <span class="pill ok">résolu</span></h4>
-        <p><b>Ce qui s’est passé.</b> Sur la nouvelle prise, deux pages d’erreur se sont affichées à la place du site <span class="path">partenaires.media-jeunes.fr</span> : l’alerte « Votre connexion n’est pas privée », avec le code <span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>, puis, dans les paramètres avancés, le détail de l’erreur.</p>
-        <p><b>Mon diagnostic.</b> Le détail indique que le certificat de sécurité reçu pour <span class="path">partenaires.media-jeunes.fr</span> provient du domaine <span class="path">champlain-chennevieres.ac-creteil.fr</span>, celui du lycée. Ce n’est donc pas un pirate : c’est le <b>filtrage du réseau du lycée</b> qui intercepte la connexion chiffrée pour la contrôler et présente son propre certificat. Le navigateur ne le reconnaît pas pour ce site et bloque la page.</p>
-        <p><b>Ma démarche.</b> Ne surtout pas cliquer sur « Continuer vers le site (dangereux) » : ce serait contourner une sécurité au lieu de régler la cause. J’ai donc ouvert un ticket pour joindre le responsable réseau du lycée.</p>
-        <p><b>Ce qui a réglé le problème.</b> Comme pour la zone blanche (incident 6), la solution est passée par Chromium, le navigateur du boîtier : il a fallu y installer le certificat du réseau du lycée, que le responsable réseau fournit sur clé USB.</p>
-        <div class="expl"><b>En clair.</b> Un certificat, c’est la carte d’identité d’un site. Le filtrage du lycée ouvre les connexions pour les contrôler, puis les présente avec sa propre carte d’identité. Installer le certificat du réseau du lycée dans le navigateur, c’est lui apprendre à reconnaître cette carte : il accepte alors la connexion, et l’erreur disparaît.</div>
-        <p><b>Ce que j’en retiens.</b> Un message d’erreur se lit jusqu’au bout : la cause exacte était écrite dans le détail. Comme pour le switch (incident 7), la solution passe par la personne qui gère le réseau, pas par un contournement. Ce blocage expliquait aussi la zone Média Jeunes restée blanche (incident 6) : les deux problèmes se sont réglés dans Chromium.</p>
+        <p class="badge">Incident 8</p>
+        <h4>Publicité Média Jeunes absente et « Votre connexion n’est pas privée » <span class="pill ok">résolu</span></h4>
+        <p><b>Problème :</b> le côté droit de l’écran restait blanc. Sur la prise « accès admin », le site de Média Jeunes affichait en plus l’erreur <span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>.</p>
+        <p><b>Démarche :</b> contact avec Média Jeunes, puis ticket au responsable réseau. Ne jamais cliquer sur « Continuer vers le site ».</p>
+        <p><b>Cause :</b> le filtrage du lycée présente son propre certificat (le détail de l’erreur montre le domaine du lycée), et Chromium, le navigateur du boîtier, ne le reconnaissait pas.</p>
+        <p><b>Solution :</b> installer dans Chromium le certificat du réseau du lycée (clé USB du responsable réseau), puis désactiver sa protection (« Aucune protection »). La publicité s’affiche maintenant à droite.</p>
+        <div class="expl"><b>En clair.</b> Un certificat est la carte d’identité d’un site. Le filtrage du lycée contrôle les connexions et les présente avec sa propre carte. Une fois le certificat du lycée installé, Chromium lui fait confiance.</div>
+        <ol class="marks">
+          <li>Le contenu envoyé par le boîtier.</li>
+          <li>La zone restée blanche, avant la correction.</li>
+        </ol>
       </div>
       <div class="proof">
         <p class="hdr">Preuves</p>
+        <figure><img src="images/a-resultat.jpg" alt="Écran mural affichant un contenu Média Jeunes à gauche, repère 1, et une zone blanche à droite, repère 2" loading="lazy"></figure>
         <figure><img src="images/inc-cert-1.jpg" alt="Page d’alerte « Votre connexion n’est pas privée » pour partenaires.media-jeunes.fr, code NET::ERR_CERT_COMMON_NAME_INVALID" loading="lazy"></figure>
         <figure><img src="images/inc-cert-2.jpg" alt="Détail de l’erreur : le certificat de partenaires.media-jeunes.fr provient du domaine champlain-chennevieres.ac-creteil.fr" loading="lazy"></figure>
       </div>
@@ -1159,60 +775,56 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 
   </div>
 
-  <h3>Fiche de dépannage remise à l’équipe du lycée</h3>
-  <p>Cette fiche est écrite pour des personnes qui ne sont pas techniciennes. Elle tient sur une page et ne demande aucun outil.</p>
+  <h3>Fiche de dépannage pour l’équipe</h3>
   <div class="tw"><table>
-    <thead><tr><th>Ce que vous voyez</th><th>Ce que vous pouvez faire</th></tr></thead>
+    <thead><tr><th>Ce que vous voyez</th><th>Ce que vous faites</th></tr></thead>
     <tbody>
-      <tr><td>L’écran est noir alors que le lycée est ouvert.</td><td>Vérifier que la multiprise est allumée, puis appuyer sur le bouton d’alimentation de la télécommande. Normalement, l’écran s’allume et s’éteint tout seul aux heures programmées.</td></tr>
-      <tr><td>L’écran est allumé, mais affiche « Aucun signal ».</td><td>Vérifier que le petit boîtier blanc et rouge est alimenté. Débrancher puis rebrancher son alimentation, et attendre une minute.</td></tr>
-      <tr><td>Le contenu n’est plus à jour, ou l’image est figée.</td><td>Débrancher puis rebrancher l’alimentation du boîtier : il redémarre et recharge les contenus.</td></tr>
-      <tr><td>Le message « Aucun accès à Internet » s’affiche.</td><td>Vérifier que le câble réseau est bien enfoncé dans le boîtier et dans la prise murale, puis redémarrer le boîtier. Si le message revient, essayer un autre câble et une autre prise murale : c’est ce qui avait résolu le problème à l’installation.</td></tr>
-      <tr><td>Le message « Votre connexion n’est pas privée » s’affiche, ou le côté droit de l’écran reste blanc.</td><td>Ne pas cliquer sur « Continuer vers le site » : prévenir le référent. Le certificat du réseau du lycée doit être installé dans Chromium, le navigateur du boîtier, et sa protection désactivée.</td></tr>
-      <tr><td>L’image est zoomée ou déformée.</td><td>Ne pas modifier les réglages : prévenir le référent. Il s’agit du réglage « Mur vidéo », à désactiver dans les Paramètres rapides.</td></tr>
-      <tr><td>Vous voulez changer le message affiché.</td><td>Passer par l’Espace Client sur un ordinateur, rubrique « Visuels » : on ajoute le fichier à une boucle et on choisit ses dates de diffusion. Le logiciel accepte tous les types de fichiers sauf les diaporamas, dans la limite de 50 Mo. Rien ne se modifie depuis l’écran lui-même.</td></tr>
+      <tr><td>Écran noir, lycée ouvert</td><td>Vérifier la multiprise, puis appuyer sur Marche avec la télécommande.</td></tr>
+      <tr><td>« Aucun signal »</td><td>Débrancher et rebrancher l’alimentation du boîtier, attendre une minute.</td></tr>
+      <tr><td>Image figée ou pas à jour</td><td>Débrancher et rebrancher l’alimentation du boîtier.</td></tr>
+      <tr><td>« Aucun accès à Internet »</td><td>Vérifier le câble réseau ; sinon, essayer un autre câble et une autre prise.</td></tr>
+      <tr><td>« Votre connexion n’est pas privée », ou côté droit blanc</td><td>Ne pas cliquer sur « Continuer » : prévenir le référent (certificat à installer dans Chromium).</td></tr>
+      <tr><td>Image zoomée</td><td>Prévenir le référent : « Mur vidéo » à désactiver.</td></tr>
+      <tr><td>Changer les affiches</td><td>Espace Client, rubrique Visuels, sur un ordinateur.</td></tr>
     </tbody>
   </table></div>
-  <div class="expl"><b>La règle la plus importante.</b> Ne jamais débrancher le câble HDMI pendant que le boîtier fonctionne : l’écran ne retrouve pas l’image tout seul. Il faut alors rebrancher le câble, allumer l’écran, puis débrancher et rebrancher l’alimentation du boîtier.</div>
+  <div class="expl"><b>Règle n° 1.</b> Ne jamais débrancher le câble HDMI quand le boîtier fonctionne.</div>
 
   <div class="rubrique"><span>4</span><h2>Justification des choix</h2></div>
   <div class="tw"><table>
-    <thead><tr><th>Ce que j’ai choisi de faire</th><th>Pourquoi</th></tr></thead>
+    <thead><tr><th>Choix</th><th>Pourquoi</th></tr></thead>
     <tbody>
-      <tr><td>Commencer par le matériel (câbles, prises, voyants) avant de toucher aux réglages.</td><td>C’est ce qui se vérifie le plus vite, et c’est la cause la plus fréquente.</td></tr>
-      <tr><td>Me référer au guide de Média Jeunes plutôt que d’essayer des réglages au hasard.</td><td>Sur un écran professionnel, un réglage mal compris peut en bloquer un autre : c’est exactement ce qui s’est passé avec le Mur vidéo.</td></tr>
-      <tr><td>Ne modifier qu’un seul réglage à la fois.</td><td>Pour savoir lequel a résolu le problème, et pouvoir revenir en arrière.</td></tr>
-      <tr><td>Photographier chaque panne avant de la corriger.</td><td>Sans photo, un problème résolu ne laisse aucune trace : ces photos sont les preuves de ce dossier.</td></tr>
-      <tr><td>Passer par le fournisseur pour les identifiants.</td><td>Ce point ne dépend pas du matériel du lycée : chercher une solution technique aurait fait perdre du temps.</td></tr>
-      <tr><td>Passer par le responsable réseau au lieu de cliquer sur « Continuer ».</td><td>Forcer le passage ne règle pas la cause et contourne une sécurité du lycée. C’est le responsable réseau qui fournit le certificat du réseau du lycée, à installer dans Chromium.</td></tr>
-      <tr><td>Désactiver la protection de Chromium, sur le boîtier uniquement.</td><td>Sans cela, la publicité de Média Jeunes ne s’affiche pas. Ce réglage ne concerne que le navigateur du boîtier, qui sert seulement à l’affichage : les ordinateurs du lycée ne sont pas touchés.</td></tr>
-      <tr><td>Laisser une fiche écrite à l’équipe.</td><td>L’écran doit continuer à fonctionner après mon départ, sans que personne ait besoin de moi pour les gestes simples.</td></tr>
+      <tr><td>Commencer par le matériel</td><td>Le plus rapide à vérifier, et la cause la plus fréquente.</td></tr>
+      <tr><td>Suivre le guide, un réglage à la fois</td><td>Un réglage peut en bloquer un autre (Mur vidéo).</td></tr>
+      <tr><td>Passer par le fournisseur pour les identifiants</td><td>Ils ne dépendent pas du matériel du lycée.</td></tr>
+      <tr><td>Ne pas forcer « Continuer », passer par le responsable réseau</td><td>Pour ne pas contourner la sécurité du lycée.</td></tr>
+      <tr><td>Protection de Chromium coupée sur le boîtier seulement</td><td>Nécessaire pour la publicité ; les ordinateurs du lycée ne sont pas touchés.</td></tr>
+      <tr><td>Fiche pour l’équipe</td><td>L’écran doit fonctionner après mon départ.</td></tr>
     </tbody>
   </table></div>
 
   <h2>Analyse réflexive : bilan de cette réalisation</h2>
   <div class="rex"><dl>
     <dt>Quel était le besoin ?</dt>
-    <dd>Débloquer une installation neuve qui ne fonctionnait pas, et faire en sorte que l’équipe puisse s’en servir sans connaissances techniques.</dd>
+    <dd>Débloquer une installation neuve, et permettre à l’équipe de s’en servir seule.</dd>
     <dt>Quelle solution j’ai apportée ?</dt>
-    <dd>Une méthode de diagnostic appliquée à chaque panne, un journal d’incidents qui garde la trace des causes et des corrections, et une fiche de dépannage en langage simple pour l’équipe.</dd>
+    <dd>Une méthode de diagnostic, un journal d’incidents et une fiche de dépannage simple.</dd>
     <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>La panne la plus difficile était l’image zoomée : la cause (« Mur vidéo ») se trouvait dans un menu différent de celui du réglage bloqué. J’ai dû parcourir les menus de l’écran et raisonner sur ce qui pouvait verrouiller une option, au lieu de m’acharner sur le réglage grisé. J’ai aussi appris à reconnaître ce qui ne dépend pas de moi : pour les identifiants, la bonne action était d’écrire au fournisseur. Pour le blocage du site, c’est le détail du message d’erreur, avec le nom de domaine du lycée, qui a donné la cause : le filtrage de l’établissement. Enfin, pour la zone Média Jeunes restée blanche, ma première piste était fausse : après avoir contacté Média Jeunes et ouvert un ticket auprès du responsable réseau, la solution s’est trouvée dans Chromium, le navigateur du boîtier, avec le certificat du réseau du lycée à installer et la protection à désactiver.</dd>
+    <dd>L’image zoomée, dont la cause était cachée dans un autre menu, et la publicité bloquée : ma première piste (Média Jeunes) était fausse, la solution était le certificat dans Chromium.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
   <ul class="next">
-    <li><b>Remettre la fiche de dépannage à l’équipe</b> et la lui expliquer sur place, devant l’écran.</li>
-    <li><b>Compléter le journal d’incidents</b> avec les pannes qui se présenteront d’ici la fin de ma PFMP.</li>
+    <li>Remettre la fiche à l’équipe et l’expliquer devant l’écran.</li>
+    <li>Compléter le journal avec les prochaines pannes.</li>
   </ul>
 
   <h2>Compétences mises en œuvre</h2>
   <ul class="plain">
-    <li>Diagnostiquer un dysfonctionnement de premier niveau, du matériel vers le logiciel.</li>
-    <li>Tracer les incidents, leur cause et leur résolution dans un journal.</li>
-    <li>Rédiger une procédure pas-à-pas destinée à des utilisateurs non techniciens.</li>
-    <li>Expliquer une cause technique en langage simple.</li>
-    <li>Identifier la limite de mon intervention et alerter le bon interlocuteur.</li>
+    <li>Diagnostiquer une panne, du matériel vers le logiciel.</li>
+    <li>Tenir un journal d’incidents.</li>
+    <li>Rédiger une procédure pour des non-techniciens.</li>
+    <li>Reconnaître la limite de mon intervention et alerter le bon interlocuteur.</li>
   </ul>
 </section>
 
@@ -1220,465 +832,24 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
 <section id="s-outils" hidden>
   <p class="eyebrow">Annexe</p>
   <h1>Outils utilisés</h1>
-  <p class="lead">Voici ce qui m’a servi à réaliser ce travail et à le documenter.</p>
   <ul class="plain">
-    <li><b>Guide « Installation et mise en route » de Média Jeunes.</b> Documentation du fournisseur, source de tous les réglages de l’écran et du boîtier. Les extraits utilisés sont placés à côté de chaque étape.</li>
-    <li><b>PC du lycée.</b> Utilisé pour accéder à l’Espace Client en ligne.</li>
-    <li><b>Appareil photo du téléphone.</b> Toutes les photos de ce dossier sont les miennes. Les repères numérotés ont été ajoutés ensuite sur les captures.</li>
+    <li><b>Guide « Installation et mise en route » de Média Jeunes</b> : la source de tous les réglages.</li>
+    <li><b>PC du lycée</b> : l’accès à l’Espace Client.</li>
+    <li><b>Téléphone</b> : toutes les photos sont les miennes ; les repères numérotés ont été ajoutés ensuite.</li>
   </ul>
 </section>
 
 </main>
 </div>
 
-<script>
-/* Menu de démarrage : galerie WebGL (prompt « VEKTOR LAB », adapté au dossier).
-   Une bande de cartes en « sourire », un grand titre qui défile en codes pendant le mouvement,
-   et un bord d'écran en verre : réfraction, dispersion RGB et lumières de bord.
-   Rien ne bouge seul à part les lumières et la croix : la bande ne suit que la molette,
-   le glisser et les flèches, avec une inertie amortie. Sans WebGL, les parties s'affichent en grille. */
-(function(){
-  var root=document.getElementById("s-menu"); if(!root)return;
-  var api={start:function(){},stop:function(){}}; window.vkMenu=api;
-  function q(s){return root.querySelector(s);}
-  var cv=q(".vk-gl"), labsEl=q(".vk-labs"), titleEl=q(".vk-title"), tick=q(".vk-rule i"), xhit=q(".vk-xhit"),
-      ov=q(".vk-ov"), ovImg=q(".vk-ov-img img"), blocks=q(".vk-blocks"), ovN=q(".vk-ov-n"), ovT=q(".vk-ov-t"),
-      ovD=q(".vk-ov-d"), go=q(".vk-go"), goTxt=q(".vk-go b"), closeBtn=q(".vk-close"), toastEl=q(".vk-toast"),
-      gridBtn=q(".vk-n2"), sfxBtn=q(".vk-sfx");
-  var links=[].slice.call(root.querySelectorAll(".vk-list a"));
-  var cards=links.map(function(a){return {href:a.getAttribute("href"),code:a.getAttribute("data-code"),desc:a.getAttribute("data-desc"),
-    go:a.getAttribute("data-go")||"Entrer dans la partie",img:a.querySelector("img"),tex:null,aspect:.68};});
-  var N=cards.length, M=N*3, PITCH=.1786, CYCLE=N*PITCH, SPAN=M*PITCH;
-  var reduce=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
-  function calm(){return reduce.matches;}
-  function cl(v){return v<0?0:v>1?1:v;}
-  function ss(a,b,x){var t=cl((x-a)/(b-a));return t*t*(3-2*t);}
-  function wrap(x){x=(x+SPAN/2)%SPAN;if(x<0)x+=SPAN;return x-SPAN/2;}
-
-  /* ---- Messages, son : marchent aussi sans WebGL ---- */
-  var tt=0;
-  function toast(s){toastEl.textContent=s;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on");},1800);}
-  [].forEach.call(root.querySelectorAll("[data-toast]"),function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-toast"));});});
-  var ac=null, sfx=false;
-  function blip(f){
-    if(!sfx||!ac)return;
-    try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
-      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.1);}catch(_){}
-  }
-  sfxBtn.addEventListener("click",function(){
-    sfx=!sfx; sfxBtn.setAttribute("aria-pressed",String(sfx));
-    if(sfx){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();}catch(_){ac=null;} blip(660);}
-  });
-
-  /* ---- WebGL ---- */
-  var gl=null;
-  try{gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:true,stencil:false,premultipliedAlpha:false})||cv.getContext("experimental-webgl");}catch(e){gl=null;}
-  function noGL(){root.classList.remove("gl-on");root.classList.add("no-gl");api.start=api.stop=function(){};}
-  if(!gl){noGL();return;}
-
-  var HP="#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n";
-  var VS_FULL="attribute vec2 aP;varying vec2 vUv;void main(){vUv=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}";
-  /* Fond : couleur unie, léger éclaircissement au centre, grain de ±0,006 */
-  var FS_BG=HP+[
-    "uniform vec2 uRes;uniform vec3 uBase;varying vec2 vUv;",
-    "float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}",
-    "void main(){vec2 a=vec2(uRes.x/uRes.y,1.);",
-    " float r=clamp(length((vUv-.5)*a)/(.5*length(a)),0.,1.);",
-    " vec3 c=uBase*(1.+.25*(1.-r))+(h(floor(gl_FragCoord.xy))-.5)*.012;",
-    " gl_FragColor=vec4(c,1.);}"].join("\n");
-  /* Carte : bord haut relevé aux extrémités de l'écran, bas en escalier selon la distance au centre */
-  var VS_CARD=[
-    "attribute vec2 aP;uniform vec2 uRes;uniform float uX,uS,uGrid,uMob;uniform vec4 uGR;varying vec2 vUv;",
-    "void main(){float W=uRes.x,H=uRes.y,k=mix(1.,1.6,uMob);",
-    " float xc=.5*W+uX*W,vx=xc+aP.x*.174*W;",
-    " float tY=H*(mix(.217,.26,uMob)-.03*smoothstep(.30,.45,abs((vx-.5*W)/W)*k));",
-    " float bY=H*(mix(.659,.60,uMob)-.135*smoothstep(.12,.39,abs(uX)*k));",
-    " vec2 c=vec2(xc,.5*(tY+bY));",
-    " vec2 p=c+(vec2(vx,mix(bY,tY,aP.y+.5))-c)*uS;",
-    " vec2 gc=uGR.xy+.5*uGR.zw;",
-    " p=mix(p,gc+vec2(aP.x,-aP.y)*uGR.zw*uS,uGrid);",
-    " vUv=aP+.5;",
-    " gl_Position=vec4(p.x/W*2.-1.,1.-p.y/H*2.,0.,1.);}"].join("\n");
-  /* Coins arrondis en vrais pixels, apparition par blocs 5 × 7, image cadrée sans déformation */
-  var FS_CARD=HP+[
-    "uniform sampler2D uTex;uniform vec2 uSize;uniform float uRev,uSeed,uHov,uLoaded,uImgA,uA;varying vec2 vUv;",
-    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-    "vec2 cover(vec2 uv){float ca=uSize.x/max(uSize.y,1.);",
-    " if(ca<uImgA)uv.x=(uv.x-.5)*ca/uImgA+.5;else uv.y=(uv.y-.5)*uImgA/ca+.5;return uv;}",
-    "void main(){vec2 p=(vUv-.5)*uSize;float r=.048*uSize.x;",
-    " vec2 q=abs(p)-(.5*uSize-r);",
-    " float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;",
-    " float a=(1.-smoothstep(-.8,.8,d))*uA;",
-    " if(a<=.001)discard;",
-    " vec2 G=vec2(5.,7.),cell=floor(vUv*G);",
-    " float th=h(cell+uSeed)*.92+.04;",
-    " vec3 col=vec3(.05);",
-    " if(uLoaded>.5){",
-    "  if(th>uRev)col=vec3(.043,.043,.058);",
-    "  else{col=texture2D(uTex,cover(vUv)).rgb;",
-    "   if(uRev-th<.12)col=mix(col,texture2D(uTex,cover((cell+.5)/G)).rgb*.8,.85);}",
-    " }",
-    " col*=1.+.08*uHov;",
-    " gl_FragColor=vec4(col,a);}"].join("\n");
-  /* Verre : réfraction vers l'intérieur près du bord, dispersion R/G/B, puis trois lumières de bord */
-  var FS_GLASS=HP+[
-    "uniform sampler2D uScene;uniform vec2 uRes;uniform float uT;varying vec2 vUv;",
-    "float sdr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}",
-    "void main(){vec2 R=uRes,px=vUv*R,c=px-.5*R,hb=.5*R;",
-    " float m=min(R.x,R.y),rad=.22*m,sd=sdr(c,hb,rad);",
-    " float rim=.17*m*(1.+.3*(1.-smoothstep(0.,.25,vUv.y)));",
-    " float t=clamp(1.+sd/rim,0.,1.);",
-    " vec3 col;",
-    " if(t<=0.)col=texture2D(uScene,vUv).rgb;",
-    " else{",
-    "  vec2 n=vec2(sdr(c+vec2(1.,0.),hb,rad)-sdr(c-vec2(1.,0.),hb,rad),sdr(c+vec2(0.,1.),hb,rad)-sdr(c-vec2(0.,1.),hb,rad));",
-    "  n/=max(length(n),1e-5);",
-    "  vec2 off=n*t*t*rim*.46,tg=vec2(-n.y,n.x)*t*t*t*.003*m;",
-    "  col=vec3(0.);",
-    "  for(int i=0;i<5;i++){vec2 b=px+tg*(float(i)-2.);",
-    "   col.r+=texture2D(uScene,(b-off*1.06)/R).r;",
-    "   col.g+=texture2D(uScene,(b-off)/R).g;",
-    "   col.b+=texture2D(uScene,(b-off*.94)/R).b;}",
-    "  col/=5.;",
-    " }",
-    " vec2 o=c/R;float an=atan(o.y,o.x),T=uT;",
-    " vec3 L=vec3(.5+.5*(.62*sin(2.*an+.55*T)+.38*sin(3.*an-.41*T+1.7)),",
-    "  .5+.5*(.62*sin(2.*an-.47*T+2.3)+.38*sin(an-.33*T+4.1)),",
-    "  .5+.5*(.62*sin(an+.38*T+4.6)+.38*sin(3.*an+.52*T+.9)));",
-    " L=smoothstep(.32,.9,L);L.g*=1.-.65*L.r;",
-    " float k=clamp(min(min(min(px.x,R.x-px.x)/(.12*R.x),px.y/(.19*R.y)),(R.y-px.y)/(.09*R.y)),0.,1.);",
-    " vec3 lt=L+vec3(.16,.15,.34);",
-    " lt=mix(lt,vec3(dot(lt,vec3(.299,.587,.114))),.12);",
-    " col+=lt*pow(1.-k,1.7)*.34;",
-    " gl_FragColor=vec4(col,1.);}"].join("\n");
-  /* Croix : un « plus » sombre en volume, éclairé de biais, fondu en mode « écran » (le noir disparaît) */
-  var VS_X="attribute vec3 aP;attribute vec3 aN;uniform mat3 uR;uniform vec3 uTr;uniform mat4 uPr;varying vec3 vN,vV;"+
-    "void main(){vec3 p=uR*aP+uTr;vN=uR*aN;vV=-p;gl_Position=uPr*vec4(p,1.);}";
-  var FS_X="precision mediump float;varying vec3 vN,vV;uniform float uF;"+
-    "void main(){vec3 n=normalize(vN),v=normalize(vV),l1=normalize(vec3(-.45,.75,.55)),l2=normalize(vec3(.8,-.25,-.4));"+
-    "float d1=max(dot(n,l1),0.),d2=max(dot(n,l2),0.),sp=pow(max(dot(n,normalize(l1+v)),0.),40.),fr=pow(1.-max(dot(n,v),0.),3.);"+
-    "vec3 c=vec3(.02,.02,.026)+vec3(.13,.13,.15)*d1+vec3(.05,.06,.09)*d2+vec3(.6)*sp+vec3(.16,.17,.24)*fr;"+
-    "gl_FragColor=vec4(c*uF,1.);}";
-
-  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
-    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o)||"shader");return o;}
-  function mk(vs,fs,attrs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));
-    attrs.forEach(function(a,i){gl.bindAttribLocation(p,i,a);});gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||"link");
-    var u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
-    for(var i=0;i<n;i++){var a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
-    return {p:p,u:u};}
-  function U(p,n){return p.u[n]||null;}
-  function texParams(){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
-  function buf(a){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return b;}
-
-  var P, bTri, bPlane, bX, nPlane, nX, blank, rt;
-  try{
-    P={bg:mk(VS_FULL,FS_BG,["aP"]),card:mk(VS_CARD,FS_CARD,["aP"]),glass:mk(VS_FULL,FS_GLASS,["aP"]),x:mk(VS_X,FS_X,["aP","aN"])};
-    bTri=buf([-1,-1,3,-1,-1,3]);
-    var pl=[];for(var i=0;i<=48;i++){var px=i/48-.5;pl.push(px,-.5,px,.5);} bPlane=buf(pl); nPlane=pl.length/2;
-    var xv=[];
-    var box=function(a,b,c){a/=2;b/=2;c/=2;
-      [[1,0,0,[a,-b,-c],[a,b,-c],[a,b,c],[a,-b,c]],[-1,0,0,[-a,-b,c],[-a,b,c],[-a,b,-c],[-a,-b,-c]],
-       [0,1,0,[-a,b,-c],[-a,b,c],[a,b,c],[a,b,-c]],[0,-1,0,[-a,-b,c],[-a,-b,-c],[a,-b,-c],[a,-b,c]],
-       [0,0,1,[-a,-b,c],[a,-b,c],[a,b,c],[-a,b,c]],[0,0,-1,[a,-b,-c],[-a,-b,-c],[-a,b,-c],[a,b,-c]]].forEach(function(f){
-        [3,4,5,3,5,6].forEach(function(k){xv.push(f[k][0],f[k][1],f[k][2],f[0],f[1],f[2]);});});};
-    box(2,.62,.62); box(.62,2,.62);
-    bX=buf(xv); nX=xv.length/6;
-    blank=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,blank);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([13,13,15,255]));texParams();
-    rt={tex:gl.createTexture(),fb:gl.createFramebuffer(),w:0,h:0};
-  }catch(e){noGL();return;}
-
-  function sizeRT(w,h){
-    if(rt.w===w&&rt.h===h)return;
-    rt.w=w;rt.h=h;gl.bindTexture(gl.TEXTURE_2D,rt.tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);texParams();
-    gl.bindFramebuffer(gl.FRAMEBUFFER,rt.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,rt.tex,0);
-    var ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    if(!ok)throw new Error("fbo");
-  }
-  function upload(c,ci){
-    if(c.tex)return;
-    var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c.img);}
-    catch(e){gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.deleteTexture(t);return;}
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);texParams();
-    c.tex=t;c.aspect=(c.img.naturalWidth/c.img.naturalHeight)||.68;
-    /* photo arrivée après l'intro (réseau lent) : la carte rejoue son apparition par blocs au lieu de surgir d'un coup */
-    var now=performance.now();meshes.forEach(function(m){if(m.ci===ci&&m.vis)m.revAt=now+Math.random()*120;});
-    kick();
-  }
-
-  /* ---- État ---- */
-  var W=0,H=0,dpr=1,mob=false,Wd=0,Hd=0;
-  var pos=PITCH/2-.003, target=pos, grid=0, gridT=0, hoverJ=-1, centre=-1, frameN=0, scr=false;
-  var lightT=0, xAng=.6, base=[.059,.055,.078], baseT=base.slice(), gridRects=[], meshes=[];
-  for(var j=0;j<M;j++){var ci=j%N;meshes.push({j:j,ci:ci,x:0,vis:false,rev:0,revAt:0,s:1,hov:0,a:1,primary:j<N,seed:ci*7.31+2.17,lab:null,labOn:false});}
-  meshes.forEach(function(m){var el=document.createElement("span");el.className="vk-lab";el.textContent=cards[m.ci].code;labsEl.appendChild(el);m.lab=el;});
-  cards.forEach(function(c,i){if(c.img.complete&&c.img.naturalWidth)upload(c,i);else c.img.addEventListener("load",function(){upload(c,i);});});
-
-  /* Copie côté processeur des calculs du shader : sert aux étiquettes et au clic */
-  function topY(vx){return H*((mob?.26:.217)-.03*ss(.30,.45,Math.abs((vx-.5*W)/W)*(mob?1.6:1)));}
-  function botY(ux){return H*((mob?.60:.659)-.135*ss(.12,.39,Math.abs(ux)*(mob?1.6:1)));}
-  function cardPt(m,u,v){
-    var xc=.5*W+m.x*W,vx=xc+(u-.5)*.174*W,t=topY(vx),b=botY(m.x),yc=.5*(t+b);
-    var px=xc+(vx-xc)*m.s,py=yc+(b+(t-b)*v-yc)*m.s;
-    if(grid>0){var r=gridRects[m.ci],gx=r[0]+.5*r[2]+(u-.5)*r[2]*m.s,gy=r[1]+.5*r[3]+(.5-v)*r[3]*m.s;px+=(gx-px)*grid;py+=(gy-py)*grid;}
-    return [px,py];
-  }
-  function drawn(m){return (grid>0&&m.primary)||(Math.abs(m.x)<.62&&m.a>.001);}
-  function layoutGrid(){
-    var cols=mob?2:3,rows=Math.ceil(N/cols),gx=mob?.05*W:.02*W,gy=mob?.05*H:.07*H;
-    var cw=mob?.36*W:.13*W,ch=cw/.68,maxH=H*(mob?.66:.72);
-    if(rows*ch+(rows-1)*gy>maxH){ch=(maxH-(rows-1)*gy)/rows;cw=ch*.68;}
-    var tw=cols*cw+(cols-1)*gx,th=rows*ch+(rows-1)*gy,x0=(W-tw)/2,y0=(H-th)/2+.015*H;
-    for(var i=0;i<N;i++){var c=i%cols,r=(i/cols)|0;gridRects[i]=[x0+c*(cw+gx),y0+r*(ch+gy),cw,ch];}
-  }
-  function resize(){
-    var w=root.clientWidth,h=root.clientHeight;if(!w||!h)return false;
-    var d=Math.min(window.devicePixelRatio||1,w*h>1e6?1.5:2);
-    if(w===W&&h===H&&d===dpr&&rt.w)return true;
-    W=w;H=h;dpr=d;mob=W<760;Wd=Math.max(1,Math.round(W*d));Hd=Math.max(1,Math.round(H*d));
-    cv.width=Wd;cv.height=Hd;sizeRT(Wd,Hd);layoutGrid();return true;
-  }
-
-  /* ---- Rendu ---- */
-  function render(){
-    gl.bindFramebuffer(gl.FRAMEBUFFER,rt.fb);gl.viewport(0,0,Wd,Hd);
-    gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blank);
-    gl.useProgram(P.bg.p);gl.uniform2f(U(P.bg,"uRes"),Wd,Hd);gl.uniform3f(U(P.bg,"uBase"),base[0],base[1],base[2]);
-    gl.bindBuffer(gl.ARRAY_BUFFER,bTri);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-    var C=P.card;gl.useProgram(C.p);gl.bindBuffer(gl.ARRAY_BUFFER,bPlane);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    gl.uniform2f(U(C,"uRes"),W,H);gl.uniform1f(U(C,"uMob"),mob?1:0);gl.uniform1f(U(C,"uGrid"),grid);gl.uniform1i(U(C,"uTex"),0);
-    for(var pass=0;pass<2;pass++)for(var j=0;j<M;j++){
-      var m=meshes[j],top=grid>0&&m.primary;
-      if((pass===1)!==top||!drawn(m))continue;
-      var c=cards[m.ci],L=cardPt(m,0,.5),R=cardPt(m,1,.5),T=cardPt(m,.5,1),B=cardPt(m,.5,0),g=gridRects[m.ci];
-      gl.uniform1f(U(C,"uX"),m.x);gl.uniform1f(U(C,"uS"),m.s);gl.uniform4f(U(C,"uGR"),g[0],g[1],g[2],g[3]);
-      gl.uniform2f(U(C,"uSize"),Math.max(1,(R[0]-L[0])*dpr),Math.max(1,(B[1]-T[1])*dpr));
-      /* × 1,12 : à la fin de l'apparition, plus aucun bloc ne reste pixellisé */
-      gl.uniform1f(U(C,"uRev"),m.rev*1.12);gl.uniform1f(U(C,"uSeed"),m.seed);gl.uniform1f(U(C,"uHov"),m.hov);
-      gl.uniform1f(U(C,"uLoaded"),c.tex?1:0);gl.uniform1f(U(C,"uImgA"),c.aspect);gl.uniform1f(U(C,"uA"),m.a);
-      gl.bindTexture(gl.TEXTURE_2D,c.tex||blank);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,nPlane);
-    }
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,Wd,Hd);gl.disable(gl.BLEND);
-    var G=P.glass;gl.useProgram(G.p);gl.bindTexture(gl.TEXTURE_2D,rt.tex);gl.uniform1i(U(G,"uScene"),0);
-    gl.uniform2f(U(G,"uRes"),Wd,Hd);gl.uniform1f(U(G,"uT"),lightT);
-    gl.bindBuffer(gl.ARRAY_BUFFER,bTri);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
-    if(grid<.99)cross(1-grid);
-  }
-  function cross(f){
-    var w=Math.round((mob?.46:.16)*Wd),h=Math.round(w*1080/1912),cx=Math.round(.5*Wd),cy=Math.round((mob?.70:.76)*Hd);
-    var x0=cx-(w>>1),y0=Hd-cy-(h>>1);
-    gl.enable(gl.SCISSOR_TEST);gl.scissor(x0,y0,w,h);gl.viewport(x0,y0,w,h);
-    gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-    var X=P.x;gl.useProgram(X.p);gl.bindBuffer(gl.ARRAY_BUFFER,bX);gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
-    var ca=Math.cos(xAng),sa=Math.sin(xAng),ct=Math.cos(.38),st=Math.sin(.38);
-    gl.uniformMatrix3fv(U(X,"uR"),false,[ca,st*sa,-ct*sa,0,ct,st,sa,-st*ca,ct*ca]);
-    var fy=1/Math.tan(Math.PI/12),n=.1,fa=40;
-    gl.uniformMatrix4fv(U(X,"uPr"),false,[fy/(w/h),0,0,0,0,fy,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]);
-    gl.uniform3f(U(X,"uTr"),0,0,-6.4);gl.uniform1f(U(X,"uF"),f);
-    gl.colorMask(false,false,false,false);gl.drawArrays(gl.TRIANGLES,0,nX);
-    gl.colorMask(true,true,true,true);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);gl.depthMask(false);
-    gl.drawArrays(gl.TRIANGLES,0,nX);
-    gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.disable(gl.SCISSOR_TEST);gl.disableVertexAttribArray(1);
-    gl.viewport(0,0,Wd,Hd);
-  }
-  function labels(){
-    for(var j=0;j<M;j++){
-      var m=meshes[j],el=m.lab,on=drawn(m)&&m.rev>0&&!(grid>.5&&!m.primary);
-      if(!on){if(m.labOn){el.style.visibility="hidden";m.labOn=false;}continue;}
-      var a=cardPt(m,0,1),b=cardPt(m,1,1),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
-      el.style.transform="translate("+(a[0]+2).toFixed(1)+"px,"+(a[1]-.006*H).toFixed(1)+"px) rotate("+ang.toFixed(4)+"rad) translateY(-100%)";
-      el.style.opacity=(Math.min(1,m.rev*3)*m.a).toFixed(3);
-      if(!m.labOn){el.style.visibility="visible";m.labOn=true;}
-    }
-  }
-  var CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  function rs(n){var s="";while(n--)s+=CH.charAt(Math.random()*36|0);return s;}
-  function code(){return rs(2+(Math.random()*2|0))+" "+rs(3+(Math.random()*2|0));}
-
-  /* ---- Boucle : continue tant que les lumières tournent ; en mouvement réduit, seulement quand quelque chose change ---- */
-  var running=false,raf=0,last=0,started=false,introOn=false,intro0=0,wantRun=false,fontsOk=false;
-  function frame(now){
-    raf=0;if(!running)return;
-    var dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-    var still=calm(),busy=false,prev=pos;
-    pos+=(target-pos)*(1-Math.pow(1-(still?.3:.12),dt*30));
-    if(Math.abs(target-pos)<1e-5)pos=target;
-    var vel=Math.abs(pos-prev)/Math.max(dt,1e-3);
-    grid+=(gridT-grid)*(1-Math.pow(.88,dt*60));if(Math.abs(gridT-grid)<1e-3)grid=gridT;
-    var kb=1-Math.pow(.95,dt*60);
-    for(var i=0;i<3;i++){base[i]+=(baseT[i]-base[i])*kb;if(Math.abs(baseT[i]-base[i])>1e-4)busy=true;}
-    if(!still){lightT+=dt;xAng+=dt*(Math.PI*2/5)*(1+Math.min(7,vel*5));}
-    var ts=now/1000;
-    if(introOn&&ts-intro0>1.75){introOn=false;meshes.forEach(function(m){if(m.vis)m.revAt=now-1000;});}
-    var best=1e9,bc=0;
-    for(var j=0;j<M;j++){
-      var m=meshes[j];m.x=wrap(j*PITCH-pos);
-      var vis=Math.abs(m.x)<.62;
-      if(vis&&!m.vis)m.revAt=now+Math.random()*120;
-      m.vis=vis;
-      if(still)m.rev=1;
-      else if(introOn)m.rev=cl((ts-intro0-.2-Math.abs(m.x)*.8)/.9);
-      else if(grid>0&&m.primary)m.rev=cl((now-m.revAt)/750);
-      else m.rev=vis?cl((now-m.revAt)/750):0;
-      var hv=(j===hoverJ)?1:0;m.hov+=(hv-m.hov)*(1-Math.pow(.75,dt*60));
-      if(Math.abs(hv-m.hov)<.002)m.hov=hv;else busy=true;
-      m.s=1+.015*m.hov;
-      m.a=(grid>0&&!m.primary)?1-grid:1;
-      if(m.rev<1&&drawn(m))busy=true;
-      var ax=Math.abs(m.x);if(ax<best){best=ax;bc=m.ci;}
-    }
-    if(bc!==centre){var first=centre<0;centre=bc;tick.style.left=(N>1?centre/(N-1)*100:0)+"%";if(!first)blip(1400);}
-    if(Math.abs(target-pos)>.004&&gridT===0&&!still){if(frameN%3===0)titleEl.textContent=code();scr=true;}
-    else if(scr||titleEl.textContent!==cards[centre].code){titleEl.textContent=cards[centre].code;scr=false;}
-    frameN++;
-    try{render();}catch(e){lose();return;}
-    labels();
-    if(!root.classList.contains("gl-on"))root.classList.add("gl-on");
-    if(pos!==target||grid!==gridT)busy=true;
-    if(!still||busy)raf=requestAnimationFrame(frame);
-  }
-  function kick(){if(running&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}}
-  function lose(){running=false;if(raf){cancelAnimationFrame(raf);raf=0;}closeOv(true);noGL();}
-  function begin(){
-    try{if(!resize())return;}catch(e){lose();return;}
-    running=true;
-    if(!started){started=true;introOn=!calm();intro0=performance.now()/1000;}
-    kick();
-  }
-  api.start=function(){wantRun=true;if(!running&&fontsOk)begin();};
-  api.stop=function(){wantRun=false;running=false;if(raf){cancelAnimationFrame(raf);raf=0;}closeOv(true);hoverJ=-1;drag=null;root.style.cursor="";};
-  /* Le menu démarre une fois la police chargée (ou au bout de 1,2 s si elle est bloquée) */
-  Promise.race([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1200);})])
-    .then(function(){fontsOk=true;if(wantRun&&!running)begin();});
-  window.addEventListener("resize",function(){if(!running)return;try{resize();}catch(e){lose();return;}kick();});
-  cv.addEventListener("webglcontextlost",function(e){e.preventDefault();lose();});
-
-  /* ---- Fiche d'une partie ---- */
-  for(var b=0;b<35;b++)blocks.appendChild(document.createElement("i"));
-  var ovOn=false,ovTimer=0,lastFocus=null;
-  function openOv(ci){
-    var c=cards[ci];clearTimeout(ovTimer);
-    ovImg.src=c.img.currentSrc||c.img.src;
-    ovN.textContent="Partie "+(ci<9?"0":"")+(ci+1);ovT.textContent=c.code;ovD.textContent=c.desc;
-    go.setAttribute("href",c.href);goTxt.textContent=c.go;
-    [].forEach.call(blocks.children,function(k){k.style.setProperty("--dl",(300+Math.random()*700|0)+"ms");});
-    hoverJ=-1;root.style.cursor="";lastFocus=document.activeElement;
-    ov.hidden=false;ov.classList.remove("on");void ov.offsetWidth;ov.classList.add("on");ovOn=true;root.classList.add("is-ov");
-    try{ov.focus({preventScroll:true});}catch(_){ov.focus();}
-    blip(440);kick();
-  }
-  function closeOv(instant){
-    if(ov.hidden)return;
-    ovOn=false;ov.classList.remove("on");clearTimeout(ovTimer);root.classList.remove("is-ov");
-    if(instant||calm())ov.hidden=true;else ovTimer=setTimeout(function(){ov.hidden=true;},720);
-    if(!instant&&lastFocus&&root.contains(lastFocus)){try{lastFocus.focus({preventScroll:true});}catch(_){}}
-  }
-  closeBtn.addEventListener("click",function(){closeOv();});
-
-  /* ---- Saisie ---- */
-  function pick(cx,cy){
-    var r=root.getBoundingClientRect();cx-=r.left;cy-=r.top;
-    for(var pass=1;pass>=0;pass--)for(var j=0;j<M;j++){
-      var m=meshes[j],top=grid>0&&m.primary;
-      if((pass===1)!==top||!drawn(m)||(grid>.5&&!m.primary))continue;
-      var L=cardPt(m,0,.5),R=cardPt(m,1,.5),u=(cx-L[0])/(R[0]-L[0]);if(!(u>=0&&u<=1))continue;
-      var t=cardPt(m,u,1),bo=cardPt(m,u,0);if(cy>=t[1]&&cy<=bo[1])return j;
-    }
-    return -1;
-  }
-  var drag=null;
-  function onUI(e){return e.target.closest&&e.target.closest("button,a,.vk-xhit,.vk-ov");}
-  root.addEventListener("pointerdown",function(e){
-    if(!running||ovOn||e.button>0||onUI(e))return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,t0:target,moved:false};
-    try{root.setPointerCapture(e.pointerId);}catch(_){}
-  });
-  root.addEventListener("pointermove",function(e){
-    if(!running)return;
-    if(drag&&e.pointerId===drag.id){
-      var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-      if(!drag.moved&&dx*dx+dy*dy>36)drag.moved=true;
-      if(drag.moved&&gridT===0){target=drag.t0-dx/W*1.1;kick();}
-    }
-    if(e.pointerType==="mouse"&&!ovOn){
-      var j=(drag&&drag.moved)||onUI(e)?-1:pick(e.clientX,e.clientY);
-      if(j!==hoverJ){hoverJ=j;root.style.cursor=j>=0?"pointer":"";kick();}
-    }
-  });
-  function endDrag(e){
-    if(!drag||e.pointerId!==drag.id)return;
-    var d=drag;drag=null;
-    if(!d.moved&&e.type==="pointerup"){var j=pick(e.clientX,e.clientY);if(j>=0)openOv(meshes[j].ci);}
-  }
-  root.addEventListener("pointerup",endDrag);
-  root.addEventListener("pointercancel",endDrag);
-  root.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&hoverJ>=0){hoverJ=-1;root.style.cursor="";kick();}});
-  root.addEventListener("wheel",function(e){
-    if(!running||ovOn)return;
-    e.preventDefault();
-    if(gridT!==0)return;
-    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
-    if(e.deltaMode===1)d*=16;else if(e.deltaMode===2)d*=H;
-    target+=d*.00042*(mob?2:1);kick();
-  },{passive:false});
-  document.addEventListener("keydown",function(e){
-    if(!running)return;
-    if(ovOn){
-      if(e.key==="Escape"){e.preventDefault();closeOv();}
-      else if(e.key==="Tab"){var f=[closeBtn,go],i=f.indexOf(document.activeElement);
-        if(e.shiftKey&&i<=0){e.preventDefault();f[1].focus();}else if(!e.shiftKey&&(i<0||i===1)){e.preventDefault();f[0].focus();}}
-      return;
-    }
-    if(gridT!==0||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-      e.preventDefault();target=(Math.round(target/PITCH)+(e.key==="ArrowRight"?1:-1))*PITCH;kick();
-    }
-  });
-  /* Au clavier, la carte de la partie qui reçoit le focus vient au centre */
-  links.forEach(function(a,i){
-    a.addEventListener("focus",function(){
-      if(!running)return;titleEl.classList.add("is-kb");
-      if(gridT===0){var k=Math.round((target-i*PITCH)/CYCLE);target=i*PITCH+k*CYCLE;kick();}
-    });
-    a.addEventListener("blur",function(){titleEl.classList.remove("is-kb");});
-  });
-  xhit.addEventListener("click",function(){
-    if(!running||gridT!==0)return;
-    target=(Math.round(target/PITCH)+2+(Math.random()*3|0))*PITCH;blip(220);kick();
-  });
-  gridBtn.addEventListener("click",function(){
-    var on=gridT===0;gridT=on?1:0;gridBtn.setAttribute("aria-pressed",String(on));root.classList.toggle("is-grid",on);
-    if(on){var bj=[];meshes.forEach(function(m){var k=bj[m.ci];if(k===undefined||Math.abs(m.x)<Math.abs(meshes[k].x))bj[m.ci]=m.j;});
-      meshes.forEach(function(m){m.primary=(bj[m.ci]===m.j);});}
-    var now=performance.now();meshes.forEach(function(m){m.revAt=now+Math.random()*120;});
-    hoverJ=-1;kick();
-  });
-  var PAL=[[.055,.055,.065],[.085,.05,.06],[.059,.055,.078],[.08,.075,.05],[.05,.06,.09]];
-  var palBtns=[].slice.call(root.querySelectorAll(".vk-pal button"));
-  palBtns.forEach(function(b){b.addEventListener("click",function(){
-    baseT=PAL[+b.getAttribute("data-c")].slice();
-    palBtns.forEach(function(o){o.setAttribute("aria-pressed",String(o===b));});kick();
-  });});
-})();
-</script>
 
 <script>
 (function(){
   /* Navigation entre les parties, avec une « bascule » : un cercle de la couleur
      de la partie visée part du point cliqué, puis la nouvelle partie apparaît.
      Clavier, retour arrière et mouvement réduit : simple fondu. */
-  var names=["menu","accueil","pole-1","pole-2","pole-3","outils"];
-  var colors={"menu":"#1b1924","accueil":"#f6e24a","pole-1":"#7ab93f","pole-2":"#3a56a0","pole-3":"#e73f90","outils":"#7c4594"};
+  var names=["accueil","pole-1","pole-2","pole-3","outils"];
+  var colors={"accueil":"#f6e24a","pole-1":"#7ab93f","pole-2":"#3a56a0","pole-3":"#e73f90","outils":"#7c4594"};
   var ease="cubic-bezier(.32,.72,0,1)", easeOut="cubic-bezier(.23,1,.32,1)";
   var reduce=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
   var current=null, pt=null, job=null;
@@ -1697,11 +868,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
     }
   }
   function swap(h){
-    var menu=(h==="menu");
     names.forEach(function(n){var s=sec(n); if(s){s.hidden=(n!==h);}});
-    document.body.classList.toggle("menu-on",menu);
-    /* la galerie ne tourne que lorsque le menu est affiché */
-    if(window.vkMenu){ if(menu){window.vkMenu.start();} else {window.vkMenu.stop();} }
     window.scrollTo(0,0);
   }
   function settle(){
@@ -1718,12 +885,10 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   }
   function sweep(h,p,prev){
     var main=document.querySelector("main");
-    var full=(h==="menu"||prev==="menu");
     var left=0; /* plus de colonne à gauche : la bascule couvre tout l'écran */
     var el=document.createElement("div");
     el.className="sweep"; el.setAttribute("aria-hidden","true");
     el.style.left=left+"px"; el.style.setProperty("--sw-color",colors[h]);
-    if(h==="menu")el.style.setProperty("--sw-paper","#0f0e14");
     el.innerHTML='<i class="c"></i><i class="p"></i>';
     document.body.appendChild(el);
     var x=Math.round(p.x-left), y=Math.round(p.y), w=window.innerWidth-left, ht=window.innerHeight;
@@ -1747,7 +912,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + .75rem);z-index:5;
   }
   function show(){
     var h=(location.hash||"").replace("#","");
-    if(names.indexOf(h)<0){h="menu";}
+    if(names.indexOf(h)<0){h="accueil";}
     var p=(pt&&Date.now()-pt.t<1500)?pt:null; pt=null;
     if(h===current)return;
     var prev=current, first=(current===null); current=h; mark(h);
