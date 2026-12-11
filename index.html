@@ -142,6 +142,9 @@ figcaption b{color:var(--ink);font-weight:600}
 .ref{max-width:21rem;margin:1.2rem 0 0}
 .lieu{margin:1rem 0 1.6rem}
 .nw{white-space:nowrap}
+ol.methode{padding-left:1.4rem;margin:.6rem 0}
+ol.methode>li{padding-left:.25rem;margin:.3rem 0}
+ol.methode>li::marker{color:var(--accent);font-weight:700}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1.3rem;
   align-items:start;padding:1.1rem 0;border-top:1px dashed var(--rule)}
 .duo .d-t{min-width:0}
@@ -362,8 +365,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
   </ul>
 
   <h2>Ma mission de stage</h2>
-  <p>Mettre en service l’écran d’affichage et le boîtier prêtés au lycée par Média Jeunes, pour informer les élèves avant Noël. J’ai monté l’écran le 1<sup>er</sup> décembre 2026, puis je l’ai réglé et raccordé au réseau le 2 décembre.</p>
-  <p><b>Matériel :</b> écran LG 55 pouces, boîtier Média Jeunes (Raspberry Pi), câbles HDMI, RJ45 et <span class="nw">USB-C</span>, clavier et souris USB, PC du lycée, guide d’installation de Média Jeunes.</p>
+  <p>Mettre en service un écran d’affichage pour informer les élèves : montage le 1<sup>er</sup> décembre 2026, réglages et raccordement au réseau le 2 décembre.</p>
 
   <h2>Confidentialité</h2>
   <p>Aucun identifiant ni mot de passe dans ce dossier, et les personnes sont citées par leur fonction. Les photos sensibles sont recadrées ou floutées.</p>
@@ -373,7 +375,6 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
 <section id="s-pole-1" hidden>
   <p class="eyebrow">Pôle 1</p>
   <h1>Présence en ligne</h1>
-  <p class="lead">Exemple de réalisation : site web, communication ou réseaux sociaux.</p>
   <p>Cette partie sera complétée par un exemple réalisé en atelier.</p>
 </section>
 
@@ -381,10 +382,9 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
 <section id="s-pole-2" hidden>
   <p class="eyebrow">Pôle 2 · Fiche de réalisation</p>
   <h1>Mise en service d’un écran d’affichage dynamique</h1>
-  <p class="lead">Installation et réglage d’un écran LG 55 pouces et de son boîtier Média Jeunes, raccordé au réseau du lycée.</p>
 
   <div class="rubrique"><span>1</span><h2>Contexte</h2></div>
-  <p>Par une convention, Média Jeunes prête au lycée un écran, un boîtier et un logiciel en ligne ; en échange, une partie de l’écran diffuse ses contenus. Rien n’était installé. Il fallait un affichage <b>qui fonctionne seul</b>, piloté à distance depuis un bureau, prêt avant Noël.</p>
+  <p>Par une convention, Média Jeunes prête au lycée son matériel d’affichage et son logiciel en ligne ; en échange, 25 % de l’écran diffuse ses contenus. Rien n’était installé. Il fallait un affichage <b>qui fonctionne seul</b>, piloté à distance depuis un bureau, prêt avant Noël.</p>
 
   <div class="rubrique"><span>2</span><h2>Conception</h2></div>
   <div class="schema">
@@ -437,16 +437,12 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
   </svg>
   </div>
 
-  <div class="expl"><b>Comment ça marche.</b> On prépare les affiches sur un PC, dans l’Espace Client (un site web). Le boîtier va les chercher sur Internet et les envoie à l’écran en HDMI. C’est toujours le boîtier qui ouvre la connexion (HTTPS, port 443, en sortie) : personne ne peut l’appeler de l’extérieur, ce qui protège le réseau du lycée.</div>
+  <div class="expl"><b>Comment ça marche.</b> On prépare les affiches dans l’Espace Client, un site web. Le boîtier les récupère sur Internet et les envoie à l’écran en HDMI. Comme c’est toujours lui qui ouvre la connexion, personne ne peut l’appeler de l’extérieur : le réseau du lycée reste protégé.</div>
 
   <div class="steps"><div class="step">
     <div class="txt">
       <h4>Ce qu’impose le guide</h4>
-      <ul class="plain">
-        <li>Boîtier : <span class="path">port 443</span> en sortie uniquement, aucun accès entrant.</li>
-        <li>Adresse MAC du boîtier déclarée au service réseau.</li>
-        <li>Écran partagé : 75 % pour le lycée, 25 % pour Média Jeunes.</li>
-      </ul>
+      <p>Le boîtier doit seulement pouvoir sortir sur le <span class="path">port 443</span> (HTTPS), et son adresse MAC doit être déclarée au service réseau.</p>
     </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -461,7 +457,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 1</p>
         <h4>Réceptionner le matériel</h4>
-        <p>Écran LG 55 pouces, télécommande, boîtier Média Jeunes et guide d’installation, livrés le 1<sup>er</sup> décembre.</p>
+        <p>Écran LG 55 pouces, télécommande, boîtier Média Jeunes et guide d’installation.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -472,7 +468,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 2</p>
         <h4>Monter l’écran</h4>
-        <p>Support vissé au mur, puis écran accroché dessus, à deux personnes, en suivant le guide.</p>
+        <p>Support vissé au mur, puis écran accroché à deux personnes, d’après le guide.</p>
       </div>
       <div class="proof">
         <p class="hdr">Référence</p>
@@ -484,7 +480,6 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
         <p class="badge">Étape 3</p>
         <h4>Brancher le boîtier à l’écran</h4>
         <p class="menu">Boîtier ▸ micro-HDMI &nbsp;→&nbsp; Écran ▸ HDMI 1</p>
-        <p>Toujours brancher ce câble <b>avant</b> d’allumer le boîtier, sinon il ne détecte pas l’écran.</p>
         <ol class="marks">
           <li>Le câble HDMI.</li>
           <li>Les ports USB de l’écran, non utilisés.</li>
@@ -499,7 +494,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 4</p>
         <h4>Raccorder le boîtier au réseau</h4>
-        <p>Câble RJ45 sur la prise murale, puis alimentation <span class="nw">USB-C</span> : le boîtier démarre seul et affiche la page de Média Jeunes. Son étiquette est floutée.</p>
+        <p>Câble RJ45 sur la prise murale, puis alimentation <span class="nw">USB-C</span> : le boîtier démarre et affiche la page de Média Jeunes.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -510,7 +505,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 5</p>
         <h4>Premier démarrage de l’écran</h4>
-        <p>Français et France, écran <b>laissé hors réseau</b>, Démarrage rapide, puis heure et date réglées à la main : l’écran n’a pas Internet (seul le boîtier en a besoin), il ne peut donc pas prendre l’heure tout seul.</p>
+        <p>Français et France, écran laissé hors réseau, Démarrage rapide, puis heure et date réglées à la main, puisque l’écran n’est pas connecté.</p>
         <div class="gal">
           <figure><img src="images/e2a-langue.jpg" alt="Écran LG affichant Langue et paramètres d’emplacement : français, Europe, France, Paris" loading="lazy"></figure>
           <figure><img src="images/e2b-reseau.jpg" alt="Écran LG affichant Paramètres réseau et la question sur la connexion" loading="lazy"></figure>
@@ -524,9 +519,9 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
         <p class="badge">Étape 6</p>
         <h4>Régler l’écran pour qu’il fonctionne seul</h4>
         <ul class="plain">
-          <li><span class="path">Son ▸ Sortie audio ▸ Désactivé</span> : lieu de passage, près des salles.</li>
+          <li><span class="path">Son ▸ Sortie audio ▸ Désactivé</span></li>
           <li><span class="path">Commutation Source ▸ Activé</span> : l’écran retrouve seul l’entrée HDMI 1.</li>
-          <li><span class="path">Général ▸ Marche</span> : couper l’arrêt après 4 h sans télécommande (à vérifier).</li>
+          <li><span class="path">Général ▸ Marche ▸ Arrêt pour absence de réception infrarouge ▸ Désactivé</span></li>
           <li><span class="path">Programmateur</span> : allumage 07 h 30, extinction 18 h 30, du lundi au vendredi.</li>
         </ul>
         <div class="gal">
@@ -541,11 +536,12 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 7</p>
         <h4>Prendre la main sur le boîtier</h4>
-        <p>Clavier et souris USB branchés sur le boîtier, puis <span class="path">F9</span> pour quitter le plein écran.</p>
+        <p>Le boîtier n’a ni clavier ni souris : j’en ai branché en USB, puis <span class="path">F9</span> pour quitter le plein écran.</p>
         <ol class="marks"><li>Les paramètres du boîtier.</li></ol>
       </div>
       <div class="proof">
-        <p class="hdr">Preuve</p>
+        <p class="hdr">Preuves</p>
+        <figure><img src="images/g-clavier.jpg" alt="Le câble USB du clavier branché sur une prise USB du boîtier Média Jeunes, à côté du câble réseau" loading="lazy"></figure>
         <figure><img src="images/a-menu.jpg" alt="Menu du bureau du boîtier affiché sur l’écran, repère 1 sur Paramètres" loading="lazy"></figure>
       </div>
     </div>
@@ -553,7 +549,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 8</p>
         <h4>Vérifier la configuration réseau</h4>
-        <p>Comparée au guide : rien à changer, l’adresse automatique fonctionnait. Le boîtier est ensuite passé en adresse IP fixe (incident 7 du <a href="#pole-3">pôle 3</a>).</p>
+        <p>Comparée au guide : rien à changer, l’adresse automatique fonctionnait. Elle a été modifiée ensuite : voir l’incident 6 du <a href="#pole-3">pôle 3</a>.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -564,7 +560,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Étape 9</p>
         <h4>Publier depuis l’Espace Client</h4>
-        <p>Sur un PC du lycée, rubrique <span class="path">Visuels</span>. Les affiches tournent en <b>boucles</b> : <span class="path">BoucleDefaut</span> passe en permanence, et une boucle programmée prend sa place à certaines dates et heures. Fichiers acceptés : tous sauf les diaporamas, 50 Mo au maximum.</p>
+        <p>Rubrique <span class="path">Visuels</span>. Les affiches tournent en <b>boucles</b> : <span class="path">BoucleDefaut</span> passe en permanence, et une boucle programmée prend sa place à certaines dates et heures. Fichiers acceptés : tous sauf les diaporamas, 50 Mo au maximum.</p>
         <p>J’y ai créé deux boucles : les affiches du concours photo et une boucle de Noël.</p>
       </div>
       <div class="proof">
@@ -577,10 +573,10 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
       <div class="txt">
         <p class="badge">Résultat</p>
         <h4>L’écran est en service</h4>
-        <p>Il s’allume, affiche les contenus publiés à distance et s’éteint seul.</p>
+        <p>Objectif atteint : l’écran tourne seul.</p>
         <ol class="marks">
           <li>Le contenu envoyé par le boîtier.</li>
-          <li>La zone Média Jeunes, blanche le 2 décembre : elle affiche maintenant leur publicité (incident 8 du <a href="#pole-3">pôle 3</a>).</li>
+          <li>La zone Média Jeunes, restée blanche jusqu’à la correction de l’incident 7 (<a href="#pole-3">pôle 3</a>).</li>
         </ol>
       </div>
       <div class="proof">
@@ -604,11 +600,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
   </table></div>
 
   <h2>Gestion des droits d’accès</h2>
-  <ul class="plain">
-    <li>Un seul compte Espace Client, réservé aux personnes chargées de la communication.</li>
-    <li>Aucune copie du mot de passe, et aucun identifiant dans ce dossier.</li>
-    <li>Le boîtier n’accepte aucune connexion entrante.</li>
-  </ul>
+  <p>Un seul compte Espace Client, réservé aux personnes chargées de la communication ; son mot de passe n’est recopié nulle part.</p>
 
   <h2>Liens et preuves en ligne</h2>
   <ul class="plain">
@@ -618,31 +610,31 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
 
   <h2>Analyse réflexive : bilan de cette réalisation</h2>
   <div class="rex"><dl>
-    <dt>Quel était le besoin ?</dt>
-    <dd>Un écran d’information qui fonctionne seul, piloté à distance, prêt avant Noël.</dd>
-    <dt>Quelle solution j’ai apportée ?</dt>
-    <dd>Écran monté et réglé, boîtier raccordé au réseau, contenus publiés depuis l’Espace Client.</dd>
-    <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>Plusieurs pannes à l’installation, puis la publicité de Média Jeunes bloquée. Après un contact avec Média Jeunes et un ticket au responsable réseau, la solution était dans Chromium, le navigateur du boîtier : installer le certificat du réseau du lycée et désactiver sa protection. Le détail est dans le <a href="#pole-3">pôle 3</a>.</dd>
+    <dt>Ce qui a bien marché</dt>
+    <dd>Le guide de Média Jeunes, suivi pas à pas : écran monté, réglé et raccordé en deux jours.</dd>
+    <dt>Les difficultés</dt>
+    <dd>Les pannes, détaillées dans le <a href="#pole-3">pôle 3</a>.</dd>
+    <dt>Ce que j’en retiens</dt>
+    <dd>Vérifier les besoins du réseau avant d’installer : c’est le point resté bloqué le plus longtemps.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
   <ul class="next">
-    <li>Préparer les affiches du lycée avec la responsable du projet et les mettre dans les boucles.</li>
-    <li>Faire confirmer les horaires (07 h 30 – 18 h 30) par la responsable.</li>
+    <li>Préparer les affiches du lycée avec la responsable du projet.</li>
+    <li>Faire confirmer les horaires du programmateur par la responsable.</li>
     <li>Faire valider le schéma réseau par mon tuteur.</li>
-    <li>Faire confirmer les serveurs DNS du boîtier par le responsable réseau.</li>
-    <li>Vérifier sur l’écran que l’arrêt après 4 h sans télécommande est bien coupé.</li>
+    <li>Faire confirmer au responsable réseau les serveurs DNS du boîtier : le champ est resté vide.</li>
+    <li>Vérifier sur l’écran que le réglage de veille de l’étape 6 est bien désactivé.</li>
     <li><b>Installer l’écran à son emplacement définitif</b>, dans le couloir, à la place du calendrier PFMP (repère 1).</li>
   </ul>
   <figure class="lieu"><img src="images/emplacement-ecran.jpg" alt="Couloir du lycée : entre deux portes, le tableau d’affichage du calendrier PFMP, entouré par le repère 1, à l’endroit où l’écran sera installé" loading="lazy"></figure>
 
   <h2>Compétences mises en œuvre</h2>
   <ul class="plain">
-    <li>Installer et raccorder un équipement numérique (HDMI, <span class="nw">USB-C</span>, RJ45).</li>
-    <li>Paramétrer un matériel en suivant la documentation du constructeur.</li>
-    <li>Raccorder un équipement au réseau et contrôler sa configuration IP.</li>
-    <li>Appliquer des règles de sécurité : aucun flux entrant, identifiants protégés.</li>
+    <li>Installer et raccorder un équipement numérique.</li>
+    <li>Paramétrer un matériel à l’aide de la documentation du constructeur.</li>
+    <li>Contrôler la configuration IP d’un équipement.</li>
+    <li>Appliquer des règles de sécurité.</li>
     <li>Représenter une installation par un schéma réseau.</li>
   </ul>
 </section>
@@ -651,44 +643,37 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
 <section id="s-pole-3" hidden>
   <p class="eyebrow">Pôle 3 · Fiche de réalisation</p>
   <h1>Dépannage de l’affichage et accompagnement de l’équipe</h1>
-  <p class="lead">Les pannes rencontrées pendant la mise en service, et une fiche de dépannage pour l’équipe du lycée.</p>
 
   <div class="rubrique"><span>1</span><h2>Contexte</h2></div>
-  <p>Pendant la mise en service (<a href="#pole-2">pôle 2</a>), plusieurs pannes se sont présentées. J’ai cherché les causes et appliqué la plupart des corrections ; quand le problème venait du réseau du lycée, je suis passé par le responsable réseau. L’équipe n’étant pas technicienne, je lui laisse aussi une fiche de dépannage.</p>
+  <p>J’ai traité seul l’essentiel des problèmes de l’installation (<a href="#pole-2">pôle 2</a>). L’équipe qui utilisera l’écran au quotidien n’est pas technicienne : elle a besoin de consignes simples.</p>
 
   <div class="rubrique"><span>2</span><h2>Conception</h2></div>
-  <p>Même méthode pour chaque panne : <b>observer et photographier</b>, <b>vérifier le matériel</b>, <b>comparer avec le guide</b>, puis <b>changer un seul réglage à la fois</b>.</p>
+  <p>Même méthode pour chaque panne :</p>
+  <ol class="methode">
+    <li>Observer et photographier la panne.</li>
+    <li>Vérifier d’abord le matériel : c’est le plus rapide, et la cause la plus fréquente.</li>
+    <li>Comparer avec le guide.</li>
+    <li>Ne changer qu’un réglage à la fois, pour savoir lequel a agi.</li>
+  </ol>
 
   <div class="rubrique"><span>3</span><h2>Mise en œuvre</h2></div>
   <h3>Journal d’incidents (anonymisé)</h3>
   <div class="steps">
 
-    <div class="step">
-      <div class="txt">
-        <p class="badge">Incident 1</p>
-        <h4>Aucun moyen de piloter le boîtier <span class="pill ok">résolu</span></h4>
-        <p><b>Cause :</b> le boîtier n’a ni clavier ni souris.</p>
-        <p><b>Solution :</b> clavier et souris USB branchés sur le boîtier.</p>
-      </div>
-      <div class="proof">
-        <p class="hdr">Preuve</p>
-        <figure><img src="images/g-clavier.jpg" alt="Le câble USB du clavier branché sur une prise USB du boîtier Média Jeunes, à côté du câble réseau" loading="lazy"></figure>
-      </div>
-    </div>
     <div class="step wide">
       <div class="txt">
-        <p class="badge">Incident 2</p>
+        <p class="badge">Incident 1</p>
         <h4>Plus d’image après avoir retiré le câble HDMI <span class="pill ok">résolu</span></h4>
         <p><b>Cause :</b> la liaison HDMI se règle au démarrage du boîtier.</p>
-        <p><b>Solution :</b> rebrancher le câble, allumer l’écran, puis redémarrer le boîtier. Depuis, règle de la fiche : ne jamais débrancher le HDMI quand le boîtier fonctionne.</p>
+        <p><b>Solution :</b> rebrancher le câble, allumer l’écran, puis redémarrer le boîtier.</p>
       </div>
     </div>
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 3</p>
+        <p class="badge">Incident 2</p>
         <h4>« Aucun accès à Internet » <span class="pill ok">résolu</span></h4>
         <p><b>Cause :</b> câble ou prise réseau défectueux.</p>
-        <p><b>Solution :</b> autre câble, autre prise murale : la page de Média Jeunes s’affiche. Commencer par le matériel m’a fait gagner du temps.</p>
+        <p><b>Solution :</b> changement de câble et de prise murale.</p>
         <ol class="marks"><li>Le message d’erreur.</li></ol>
       </div>
       <div class="proof">
@@ -698,7 +683,7 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     </div>
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 4</p>
+        <p class="badge">Incident 3</p>
         <h4>Image zoomée, format de l’image grisé <span class="pill ok">résolu</span></h4>
         <p><b>Cause :</b> l’option <span class="path">Mur vidéo</span> était activée.</p>
         <p><b>Solution :</b> la désactiver dans les Paramètres rapides.</p>
@@ -713,10 +698,10 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     </div>
     <div class="step wide">
       <div class="txt">
-        <p class="badge">Incident 5</p>
+        <p class="badge">Incident 4</p>
         <h4>Pas d’identifiants pour l’Espace Client <span class="pill ok">résolu</span></h4>
         <p><b>Cause :</b> les accès sont créés par Média Jeunes.</p>
-        <p><b>Solution :</b> demande à Média Jeunes (14 h 01), puis par l’établissement (14 h 30), et appel au directeur opérationnel : identifiants reçus à 14 h 46. Noms, adresses et identifiants sont masqués.</p>
+        <p><b>Solution :</b> demande à Média Jeunes à 14 h 01, relayée par l’établissement à 14 h 30, puis appel au directeur opérationnel : identifiants reçus à 14 h 46.</p>
         <div class="gal g3">
           <figure><img src="images/mail-demande.jpg" alt="Capture du message rédigé à Média Jeunes pour demander l’accès à l’Espace Client" loading="lazy"></figure>
           <figure><img src="images/mail-etablissement.jpg" alt="Capture du message envoyé depuis l’établissement à Média Jeunes le 2 décembre à 14 h 30, noms et adresses floutés" loading="lazy"></figure>
@@ -726,10 +711,10 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     </div>
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 6</p>
+        <p class="badge">Incident 5</p>
         <h4>Une seule prise réseau dans la pièce <span class="pill wait">contourné</span></h4>
         <p><b>Essai :</b> un switch 5 ports, pour transformer une prise en plusieurs.</p>
-        <p><b>Pourquoi ça ne marche pas :</b> le réseau du lycée n’accepte que les appareils déclarés (adresse MAC).</p>
+        <p><b>Pourquoi ça ne marche pas :</b> comme le boîtier, chaque appareil doit être déclaré au service réseau.</p>
         <p><b>Décision :</b> la prise reste au boîtier ; un autre appareil passera par le service informatique.</p>
       </div>
       <div class="proof">
@@ -740,11 +725,10 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     </div>
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 7</p>
+        <p class="badge">Incident 6</p>
         <h4>Passage en adresse IP fixe <span class="pill ok">fait</span></h4>
-        <p>Un référent technique a branché le boîtier sur une prise « accès admin » et lui a donné une adresse IP fixe : méthode <b>Manuel</b>, masque <span class="path">255.255.255.128</span> (notice Média Jeunes, page 7). Adresse et passerelle sont floutées.</p>
-        <div class="expl"><b>En clair.</b> Une adresse fixe ne change jamais : le service réseau reconnaît toujours le boîtier. Le masque /25 crée un petit réseau de 126 adresses ; le boîtier et la passerelle doivent en faire partie.</div>
-        <p>À faire confirmer : le champ <span class="path">Serveurs DNS</span> est resté vide.</p>
+        <p>Un référent technique a branché le boîtier sur une prise « accès admin » et lui a donné une adresse IP fixe : méthode <b>Manuel</b>, masque <span class="path">255.255.255.128</span> (notice Média Jeunes, page 7).</p>
+        <div class="expl"><b>En clair.</b> Ce masque (/25) découpe un petit réseau de 126 adresses : le boîtier et la passerelle doivent en faire partie.</div>
       </div>
       <div class="proof">
         <p class="hdr">Preuve</p>
@@ -753,21 +737,15 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     </div>
     <div class="step">
       <div class="txt">
-        <p class="badge">Incident 8</p>
+        <p class="badge">Incident 7</p>
         <h4>Publicité Média Jeunes absente et « Votre connexion n’est pas privée » <span class="pill ok">résolu</span></h4>
-        <p><b>Problème :</b> le côté droit de l’écran restait blanc. Sur la prise « accès admin », le site de Média Jeunes affichait en plus l’erreur <span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>.</p>
-        <p><b>Démarche :</b> contact avec Média Jeunes, puis ticket au responsable réseau. Ne jamais cliquer sur « Continuer vers le site ».</p>
-        <p><b>Cause :</b> le filtrage du lycée présente son propre certificat (le détail de l’erreur montre le domaine du lycée), et Chromium, le navigateur du boîtier, ne le reconnaissait pas.</p>
-        <p><b>Solution :</b> installer dans Chromium le certificat du réseau du lycée (clé USB du responsable réseau), puis désactiver sa protection (« Aucune protection »). La publicité s’affiche maintenant à droite.</p>
-        <div class="expl"><b>En clair.</b> Un certificat est la carte d’identité d’un site. Le filtrage du lycée contrôle les connexions et les présente avec sa propre carte. Une fois le certificat du lycée installé, Chromium lui fait confiance.</div>
-        <ol class="marks">
-          <li>Le contenu envoyé par le boîtier.</li>
-          <li>La zone restée blanche, avant la correction.</li>
-        </ol>
+        <p><b>Problème :</b> le côté droit de l’écran restait blanc (repère 2 de la photo du résultat, <a href="#pole-2">pôle 2</a>). Sur la prise « accès admin », le site de Média Jeunes affichait en plus l’erreur <span class="path">NET::ERR_CERT_COMMON_NAME_INVALID</span>.</p>
+        <p><b>Démarche :</b> contact avec Média Jeunes, puis ticket au responsable réseau, qui a fourni le certificat du réseau du lycée sur clé USB.</p>
+        <div class="expl"><b>Cause, en clair.</b> Un certificat est la carte d’identité d’un site. Le filtrage du lycée contrôle les connexions et les présente avec sa propre carte, que Chromium, le navigateur du boîtier, ne reconnaissait pas : le détail de l’erreur montre le domaine du lycée.</div>
+        <p><b>Solution :</b> ce certificat installé dans Chromium, et sa protection désactivée (« Aucune protection »). La publicité s’affiche maintenant à droite.</p>
       </div>
       <div class="proof">
         <p class="hdr">Preuves</p>
-        <figure><img src="images/a-resultat.jpg" alt="Écran mural affichant un contenu Média Jeunes à gauche, repère 1, et une zone blanche à droite, repère 2" loading="lazy"></figure>
         <figure><img src="images/inc-cert-1.jpg" alt="Page d’alerte « Votre connexion n’est pas privée » pour partenaires.media-jeunes.fr, code NET::ERR_CERT_COMMON_NAME_INVALID" loading="lazy"></figure>
         <figure><img src="images/inc-cert-2.jpg" alt="Détail de l’erreur : le certificat de partenaires.media-jeunes.fr provient du domaine champlain-chennevieres.ac-creteil.fr" loading="lazy"></figure>
       </div>
@@ -780,12 +758,9 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
     <thead><tr><th>Ce que vous voyez</th><th>Ce que vous faites</th></tr></thead>
     <tbody>
       <tr><td>Écran noir, lycée ouvert</td><td>Vérifier la multiprise, puis appuyer sur Marche avec la télécommande.</td></tr>
-      <tr><td>« Aucun signal »</td><td>Débrancher et rebrancher l’alimentation du boîtier, attendre une minute.</td></tr>
-      <tr><td>Image figée ou pas à jour</td><td>Débrancher et rebrancher l’alimentation du boîtier.</td></tr>
+      <tr><td>« Aucun signal », image figée ou pas à jour</td><td>Débrancher puis rebrancher l’alimentation du boîtier, et attendre une minute.</td></tr>
       <tr><td>« Aucun accès à Internet »</td><td>Vérifier le câble réseau ; sinon, essayer un autre câble et une autre prise.</td></tr>
-      <tr><td>« Votre connexion n’est pas privée », ou côté droit blanc</td><td>Ne pas cliquer sur « Continuer » : prévenir le référent (certificat à installer dans Chromium).</td></tr>
-      <tr><td>Image zoomée</td><td>Prévenir le référent : « Mur vidéo » à désactiver.</td></tr>
-      <tr><td>Changer les affiches</td><td>Espace Client, rubrique Visuels, sur un ordinateur.</td></tr>
+      <tr><td>« Votre connexion n’est pas privée », côté droit blanc ou image zoomée</td><td>Ne rien changer, ne pas cliquer sur « Continuer » : prévenir le référent.</td></tr>
     </tbody>
   </table></div>
   <div class="expl"><b>Règle n° 1.</b> Ne jamais débrancher le câble HDMI quand le boîtier fonctionne.</div>
@@ -794,23 +769,20 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
   <div class="tw"><table>
     <thead><tr><th>Choix</th><th>Pourquoi</th></tr></thead>
     <tbody>
-      <tr><td>Commencer par le matériel</td><td>Le plus rapide à vérifier, et la cause la plus fréquente.</td></tr>
-      <tr><td>Suivre le guide, un réglage à la fois</td><td>Un réglage peut en bloquer un autre (Mur vidéo).</td></tr>
-      <tr><td>Passer par le fournisseur pour les identifiants</td><td>Ils ne dépendent pas du matériel du lycée.</td></tr>
-      <tr><td>Ne pas forcer « Continuer », passer par le responsable réseau</td><td>Pour ne pas contourner la sécurité du lycée.</td></tr>
-      <tr><td>Protection de Chromium coupée sur le boîtier seulement</td><td>Nécessaire pour la publicité ; les ordinateurs du lycée ne sont pas touchés.</td></tr>
-      <tr><td>Fiche pour l’équipe</td><td>L’écran doit fonctionner après mon départ.</td></tr>
+      <tr><td>Ne pas forcer « Continuer », ouvrir un ticket</td><td>Pour ne pas contourner la sécurité du lycée.</td></tr>
+      <tr><td>Protection de Chromium coupée sur le boîtier seulement</td><td>Les ordinateurs du lycée ne sont pas touchés : ce navigateur ne sert qu’à l’affichage.</td></tr>
+      <tr><td>Une fiche d’une page</td><td>L’écran doit continuer à fonctionner après mon départ.</td></tr>
     </tbody>
   </table></div>
 
   <h2>Analyse réflexive : bilan de cette réalisation</h2>
   <div class="rex"><dl>
-    <dt>Quel était le besoin ?</dt>
-    <dd>Débloquer une installation neuve, et permettre à l’équipe de s’en servir seule.</dd>
-    <dt>Quelle solution j’ai apportée ?</dt>
-    <dd>Une méthode de diagnostic, un journal d’incidents et une fiche de dépannage simple.</dd>
-    <dt>Quelles difficultés, et comment je les ai surmontées ?</dt>
-    <dd>L’image zoomée, dont la cause était cachée dans un autre menu, et la publicité bloquée : ma première piste (Média Jeunes) était fausse, la solution était le certificat dans Chromium.</dd>
+    <dt>Ce qui a bien marché</dt>
+    <dd>La méthode : la plupart des pannes venaient du matériel ou d’un réglage, et se sont réglées le jour même.</dd>
+    <dt>Les difficultés</dt>
+    <dd>La publicité bloquée : ma première piste, un problème chez Média Jeunes, était fausse.</dd>
+    <dt>Ce que j’en retiens</dt>
+    <dd>Lire un message d’erreur jusqu’au bout : la cause du blocage y était écrite.</dd>
   </dl></div>
 
   <h2>Ce qu’il me reste à faire <span class="encours">en cours</span></h2>
@@ -821,10 +793,10 @@ nav a[aria-current="page"]{background:var(--card);color:var(--accent);font-weigh
 
   <h2>Compétences mises en œuvre</h2>
   <ul class="plain">
-    <li>Diagnostiquer une panne, du matériel vers le logiciel.</li>
+    <li>Diagnostiquer une panne avec méthode.</li>
     <li>Tenir un journal d’incidents.</li>
     <li>Rédiger une procédure pour des non-techniciens.</li>
-    <li>Reconnaître la limite de mon intervention et alerter le bon interlocuteur.</li>
+    <li>Savoir quand alerter le bon interlocuteur.</li>
   </ul>
 </section>
 
